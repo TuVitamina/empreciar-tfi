@@ -1,84 +1,256 @@
 "use strict";
 
+const vidaCategorias = [
+  "Vivienda", "Alimentación", "Transporte", "Salud", "Educación y formación",
+  "Comunicación y tecnología", "Indumentaria y cuidado personal", "Ocio y recreación",
+  "Gastos financieros", "Ahorro, inversiones y previsión", "Otros / varios"
+];
+const costosCategorias = {
+  Fijo: ["Alquiler del espacio / taller", "Agua", "Electricidad", "Gas", "Internet",
+    "Amortización de máquinas y herramientas", "Contador / gestoría", "Hosting web y dominio",
+    "Impuestos y tasas fijas", "Legales y propiedad intelectual", "Mantenimiento de equipamiento",
+    "Materiales de embalaje de stock mensual", "Monotributo / régimen impositivo", "Seguros",
+    "Plataformas, software y sistemas de cobro", "Remuneraciones", "Otros gastos fijos"],
+  Variable: ["Comisiones de venta y cobro", "Comisiones a intermediarias", "Capacitaciones prorrateadas",
+    "Embalaje por unidad", "Envíos y traslados por venta", "Horas de trabajo directo", "Horas indirectas",
+    "Trabajo tercerizado", "Impuestos sobre la facturación", "Insumos directos por unidad",
+    "Libros y suscripciones profesionales", "Materias primas", "Mentorías y asesorías",
+    "Mermas y desperdicios", "Percepciones y retenciones", "Registro de propiedad intelectual",
+    "Riesgo de incobrabilidad", "Colaboraciones eventuales", "Otros gastos variables"]
+};
+
 const pasos = [
   {
     titulo: "Costo de vida",
-    ayuda: "Sumá tus gastos personales y del hogar que necesitás cubrir cada mes con tu actividad.",
-    campos: [{ id: "vida", etiqueta: "Costo de vida mensual ($)", pista: "Incluí, por ejemplo, vivienda, alimentación, salud y cuidados." }],
-    salida: "Ingreso personal a cubrir", resultado: "vida",
-    lectura: "Este importe se incorpora a la tarifa mínima por hora."
+    objetivo: "Reconocer cuánto necesitás cubrir cada mes para sostener tu vida y por qué ese importe es el punto de partida de tus precios.",
+    conceptos: "Clasificá los gastos personales y del hogar. Si pagás un gasto una vez por año, dividilo en 12 meses para conocer su incidencia mensual. Podés usar las categorías como referencia y sumar las que necesites.",
+    actividad: "Registrá cada gasto, su categoría y el importe. La fecha es opcional. Trabajá con los gastos de un mes representativo y con la parte mensual de los pagos anuales.",
+    reflexion: "¿Qué gasto solías dejar afuera al pensar cuánto necesitás ganar?",
+    resultado: "Costo de vida mensual", clave: "vida", filas: "vida"
   },
   {
     titulo: "Costos operativos",
-    ayuda: "Sumá los gastos mensuales que sostienen tu emprendimiento, aunque ese mes vendas menos.",
-    campos: [{ id: "operativos", etiqueta: "Costos operativos mensuales ($)", pista: "Por ejemplo, alquiler del taller y servicios. Registrá los materiales de cada pieza en el módulo 4." }],
-    salida: "Costos del emprendimiento", resultado: "operativos",
-    lectura: "Junto con tu costo de vida, forman el importe mensual que tu actividad necesita cubrir."
+    objetivo: "Identificar cuánto cuesta sostener tu actividad creativa y distinguir sus costos fijos de los variables.",
+    conceptos: "Los costos fijos se pagan aunque ese mes no vendas, como el alquiler del taller. Los variables cambian con el volumen de trabajo, como comisiones, envíos o insumos.",
+    actividad: "Clasificá cada gasto operativo por tipo, elegí o escribí una categoría y anotá su importe. Marcá los pagos anuales para prorratearlos.",
+    reflexion: "¿Qué costos crecen cuando producís más? Revisá si ya cubriste tu remuneración en el módulo anterior o si algún material se cargará por unidad en el módulo 4. Contá cada importe una sola vez.",
+    resultado: "Costo operativo mensual", clave: "operativos", filas: "operativos"
   },
   {
-    titulo: "Tarifa mínima por hora",
-    ayuda: "Estimá cuántas horas por mes podés cobrar como parte de tus productos o servicios.",
-    campos: [{ id: "horasMes", etiqueta: "Horas facturables al mes", pista: "Separá el tiempo de producción para encargos o ventas del tiempo general de gestión y difusión.", positivo: true }],
-    salida: "Tarifa mínima por hora", resultado: "tarifa",
-    lectura: "Dividí el importe mensual a cubrir por las horas facturables del mes. Con menos horas facturables, cada hora debe cubrir más.",
-    detalle: [["Costo de vida", "vida"], ["Costos operativos", "operativos"], ["Total mensual a cubrir", "mensual"]]
+    titulo: "Tarifa por hora",
+    objetivo: "Calcular cuánto debe cubrir cada hora de trabajo y reconocer cómo influyen el tiempo y el margen por experiencia o especialización.",
+    conceptos: "Las horas facturables se incorporan al precio de un producto o servicio. La gestión general, la difusión y otras horas no facturables se sostienen con lo que cobrás en las horas facturables.",
+    actividad: "Estimá las horas facturables promedio por día y cuántos días trabajás al mes. Multiplicamos los dos valores. Después, probá un margen y observá qué cambia.",
+    reflexion: "¿Qué pasa con tu tarifa si tenés menos horas facturables? Multiplicá la tarifa por el tiempo estimado cuando prepares un presupuesto y volvé a revisarla si cambian tus costos.",
+    resultado: "Tarifa base sin margen", clave: "tarifa"
   },
   {
-    titulo: "Precio base",
-    ayuda: "Elegí un producto o servicio. Cargá el tiempo y los costos directos de una pieza o un encargo.",
-    campos: [
-      { id: "nombre", etiqueta: "Producto o servicio (opcional)", texto: true },
-      { id: "horasOferta", etiqueta: "Horas de trabajo por pieza o encargo", pista: "Para 2 horas y 30 minutos, ingresá 2,5.", positivo: true },
-      { id: "directos", etiqueta: "Costos directos por pieza o encargo ($)", pista: "Por ejemplo, materiales, embalaje o insumos específicos. Si no hay, ingresá 0." }
-    ],
-    salida: "Precio base por pieza o encargo", resultado: "precio",
-    lectura: "El precio base combina el valor de tu tiempo y los costos directos. Si fijás un precio de venta, revisá qué margen, comisiones e impuestos corresponde incorporar.",
-    detalle: [["Tarifa mínima por hora", "tarifa"], ["Valor de tu trabajo", "trabajo"], ["Costos directos", "directos"]]
+    titulo: "Precio base financiero",
+    objetivo: "Construir un precio base financiero para cada producto o servicio a partir del valor de tu tiempo y sus materiales directos.",
+    conceptos: "La fórmula del Kit multiplica las horas de la pieza o el encargo por la tarifa con margen del módulo 3 y suma los materiales directos. Este resultado es el punto de partida para decisiones de precio que también tendrán en cuenta el público y el mercado.",
+    actividad: "Elegí producto o servicio y registrá nombre, descripción, horas y materiales por unidad. Si comprás insumos en cantidad, calculá el costo de la cantidad usada. Si no hay materiales directos, ingresá 0.",
+    reflexion: "¿Qué cambiaría si una pieza te llevara más tiempo del que estimaste? Revisá que los materiales por unidad no estén incluidos también en tu tarifa.",
+    resultado: "Precio base financiero por oferta", filas: "ofertas"
   }
 ];
 
-const caso = { vida: "420000", operativos: "120000", horasMes: "90", nombre: "Cuadernillo encuadernado a mano", horasOferta: "2,5", directos: "4500" };
-const moneda = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS" });
+const inicial = () => ({
+  vida: [{ categoria: "", descripcion: "", importe: "", frecuencia: "mensual", fecha: "" }],
+  operativos: [{ tipo: "Fijo", categoria: "", descripcion: "", importe: "", frecuencia: "mensual", fecha: "" }],
+  horasDia: "", dias: "", margen: "30", notas: "", notasVida: "",
+  ofertas: [{ tipo: "Producto", nombre: "", descripcion: "", horas: "", materiales: "" }]
+});
+const caso = () => ({
+  vida: [
+    { categoria: "Vivienda", descripcion: "Alquiler y expensas", importe: "250000", frecuencia: "mensual" },
+    { categoria: "Alimentación", descripcion: "Compras del mes", importe: "110000", frecuencia: "mensual" },
+    { categoria: "Salud", descripcion: "Gastos de salud", importe: "60000", frecuencia: "mensual" }
+  ],
+  operativos: [
+    { tipo: "Fijo", categoria: "Alquiler del espacio / taller", descripcion: "Espacio de trabajo", importe: "100000", frecuencia: "mensual" },
+    { tipo: "Variable", categoria: "Comisiones de venta y cobro", descripcion: "Promedio mensual", importe: "20000", frecuencia: "mensual" }
+  ],
+  horasDia: "5", dias: "18", margen: "30", notas: "", notasVida: "",
+  ofertas: [{ tipo: "Producto", nombre: "Cuadernillo encuadernado a mano", descripcion: "Una pieza", horas: "2,5", materiales: "4500" }]
+});
+
 const porId = id => document.getElementById(id);
-let datos = {};
+const moneda = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS" });
+const cantidad = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
+const importe = valor => valor === null ? "—" : moneda.format(valor);
+let datos = inicial();
 let actual = 0;
+let completos = 0;
 
-function valido(campo) {
-  if (campo.texto) return true;
-  const numero = leerNumero(datos[campo.id]);
-  return numero !== null && (!campo.positivo || numero > 0);
+function nodo(tipo, texto, clase) {
+  const elemento = document.createElement(tipo);
+  if (texto !== undefined) elemento.textContent = texto;
+  if (clase) elemento.className = clase;
+  return elemento;
 }
 
-function accesible(indice) {
-  return pasos.slice(0, indice).every(paso => paso.campos.every(valido));
+function crearCampo(host, estado, clave, etiqueta, opciones = {}) {
+  const fila = nodo("div", undefined, "field");
+  const nombre = nodo("label", etiqueta);
+  const entrada = nodo(opciones.valores ? "select" : opciones.multilinea ? "textarea" : "input");
+  entrada.id = `campo-${host.id}-${clave}`;
+  nombre.htmlFor = entrada.id;
+  if (opciones.valores) {
+    for (const valor of opciones.valores) entrada.append(nodo("option", valor));
+  }
+  if (opciones.tipo) entrada.type = opciones.tipo;
+  if (opciones.numero) entrada.inputMode = "decimal";
+  if (opciones.requerido) entrada.required = true;
+  entrada.value = estado[clave] ?? "";
+  fila.append(nombre, entrada);
+  if (opciones.sugerencias) {
+    const lista = nodo("datalist");
+    lista.id = `${entrada.id}-lista`;
+    for (const valor of opciones.sugerencias) {
+      const item = nodo("option");
+      item.value = valor;
+      lista.append(item);
+    }
+    entrada.setAttribute("list", lista.id);
+    fila.append(lista);
+  }
+  entrada.addEventListener("input", () => {
+    estado[clave] = entrada.value;
+    entrada.removeAttribute("aria-invalid");
+    if (!porId("fields").querySelector('[aria-invalid="true"]')) porId("error").hidden = true;
+    if (opciones.alCambiar) opciones.alCambiar();
+    actualizar();
+  });
+  host.append(fila);
+  return entrada;
 }
 
-function verImporte(valor) {
-  return valor === null ? "—" : moneda.format(valor);
+function camposDeFila(host, fila, grupo, indice) {
+  const caja = nodo("fieldset", undefined, "registro");
+  caja.id = `fila-${indice}`;
+  caja.append(nodo("legend", `${grupo === "ofertas" ? "Producto o servicio" : "Gasto"} ${indice + 1}`));
+  const campo = (clave, etiqueta, opciones) => crearCampo(caja, fila, clave, etiqueta, opciones);
+  if (grupo === "ofertas") {
+    campo("tipo", "Tipo", { valores: ["Producto", "Servicio"] });
+    campo("nombre", "Nombre", { requerido: true });
+    campo("descripcion", "Descripción", { multilinea: true });
+    campo("horas", "Horas por unidad o encargo", { numero: true, requerido: true });
+    campo("materiales", "Materiales por unidad ($)", { numero: true, requerido: true });
+  } else {
+    if (grupo === "operativos") {
+      campo("tipo", "Tipo de gasto", { valores: ["Fijo", "Variable"], alCambiar: () => {
+        const lista = document.getElementById(`campo-${caja.id}-categoria-lista`);
+        lista.replaceChildren(...costosCategorias[fila.tipo].map(valor => {
+          const opcion = nodo("option");
+          opcion.value = valor;
+          return opcion;
+        }));
+      } });
+    }
+    campo("categoria", "Categoría", { sugerencias: grupo === "vida" ? vidaCategorias : costosCategorias[fila.tipo], requerido: true });
+    campo("descripcion", "Descripción");
+    campo("fecha", "Fecha (opcional)", { tipo: "date" });
+    campo("importe", "Importe ($)", { numero: true, requerido: true });
+    campo("frecuencia", "Frecuencia del importe", { valores: ["mensual", "anual"] });
+  }
+  if (datos[grupo].length > 1) {
+    const quitar = nodo("button", "Quitar este registro", "secondary");
+    quitar.type = "button";
+    quitar.addEventListener("click", () => {
+      datos[grupo].splice(indice, 1);
+      mostrar(actual);
+    });
+    caja.append(quitar);
+  }
+  host.append(caja);
 }
 
-function lista(id, filas) {
-  porId(id).replaceChildren(...filas.map(([titulo, valor]) => {
-    const fila = document.createElement("div");
-    const termino = document.createElement("dt");
-    const detalle = document.createElement("dd");
-    termino.textContent = titulo;
-    detalle.textContent = verImporte(valor);
-    fila.append(termino, detalle);
+function llenarLista(elemento, entradas) {
+  elemento.replaceChildren(...entradas.map(([nombre, valor]) => {
+    const fila = nodo("div");
+    fila.append(nodo("dt", nombre), nodo("dd", valor));
     return fila;
   }));
 }
 
+function distribucion(registros, atributo) {
+  const sumas = new Map();
+  const total = sumarRegistros(registros);
+  for (const fila of registros) {
+    if (!fila[atributo]?.trim()) continue;
+    const clave = fila[atributo].trim();
+    sumas.set(clave, (sumas.get(clave) ?? 0) + (mensualizar(fila) ?? 0));
+  }
+  return [...sumas].map(([clave, valor]) => [clave, total > 0
+    ? `${importe(valor)} · ${cantidad.format(valor / total * 100)} %` : importe(valor)]);
+}
+
+function mostrarTarjetas(elemento, resultados) {
+  elemento.replaceChildren(...resultados.ofertas.filter(oferta => oferta.nombre.trim() || oferta.precio !== null).map(oferta => {
+    const tarjeta = nodo("article", undefined, "tarjeta-oferta");
+    tarjeta.append(nodo("h3", oferta.nombre.trim() || oferta.tipo));
+    if (oferta.descripcion.trim()) tarjeta.append(nodo("p", oferta.descripcion));
+    const detalle = nodo("dl");
+    llenarLista(detalle, [
+      [oferta.tipo, importe(oferta.precio)], ["Tarifa por hora aplicada", importe(resultados.tarifaMargen)],
+      ["Valor del tiempo", importe(oferta.trabajo)], ["Materiales por unidad", importe(oferta.materiales)]
+    ]);
+    tarjeta.append(detalle);
+    return tarjeta;
+  }));
+}
+
+function primerError(indice) {
+  const paso = pasos[indice];
+  if (paso.filas) {
+    for (const [i, fila] of datos[paso.filas].entries()) {
+      const id = clave => `campo-fila-${i}-${clave}`;
+      if (paso.filas !== "ofertas") {
+        if (!fila.categoria.trim()) return [id("categoria"), "Elegí o escribí una categoría para el gasto."];
+        if (mensualizar(fila) === null) return [id("importe"), "Ingresá un importe válido. Usá 0 si no tenés un costo en esta categoría."];
+      } else {
+        if (!fila.nombre.trim()) return [id("nombre"), "Escribí el nombre del producto o servicio."];
+        if (leerNumero(fila.horas) === null) return [id("horas"), "Ingresá las horas por unidad o encargo."];
+        if (leerNumero(fila.materiales) === null) return [id("materiales"), "Ingresá el costo de materiales por unidad. Si no hay, ingresá 0."];
+      }
+    }
+  } else {
+    const horas = leerNumero(datos.horasDia);
+    const dias = leerNumero(datos.dias);
+    const margen = leerNumero(datos.margen);
+    if (!(horas > 0 && horas <= 24)) return ["campo-fields-horasDia", "Ingresá entre 0,01 y 24 horas facturables por día."];
+    if (!Number.isInteger(dias) || dias < 1 || dias > 31) return ["campo-fields-dias", "Ingresá una cantidad entera de días entre 1 y 31."];
+    if (margen === null || margen >= 100) return ["campo-fields-margen", "Ingresá un margen desde 0 % y menor que 100 %."];
+  }
+  return null;
+}
+
 function actualizar() {
+  const r = calcular(datos);
   const paso = pasos[actual];
-  const resultados = calcular(datos);
-  porId("value").textContent = verImporte(resultados[paso.resultado]);
-  lista("breakdown", (paso.detalle ?? []).map(([titulo, clave]) => [titulo, resultados[clave]]));
+  const maximo = pasos.findIndex((_, indice) => primerError(indice));
+  const ultimoAccesible = maximo < 0 ? pasos.length - 1 : maximo;
   [...porId("steps").querySelectorAll("button")].forEach((boton, indice) => {
-    boton.disabled = !accesible(indice);
+    boton.disabled = indice > Math.min(ultimoAccesible, completos);
     if (indice === actual && porId("summary").hidden) boton.setAttribute("aria-current", "step");
     else boton.removeAttribute("aria-current");
   });
+  porId("value").hidden = actual === 3;
+  porId("value").textContent = importe(r[paso.clave] ?? null);
+  porId("breakdown").hidden = actual === 3;
+  if (actual === 0) llenarLista(porId("breakdown"), distribucion(datos.vida, "categoria"));
+  if (actual === 1) llenarLista(porId("breakdown"), [
+    ...distribucion(datos.operativos, "tipo"), ...distribucion(datos.operativos, "categoria")
+  ]);
+  if (actual === 2) llenarLista(porId("breakdown"), [
+    ["Costo de vida mensual", importe(r.vida)], ["Costo operativo mensual", importe(r.operativos)],
+    ["Total mensual a cubrir", importe(r.mensual)], ["Horas facturables al mes", r.horasMes === null ? "—" : cantidad.format(r.horasMes)],
+    ["Tarifa con margen", importe(r.tarifaMargen)], ["Diferencia por margen", importe(r.diferencia)],
+    ["Monto mínimo diario", importe(r.diario)]
+  ]);
+  mostrarTarjetas(porId("cards"), actual === 3 ? r : { ofertas: [] });
+  porId("cards").hidden = actual !== 3;
+  return r;
 }
 
 function mostrar(indice, enfocar = true) {
@@ -88,51 +260,45 @@ function mostrar(indice, enfocar = true) {
   porId("workspace").hidden = false;
   porId("step-count").textContent = `Módulo ${indice + 1} de ${pasos.length}`;
   porId("step-title").textContent = paso.titulo;
-  porId("step-help").textContent = paso.ayuda;
-  porId("result-title").textContent = paso.salida;
-  porId("interpretation").textContent = paso.lectura;
+  porId("step-help").textContent = paso.objetivo;
+  porId("concepts").textContent = paso.conceptos;
+  porId("activity").textContent = paso.actividad;
+  porId("reflection").textContent = paso.reflexion;
+  porId("result-title").textContent = paso.resultado;
+  porId("interpretation").textContent = indice === 2
+    ? "Tarifa base = total mensual ÷ horas facturables. Tarifa con margen = tarifa base ÷ (1 − margen expresado como fracción)."
+    : "";
   porId("error").hidden = true;
   porId("back").hidden = indice === 0;
   porId("next").textContent = indice === pasos.length - 1 ? "Ver mi recorrido" : "Continuar";
-  porId("fields").replaceChildren(...paso.campos.map(campo => {
-    const fila = document.createElement("div");
-    const etiqueta = document.createElement("label");
-    const entrada = document.createElement("input");
-    etiqueta.htmlFor = campo.id;
-    etiqueta.textContent = campo.etiqueta;
-    entrada.id = campo.id;
-    entrada.value = datos[campo.id] ?? "";
-    entrada.maxLength = campo.texto ? 100 : 14;
-    if (!campo.texto) {
-      entrada.inputMode = "decimal";
-      entrada.required = true;
-      entrada.autocomplete = "off";
-    }
-    entrada.addEventListener("input", () => {
-      datos[campo.id] = entrada.value;
-      if (valido(campo)) entrada.removeAttribute("aria-invalid");
-      if (!porId("fields").querySelector('[aria-invalid="true"]')) porId("error").hidden = true;
-      actualizar();
+  const campos = porId("fields");
+  campos.replaceChildren();
+  if (paso.filas) {
+    const grupo = paso.filas;
+    datos[grupo].forEach((fila, i) => camposDeFila(campos, fila, grupo, i));
+    const agregar = nodo("button", grupo === "ofertas" ? "Agregar otro producto o servicio" : "Agregar otro gasto", "secondary");
+    agregar.type = "button";
+    agregar.addEventListener("click", () => {
+      datos[grupo].push(inicial()[grupo][0]);
+      mostrar(actual, false);
+      campos.querySelector("fieldset:last-of-type input, fieldset:last-of-type select")?.focus();
     });
-    fila.append(etiqueta, entrada);
-    if (campo.pista) {
-      const pista = document.createElement("small");
-      pista.id = `${campo.id}-pista`;
-      pista.textContent = campo.pista;
-      entrada.setAttribute("aria-describedby", pista.id);
-      fila.append(pista);
-    }
-    return fila;
-  }));
+    campos.append(agregar);
+    if (grupo === "vida") crearCampo(campos, datos, "notasVida", "Notas sobre tu costo de vida (opcional)", { multilinea: true });
+  } else {
+    crearCampo(campos, datos, "horasDia", "Horas facturables por día", { numero: true, requerido: true });
+    crearCampo(campos, datos, "dias", "Días de trabajo al mes", { numero: true, requerido: true });
+    crearCampo(campos, datos, "margen", "Margen por experiencia y especialización (%)", { numero: true, requerido: true });
+    crearCampo(campos, datos, "notas", "Notas sobre tu tarifa (opcional)", { multilinea: true });
+  }
   actualizar();
   if (enfocar) porId("step-title").focus();
 }
 
 pasos.forEach((paso, indice) => {
-  const item = document.createElement("li");
-  const boton = document.createElement("button");
+  const item = nodo("li");
+  const boton = nodo("button", `${indice + 1}. ${paso.titulo}`);
   boton.type = "button";
-  boton.textContent = `${indice + 1}. ${paso.titulo}`;
   boton.addEventListener("click", () => mostrar(indice));
   item.append(boton);
   porId("steps").append(item);
@@ -140,24 +306,26 @@ pasos.forEach((paso, indice) => {
 
 porId("step-form").addEventListener("submit", evento => {
   evento.preventDefault();
-  const invalido = pasos[actual].campos.find(campo => !valido(campo));
+  const r = actualizar();
+  const invalido = primerError(actual);
   if (invalido) {
-    const error = porId("error");
-    const entrada = porId(invalido.id);
-    error.textContent = `Revisá «${invalido.etiqueta}». Ingresá un número ${invalido.positivo ? "mayor que cero" : "mayor o igual a cero"}, sin separador de miles y con hasta dos decimales.`;
-    error.hidden = false;
-    entrada.setAttribute("aria-invalid", "true");
-    entrada.focus();
+    const [campo, mensaje] = invalido;
+    porId("error").textContent = mensaje;
+    porId("error").hidden = false;
+    porId(campo).setAttribute("aria-invalid", "true");
+    porId(campo).focus();
     return;
   }
+  completos = Math.max(completos, actual + 1);
   if (actual < pasos.length - 1) {
     mostrar(actual + 1);
     return;
   }
-  const resultados = calcular(datos);
-  lista("summary-values", pasos.map(paso => [paso.salida, resultados[paso.resultado]]));
-  const producto = datos.nombre?.trim();
-  porId("summary-title").textContent = producto ? `Tu recorrido completo · ${producto}` : "Tu recorrido completo";
+  llenarLista(porId("summary-values"), [
+    ["Costo de vida mensual", importe(r.vida)], ["Costos operativos mensuales", importe(r.operativos)],
+    ["Tarifa base por hora", importe(r.tarifa)], ["Tarifa por hora con margen", importe(r.tarifaMargen)]
+  ]);
+  mostrarTarjetas(porId("summary-cards"), r);
   porId("workspace").hidden = true;
   porId("summary").hidden = false;
   actualizar();
@@ -167,16 +335,17 @@ porId("step-form").addEventListener("submit", evento => {
 porId("back").addEventListener("click", () => mostrar(actual - 1));
 porId("review").addEventListener("click", () => mostrar(actual));
 porId("example").addEventListener("click", () => {
-  if (Object.values(datos).some(Boolean) && !confirm("¿Querés reemplazar tus datos por el caso de práctica?")) return;
-  datos = { ...caso };
+  if (!confirm("¿Querés cargar el caso de práctica y reemplazar el recorrido actual?")) return;
+  datos = caso();
+  completos = pasos.length;
   mostrar(0);
   porId("notice").textContent = "Caso de práctica cargado.";
 });
 porId("reset").addEventListener("click", () => {
-  if (Object.values(datos).some(Boolean) && !confirm("¿Querés borrar los datos de este recorrido?")) return;
-  datos = {};
+  if (!confirm("¿Querés borrar los datos de este recorrido?")) return;
+  datos = inicial();
+  completos = 0;
   mostrar(0);
   porId("notice").textContent = "Se borraron los datos del recorrido.";
 });
-
 mostrar(0, false);

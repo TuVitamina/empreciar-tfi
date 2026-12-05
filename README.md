@@ -1,15 +1,26 @@
 # empreciar® · Prototipo web para el TFI
 
-Primera implementación del recorrido del TFI. Abrí `index.html` en un navegador con el resto de los archivos en la misma carpeta. La aplicación funciona sin conexión y conserva las entradas mientras la página siga abierta. El botón **Cargar caso de práctica** completa el ejercicio ficticio.
+Abrí `index.html` en un navegador con los demás archivos en la misma carpeta. El recorrido funciona sin conexión. Los datos de cada ejercicio viven en la página y se reinician al recargar o cerrar. **Cargar caso de práctica** completa un ejemplo ficticio.
 
-| Módulo | Entrada | Resultado |
+## Recorrido de aprendizaje
+
+Cada módulo tiene un objetivo, una explicación, una actividad, resultados que se actualizan al editar y una pregunta para revisar lo aprendido.
+
+| Módulo TFI | Actividad | Resultado |
 | --- | --- | --- |
-| Costo de vida | Importe personal mensual | Ingreso personal a cubrir |
-| Costos operativos | Importe operativo mensual | Costo de sostener la actividad |
-| Tarifa mínima por hora | Horas facturables al mes | (Costo de vida + costos operativos) / horas facturables |
-| Precio base | Horas por pieza o encargo y costos directos | Tarifa mínima × horas de trabajo + costos directos |
+| 1. Costo de vida | Registrar y clasificar cada gasto personal. Prorratear los importes anuales. | Total mensual y distribución por categoría. |
+| 2. Costos operativos | Clasificar los gastos del emprendimiento en fijos o variables y asignarles una categoría. | Total mensual y distribución por tipo. |
+| 3. Tarifa por hora | Estimar las horas facturables diarias y los días de trabajo del mes. Probar un margen por experiencia y especialización. | Horas facturables, total a cubrir, tarifa sin margen, tarifa con margen, diferencia y mínimo diario. |
+| 4. Precio base financiero | Registrar cada producto o servicio con nombre, descripción, dedicación y materiales directos por unidad o encargo. | Tarjeta por oferta con el costo del tiempo, materiales y precio base financiero. |
 
-La remuneración propia se incorpora por medio del costo de vida en este modelo inicial. Los costos directos de la oferta se suman en el último paso. Los cálculos conservan precisión hasta mostrar los resultados en pesos argentinos con dos decimales. Estas reglas y los campos agregados son decisiones provisionales de implementación. Antes del piloto, hay que cotejarlas con la planilla y los guiones del Kit, en particular el tratamiento de la remuneración y de los costos.
+## Correspondencia con el Kit y Base44
+
+La planilla del Kit aporta el contenido mínimo. La organización en módulos de aprendizaje y la explicación de tarifa por hora retoman el prototipo Base44. En Base44, Tarifa por Hora era el módulo 8. En el TFI ocupa el módulo 3, y Precio base financiero sigue el módulo 4 de la planilla.
+
+- La tarifa sin margen divide los costos mensuales acumulados entre las horas facturables. La tarifa con margen divide dicho resultado por (1 − margen expresado como fracción), según la planilla.
+- El precio base financiero suma a los materiales directos el tiempo de trabajo valorizado a la tarifa **con margen**, según la referencia del Módulo 4 a la celda N29 del Módulo 3.
+- La aplicación prorratea automáticamente el importe anual y propone trabajar con un mes representativo. La distribución expresa en pesos y porcentajes cuánto aporta cada grupo de gastos.
+- La experiencia de aprendizaje incluye explicaciones escritas. Los videos del Kit requieren vinculación con sus versiones definitivas.
 
 ## Verificación para el TFI
 
@@ -17,12 +28,8 @@ Ejecutá `node --test calculos.test.cjs` o seguí el recorrido en el navegador.
 
 | Caso | Salida esperada |
 | --- | --- |
-| $420.000 de costo de vida, $120.000 operativos, 90 horas facturables, 2,5 horas por pieza y $4.500 de costos directos | $6.000 por hora y $19.500 de precio base |
-| Los mismos datos con 60 horas facturables | $9.000 por hora y $27.000 de precio base |
-| Horas facturables vacías o iguales a cero | Tarifa pendiente y avance bloqueado hasta corregir el dato |
+| $420.000 de costo de vida, $120.000 operativos, 5 horas por día, 18 días, margen del 30 %, 2,5 horas por pieza y $4.500 de materiales | 90 horas facturables, $6.000 de tarifa sin margen, $8.571,43 de tarifa con margen y $25.928,57 de precio base financiero. |
+| Mismos datos con margen de 0 % | $6.000 por hora y $19.500 de precio base financiero. |
+| Horas diarias vacías o margen de 100 % | El avance queda bloqueado hasta corregir el dato. |
 
-En la clínica, registrá la versión y el resultado por tarea. Marcá si la participante completó el módulo de forma autónoma, con una pista, con ayuda directa o si quedó incompleto. Pedile que explique cómo cambiaría el precio base si tuviera menos horas facturables y los mismos costos.
-
-## Repositorio y acceso al piloto
-
-El código está preparado para un repositorio Git de alcance independiente. Para alojar esta versión estática, la raíz del sitio debe contener `index.html`, `style.css`, `calculos.js` y `app.js`. La publicación para las participantes requiere definir el alojamiento y el acceso al piloto.
+En la prueba con emprendedoras, registrá la versión y el resultado por tarea. Pedile a cada participante que explique qué cambiaría en su tarifa si tuviera menos horas facturables y los mismos costos.

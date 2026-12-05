@@ -54,3 +54,21 @@ footer { padding-block: 1rem 2rem; font-size: .9rem; }
   .workspace { grid-template-columns: 1fr; }
   nav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.lesson { margin-block: 1rem 1.4rem; padding: .85rem 1rem; border-left: .25rem solid var(--accent); background: #faf3e6; }
+h3 { margin: 0; font-size: 1.06rem; }
+.lesson h3:not(:first-child) { margin-top: .85rem; }
+.lesson p, .reflection p { margin-top: .3rem; }
+.reflection { margin-block: .8rem 1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.registro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; min-width: 0; border: 1px solid var(--line); border-radius: .5rem; padding: .85rem; }
+.registro legend { padding-inline: .35rem; font-weight: 700; }
+.registro button { justify-self: start; grid-column: 1 / -1; }
+textarea { width: 100%; min-height: 3.4rem; padding: .45rem .65rem; border: 1px solid #a59a87; border-radius: .4rem; background: white; color: inherit; font: inherit; resize: vertical; }
+.cards:not(:empty) { display: grid; gap: .7rem; margin-top: 1rem; }
+.tarjeta-oferta { padding: .85rem; border: 1px solid var(--line); border-radius: .5rem; background: #fffdf9; overflow-wrap: anywhere; }
+.tarjeta-oferta dl { margin-top: .5rem; }
+.tarjeta-oferta dl div:first-child { font-weight: 750; }
+#interpretation:empty { display: none; }
+@media (max-width: 460px) {
+  .registro { grid-template-columns: 1fr; }
+}

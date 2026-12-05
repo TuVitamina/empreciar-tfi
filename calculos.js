@@ -4,20 +4,41 @@ function leerNumero(texto) {
   const limpio = String(texto ?? "").trim();
   if (!/^\d+(?:[,.]\d{1,2})?$/.test(limpio)) return null;
   const numero = Number(limpio.replace(",", "."));
-  return Number.isFinite(numero) && numero <= 999999999 ? numero : null;
+  return numero <= 999999999 ? numero : null;
+}
+
+function mensualizar(registro) {
+  const importe = leerNumero(registro.importe);
+  if (importe === null) return null;
+  return registro.frecuencia === "anual" ? importe / 12 : importe;
+}
+
+function sumarRegistros(registros) {
+  if (!registros.length || registros.some(registro => mensualizar(registro) === null)) return null;
+  return registros.reduce((total, registro) => total + mensualizar(registro), 0);
 }
 
 function calcular(datos) {
-  const vida = leerNumero(datos.vida);
-  const operativos = leerNumero(datos.operativos);
-  const horasMes = leerNumero(datos.horasMes);
-  const horasOferta = leerNumero(datos.horasOferta);
-  const directos = leerNumero(datos.directos);
+  const vida = sumarRegistros(datos.vida);
+  const operativos = sumarRegistros(datos.operativos);
   const mensual = vida !== null && operativos !== null ? vida + operativos : null;
-  const tarifa = mensual !== null && horasMes > 0 ? mensual / horasMes : null;
-  const trabajo = tarifa !== null && horasOferta > 0 ? tarifa * horasOferta : null;
-  const precio = trabajo !== null && directos !== null ? trabajo + directos : null;
-  return { vida, operativos, mensual, tarifa, directos, trabajo, precio };
+  const horasDia = leerNumero(datos.horasDia);
+  const dias = leerNumero(datos.dias);
+  const margen = leerNumero(datos.margen);
+  const horasMes = horasDia > 0 && horasDia <= 24 && Number.isInteger(dias) && dias > 0 && dias <= 31
+    ? horasDia * dias : null;
+  const tarifa = mensual !== null && horasMes !== null ? mensual / horasMes : null;
+  const tarifaMargen = tarifa !== null && margen !== null && margen < 100 ? tarifa / (1 - margen / 100) : null;
+  const diario = tarifa === null ? null : tarifa * horasDia;
+  const diferencia = tarifaMargen === null ? null : tarifaMargen - tarifa;
+  const ofertas = datos.ofertas.map(oferta => {
+    const horas = leerNumero(oferta.horas);
+    const materiales = leerNumero(oferta.materiales);
+    const trabajo = tarifaMargen !== null && horas !== null ? tarifaMargen * horas : null;
+    const precio = trabajo !== null && materiales !== null ? trabajo + materiales : null;
+    return { ...oferta, trabajo, materiales, precio };
+  });
+  return { vida, operativos, mensual, horasMes, tarifa, tarifaMargen, diario, diferencia, ofertas };
 }
 
-if (typeof module !== "undefined") module.exports = { leerNumero, calcular };
+if (typeof module !== "undefined") module.exports = { leerNumero, mensualizar, sumarRegistros, calcular };

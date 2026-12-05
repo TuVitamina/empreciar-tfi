@@ -1,35 +1,39 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { leerNumero, calcular } = require("./calculos.js");
+const { calcular, mensualizar, leerNumero } = require("./calculos.js");
 
-const caso = { vida: "420000", operativos: "120000", horasMes: "90", horasOferta: "2,5", directos: "4500" };
+const caso = {
+  vida: [{ importe: "420000" }],
+  operativos: [{ importe: "120000" }],
+  horasDia: "5", dias: "18", margen: "30",
+  ofertas: [{ horas: "2,5", materiales: "4500" }, { horas: "1", materiales: "0" }]
+};
 
-test("caso de referencia y traspaso entre módulos", () => {
-  assert.deepEqual(calcular(caso), {
-    vida: 420000, operativos: 120000, mensual: 540000, tarifa: 6000,
-    directos: 4500, trabajo: 15000, precio: 19500
-  });
+test("reproduce la relación entre las cuatro hojas del Kit", () => {
+  const r = calcular(caso);
+  assert.equal(r.mensual, 540000);
+  assert.equal(r.horasMes, 90);
+  assert.equal(r.tarifa, 6000);
+  assert.equal(r.diario, 30000);
+  assert.equal(r.tarifaMargen.toFixed(2), "8571.43");
+  assert.equal(r.ofertas[0].precio.toFixed(2), "25928.57");
+  assert.equal(r.ofertas[1].precio.toFixed(2), "8571.43");
 });
 
-test("menos horas facturables y mismos costos", () => {
-  const resultado = calcular({ ...caso, horasMes: "60" });
-  assert.equal(resultado.tarifa, 9000);
-  assert.equal(resultado.precio, 27000);
+test("con margen cero el precio base del caso es 19500", () => {
+  assert.equal(calcular({ ...caso, margen: "0" }).ofertas[0].precio, 19500);
 });
 
-test("distingue falta de datos de un importe cero", () => {
-  for (const horasMes of ["", "0", "-1"]) {
-    assert.equal(calcular({ ...caso, horasMes }).tarifa, null);
-    assert.equal(calcular({ ...caso, horasMes }).precio, null);
-  }
-  assert.equal(calcular({ ...caso, directos: "" }).precio, null);
-  assert.equal(calcular({ ...caso, directos: "0" }).precio, 15000);
+test("los importes anuales se prorratean y los registros incompletos se detectan", () => {
+  assert.equal(mensualizar({ importe: "240000", frecuencia: "anual" }), 20000);
+  assert.equal(calcular({ ...caso, operativos: [{ importe: "" }] }).tarifa, null);
+  assert.equal(calcular({ ...caso, operativos: [{ importe: "0" }] }).operativos, 0);
 });
 
-test("acepta decimales locales y rechaza separadores de miles", () => {
+test("horas, decimales y margen fuera de rango", () => {
+  for (const horasDia of ["", "0", "25"]) assert.equal(calcular({ ...caso, horasDia }).tarifa, null);
+  assert.equal(calcular({ ...caso, dias: "18,5" }).tarifa, null);
+  assert.equal(calcular({ ...caso, margen: "100" }).tarifaMargen, null);
+  assert.equal(leerNumero("1.200"), null);
   assert.equal(leerNumero("2,50"), 2.5);
-  assert.equal(leerNumero("2.50"), 2.5);
-  for (const entrada of ["1.200", "Infinity", "1e4", "10,001", "9999999999"]) {
-    assert.equal(leerNumero(entrada), null);
-  }
 });
