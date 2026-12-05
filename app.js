@@ -82,6 +82,141 @@ let datos = inicial();
 let actual = 0;
 let completos = 0;
 
+const paginas = {
+  inicio: ["home-page", "home-title"],
+  biblioteca: ["library-page", "library-title"],
+  perfil: ["profile-page", "profile-title"],
+  soporte: ["support-page", "support-title"],
+  modulos: ["course-page", "step-title"]
+};
+
+const resumenModulos = [
+  "Identificá cuánto necesitás para sostener tu vida cada mes.",
+  "Ordená los costos fijos y variables de tu emprendimiento.",
+  "Calculá cuánto tiene que cubrir cada hora facturable.",
+  "Calculá un precio base para cada producto o servicio."
+];
+const simbolosModulos = ["♡", "▤", "◷", "$"];
+const titulosVideo = [
+  "Cómo registrar, clasificar y prorratear tus gastos.",
+  "Cómo distinguir costos fijos y variables y cargar sus importes.",
+  "Cómo cargar tus horas facturables y comparar las dos tarifas.",
+  "Cómo registrar una oferta e interpretar su precio base financiero."
+];
+// Cuando un tutorial esté listo, completá su identificador de YouTube.
+const videos = [null, null, null, null];
+
+let perfil = leerPerfil();
+let enPagina = "inicio";
+const aprobados = new Set();
+
+function leerPerfil() {
+  try {
+    return JSON.parse(localStorage.getItem("empreciar-perfil-v1")) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+function reflejarPerfil() {
+  porId("home-title").textContent = perfil.nombre
+    ? `Hola, ${perfil.nombre}` : "Aprendé a construir tus precios";
+  porId("profile-name").value = perfil.nombre ?? "";
+  porId("profile-work").value = perfil.actividad ?? "";
+}
+
+function mostrarPagina(nombre, enfocar = true) {
+  enPagina = nombre;
+  for (const [clave, [id]] of Object.entries(paginas)) porId(id).hidden = clave !== nombre;
+  for (const enlace of document.querySelectorAll("[data-page]")) {
+    if (enlace.dataset.page === nombre) enlace.setAttribute("aria-current", "page");
+    else enlace.removeAttribute("aria-current");
+  }
+  actualizar();
+  if (enfocar) porId(paginas[nombre][1]).focus();
+}
+
+function abrirModulo(indice) {
+  if (location.hash === "#modulos") {
+    mostrar(indice);
+    mostrarPagina("modulos");
+    return;
+  }
+  mostrar(indice, false);
+  location.hash = "modulos";
+}
+
+function leerPagina(enfocar = true) {
+  const hash = location.hash.slice(1);
+  mostrarPagina(Object.hasOwn(paginas, hash) ? hash : "inicio", enfocar);
+}
+
+function agregarTarjeta(paso, indice) {
+  const tarjeta = nodo("article", undefined, `module-card tema-${indice}`);
+  const marca = nodo("span", simbolosModulos[indice], "card-symbol");
+  marca.setAttribute("aria-hidden", "true");
+  const estado = nodo("span", "", "module-state");
+  estado.id = `estado-modulo-${indice}`;
+  const cabeza = nodo("div", undefined, "module-card-top");
+  cabeza.append(marca, estado);
+  const titulo = nodo("h3", `${indice + 1}. ${paso.titulo}`);
+  const boton = nodo("button", "Comenzar", "module-button");
+  boton.id = `abrir-modulo-${indice}`;
+  boton.type = "button";
+  boton.setAttribute("aria-label", `Abrir ${paso.titulo}`);
+  boton.addEventListener("click", () => abrirModulo(indice));
+  tarjeta.append(cabeza, titulo, nodo("p", resumenModulos[indice]), boton);
+  porId("module-cards").append(tarjeta);
+}
+
+function mostrarTutorial(indice) {
+  const entorno = porId("tutorial");
+  entorno.open = false;
+  porId("video-instructions").textContent = titulosVideo[indice];
+  const boton = porId("module-video");
+  const video = videos[indice];
+  const marco = porId("video-frame");
+  marco.replaceChildren();
+  boton.hidden = !video;
+  boton.onclick = video ? () => {
+    const reproductor = nodo("iframe");
+    reproductor.title = titulosVideo[indice];
+    reproductor.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video)}`;
+    reproductor.allowFullscreen = true;
+    marco.replaceChildren(reproductor);
+  } : null;
+}
+
+porId("profile-form").addEventListener("submit", evento => {
+  evento.preventDefault();
+  const nombre = porId("profile-name").value.trim();
+  if (!nombre) {
+    porId("profile-name").focus();
+    return;
+  }
+  perfil = { nombre, actividad: porId("profile-work").value.trim() };
+  let mensaje = "Perfil guardado en este navegador.";
+  try {
+    localStorage.setItem("empreciar-perfil-v1", JSON.stringify(perfil));
+  } catch {
+    mensaje = "El navegador bloqueó el guardado. Tu perfil está disponible durante esta sesión.";
+  }
+  reflejarPerfil();
+  porId("profile-feedback").textContent = mensaje;
+});
+
+porId("profile-clear").addEventListener("click", () => {
+  perfil = {};
+  try {
+    localStorage.removeItem("empreciar-perfil-v1");
+    porId("profile-feedback").textContent = "Se borró el perfil de este navegador.";
+  } catch {
+    porId("profile-feedback").textContent = "Se borró el perfil de la sesión. El navegador bloqueó el acceso al perfil guardado.";
+  }
+  reflejarPerfil();
+});
+window.addEventListener("hashchange", () => leerPagina());
+
 function nodo(tipo, texto, clase) {
   const elemento = document.createElement(tipo);
   if (texto !== undefined) elemento.textContent = texto;
@@ -231,10 +366,20 @@ function actualizar() {
   const maximo = pasos.findIndex((_, indice) => primerError(indice));
   const ultimoAccesible = maximo < 0 ? pasos.length - 1 : maximo;
   [...porId("steps").querySelectorAll("button")].forEach((boton, indice) => {
-    boton.disabled = indice > Math.min(ultimoAccesible, completos);
-    if (indice === actual && porId("summary").hidden) boton.setAttribute("aria-current", "step");
+    const bloqueado = indice > Math.min(ultimoAccesible, completos);
+    const finalizado = aprobados.has(indice) && (maximo < 0 || indice < maximo);
+    boton.disabled = bloqueado;
+    const tarjetaBoton = porId(`abrir-modulo-${indice}`);
+    tarjetaBoton.disabled = bloqueado;
+    tarjetaBoton.textContent = bloqueado ? "Completá el módulo anterior" : finalizado ? "Revisar módulo" : "Comenzar";
+    const estado = porId(`estado-modulo-${indice}`);
+    estado.textContent = finalizado ? "Completado" : "";
+    if (indice === actual && enPagina === "modulos" && porId("summary").hidden) boton.setAttribute("aria-current", "step");
     else boton.removeAttribute("aria-current");
   });
+  const progreso = [...aprobados].filter(indice => maximo < 0 || indice < maximo).length;
+  porId("course-progress").value = progreso;
+  porId("progress-text").textContent = `${progreso} de ${pasos.length} módulos completados`;
   porId("value").hidden = actual === 3;
   porId("value").textContent = importe(r[paso.clave] ?? null);
   porId("breakdown").hidden = actual === 3;
@@ -263,6 +408,7 @@ function mostrar(indice, enfocar = true) {
   porId("step-help").textContent = paso.objetivo;
   porId("concepts").textContent = paso.conceptos;
   porId("activity").textContent = paso.actividad;
+  mostrarTutorial(indice);
   porId("reflection").textContent = paso.reflexion;
   porId("result-title").textContent = paso.resultado;
   porId("interpretation").textContent = indice === 2
@@ -299,7 +445,8 @@ pasos.forEach((paso, indice) => {
   const item = nodo("li");
   const boton = nodo("button", `${indice + 1}. ${paso.titulo}`);
   boton.type = "button";
-  boton.addEventListener("click", () => mostrar(indice));
+  boton.addEventListener("click", () => abrirModulo(indice));
+  agregarTarjeta(paso, indice);
   item.append(boton);
   porId("steps").append(item);
 });
@@ -316,6 +463,7 @@ porId("step-form").addEventListener("submit", evento => {
     porId(campo).focus();
     return;
   }
+  aprobados.add(actual);
   completos = Math.max(completos, actual + 1);
   if (actual < pasos.length - 1) {
     mostrar(actual + 1);
@@ -337,6 +485,7 @@ porId("review").addEventListener("click", () => mostrar(actual));
 porId("example").addEventListener("click", () => {
   if (!confirm("¿Querés cargar el caso de práctica y reemplazar el recorrido actual?")) return;
   datos = caso();
+  aprobados.clear();
   completos = pasos.length;
   mostrar(0);
   porId("notice").textContent = "Caso de práctica cargado.";
@@ -344,8 +493,11 @@ porId("example").addEventListener("click", () => {
 porId("reset").addEventListener("click", () => {
   if (!confirm("¿Querés borrar los datos de este recorrido?")) return;
   datos = inicial();
+  aprobados.clear();
   completos = 0;
   mostrar(0);
   porId("notice").textContent = "Se borraron los datos del recorrido.";
 });
 mostrar(0, false);
+reflejarPerfil();
+leerPagina(false);

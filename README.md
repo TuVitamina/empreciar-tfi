@@ -33,3 +33,10 @@ Ejecutá `node --test calculos.test.cjs` o seguí el recorrido en el navegador.
 | Horas diarias vacías o margen de 100 % | El avance queda bloqueado hasta corregir el dato. |
 
 En la prueba con emprendedoras, registrá la versión y el resultado por tarea. Pedile a cada participante que explique qué cambiaría en su tarifa si tuviera menos horas facturables y los mismos costos.
+
+## Identidad, perfil y recursos
+
+- La portada retoma el menú lateral, los indicadores de avance y las tarjetas de la maqueta Base44. Montserrat se carga desde Google Fonts cuando hay conexión. El naranja principal se define en `style.css`.
+- El perfil local guarda un nombre o alias y una actividad creativa en el navegador. El progreso y los datos del ejercicio corresponden a la sesión abierta.
+- La biblioteca abre tres destinos directos de TuVitamina®: el newsletter, la categoría de descargables y la ficha del libro. Las preguntas frecuentes se consultan dentro de la app.
+- La sección «Cómo usar este módulo» queda disponible en los cuatro módulos. Para incorporar un tutorial, asignar el identificador de YouTube al módulo correspondiente en el arreglo `videos` de `app.js`. El reproductor se carga al pulsar «Ver video explicativo».
