@@ -144,9 +144,6 @@ details p { color: #61544b; font-size: .9rem; }
 .profile-form #profile-privacy, .privacy-note { color: #62544a; font-size: .81rem; }
 .course-tools { display: flex; justify-content: space-between; align-items: center; gap: .7rem; margin-bottom: 1rem; flex-wrap: wrap; }
 .course-tools > a, .site-footer a { color: var(--accent-dark); font-weight: 650; }
-.tutorial { background: #fff3e2; padding: .8rem 1rem; border: 1px solid #f3d6ad; border-radius: .55rem; margin-bottom: 1rem; }
-.tutorial button { margin-top: .65rem; }
-.tutorial iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; margin-top: .8rem; border-radius: .45rem; }
 .site-footer { display: flex; flex-wrap: wrap; gap: .65rem 1.15rem; padding: 1.2rem 0 1.7rem; border-top: 1px solid var(--line); font-size: .82rem; }
 @media (max-width: 1050px) {
   :root { --sidebar: 14.5rem; }
@@ -164,4 +161,39 @@ details p { color: #61544b; font-size: .9rem; }
 }
 @media (max-width: 520px) {
   .module-grid, .resource-grid, .faq-grid { grid-template-columns: 1fr; }
+}
+.video-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, .78fr);
+  align-items: center;
+  gap: 1.2rem;
+  margin-block: 0 1.3rem;
+  padding: 1.1rem;
+  background: #fffaf2;
+  border: 1px solid #f1d7b7;
+  border-radius: .85rem;
+}
+.video-card h2, .video-card h3 { color: var(--ink); margin: 0; }
+.video-card p { color: #62544a; font-size: .88rem; }
+.video-card a { display: inline-block; margin-top: .55rem; color: var(--accent-dark); font-size: .82rem; font-weight: 650; }
+.video-espacio {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .4rem;
+  padding: .85rem;
+  min-height: 7rem;
+  text-align: center;
+  color: #74401d;
+  background: #fff0db;
+  border-radius: .6rem;
+  font-size: .77rem;
+  font-weight: 650;
+}
+.video-simbolo { font-size: 1.55rem; line-height: 1; }
+.video-espacio.video-reproduccion { display: block; padding: 0; overflow: hidden; }
+.video-espacio iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
+#module-tutorial { grid-template-columns: 1fr; }
+@media (max-width: 620px) {
+  .video-card { grid-template-columns: 1fr; }
 }

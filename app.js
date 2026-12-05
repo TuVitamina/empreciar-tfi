@@ -97,14 +97,34 @@ const resumenModulos = [
   "Calculá un precio base para cada producto o servicio."
 ];
 const simbolosModulos = ["♡", "▤", "◷", "$"];
-const titulosVideo = [
-  "Cómo registrar, clasificar y prorratear tus gastos.",
-  "Cómo distinguir costos fijos y variables y cargar sus importes.",
-  "Cómo cargar tus horas facturables y comparar las dos tarifas.",
-  "Cómo registrar una oferta e interpretar su precio base financiero."
+const videoBienvenida = {
+  titulo: "Bienvenida a empreciar®",
+  descripcion: "Conocé cómo se conectan los cuatro módulos, cómo cargar el caso de práctica y dónde consultar los resultados y la ayuda.",
+  video: null
+};
+
+const tutoriales = [
+  {
+    titulo: "Tu costo de vida como punto de partida",
+    descripcion: "Entendé cómo se relaciona tu costo de vida con lo que necesitás cobrar. Mirá cómo registrar tus gastos, clasificarlos y prorratear los importes anuales.",
+    video: null
+  },
+  {
+    titulo: "Cómo ordenar tus costos operativos",
+    descripcion: "Reconocé qué gastos sostienen tu emprendimiento. Mirá cómo distinguir los costos fijos de los variables y cómo revisar su peso en el total mensual.",
+    video: null
+  },
+  {
+    titulo: "Cómo construir tu tarifa por hora",
+    descripcion: "Entendé por qué importa el tiempo que podés facturar. Mirá cómo cargar las horas y días de trabajo y cómo interpretar la diferencia entre la tarifa base y la tarifa con margen.",
+    video: null
+  },
+  {
+    titulo: "Cómo obtener tu precio base financiero",
+    descripcion: "Entendé cómo se combinan tu tiempo y tus materiales. Mirá cómo cargar un producto o servicio e interpretar su ficha antes de definir el precio de venta.",
+    video: null
+  }
 ];
-// Cuando un tutorial esté listo, completá su identificador de YouTube.
-const videos = [null, null, null, null];
 
 let perfil = leerPerfil();
 let enPagina = "inicio";
@@ -126,6 +146,12 @@ function reflejarPerfil() {
 }
 
 function mostrarPagina(nombre, enfocar = true) {
+  if (enPagina === "inicio" && nombre !== "inicio" && porId("welcome-video").querySelector("iframe")) {
+    mostrarVideo("welcome-video", videoBienvenida, "h2");
+  }
+  if (enPagina === "modulos" && nombre !== "modulos" && porId("module-tutorial").querySelector("iframe")) {
+    mostrarVideo("module-tutorial", tutoriales[actual], "h3");
+  }
   enPagina = nombre;
   for (const [clave, [id]] of Object.entries(paginas)) porId(id).hidden = clave !== nombre;
   for (const enlace of document.querySelectorAll("[data-page]")) {
@@ -169,22 +195,49 @@ function agregarTarjeta(paso, indice) {
   porId("module-cards").append(tarjeta);
 }
 
-function mostrarTutorial(indice) {
-  const entorno = porId("tutorial");
-  entorno.open = false;
-  porId("video-instructions").textContent = titulosVideo[indice];
-  const boton = porId("module-video");
-  const video = videos[indice];
-  const marco = porId("video-frame");
-  marco.replaceChildren();
-  boton.hidden = !video;
-  boton.onclick = video ? () => {
-    const reproductor = nodo("iframe");
-    reproductor.title = titulosVideo[indice];
-    reproductor.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video)}`;
-    reproductor.allowFullscreen = true;
-    marco.replaceChildren(reproductor);
-  } : null;
+function mostrarVideo(seccion, contenido, nivel) {
+  const contenedor = porId(seccion);
+  const idTitulo = `${seccion}-titulo`;
+  const recursos = contenido.video;
+  const titulo = nodo(nivel, contenido.titulo);
+  titulo.id = idTitulo;
+  contenedor.setAttribute("aria-labelledby", idTitulo);
+
+  const texto = nodo("div", undefined, "video-texto");
+  texto.append(titulo, nodo("p", contenido.descripcion));
+
+  const espacio = nodo("div", undefined, "video-espacio");
+  espacio.append(nodo("span", "▷", "video-simbolo"));
+  espacio.firstElementChild.setAttribute("aria-hidden", "true");
+
+  if (!recursos) {
+    espacio.append(nodo("span", "Video pendiente de incorporar"));
+    contenedor.replaceChildren(texto, espacio);
+    return;
+  }
+
+  const reproducir = nodo("button", "Ver video");
+  reproducir.type = "button";
+  reproducir.setAttribute("aria-label", `Ver video: ${contenido.titulo}`);
+
+  const enlace = nodo("a", "Abrir video en otra pestaña");
+  enlace.href = recursos.enlace;
+  enlace.target = "_blank";
+  enlace.rel = "noopener noreferrer";
+  texto.append(enlace);
+
+  reproducir.addEventListener("click", () => {
+    const visor = nodo("iframe");
+    visor.title = contenido.titulo;
+    visor.src = recursos.insertar;
+    visor.allowFullscreen = true;
+    visor.tabIndex = 0;
+    espacio.replaceChildren(visor);
+    espacio.classList.add("video-reproduccion");
+    visor.focus();
+  });
+  espacio.append(reproducir);
+  contenedor.replaceChildren(texto, espacio);
 }
 
 porId("profile-form").addEventListener("submit", evento => {
@@ -408,7 +461,7 @@ function mostrar(indice, enfocar = true) {
   porId("step-help").textContent = paso.objetivo;
   porId("concepts").textContent = paso.conceptos;
   porId("activity").textContent = paso.actividad;
-  mostrarTutorial(indice);
+  mostrarVideo("module-tutorial", tutoriales[indice], "h3");
   porId("reflection").textContent = paso.reflexion;
   porId("result-title").textContent = paso.resultado;
   porId("interpretation").textContent = indice === 2
@@ -498,6 +551,7 @@ porId("reset").addEventListener("click", () => {
   mostrar(0);
   porId("notice").textContent = "Se borraron los datos del recorrido.";
 });
+mostrarVideo("welcome-video", videoBienvenida, "h2");
 mostrar(0, false);
 reflejarPerfil();
 leerPagina(false);
