@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>empreciar® · Precio base</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="calculos.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap"><strong>empreciar<sup>®</sup></strong><span>Prototipo TFI</span></div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>Calculá tu precio base</h1><p>Conectá lo que necesitás para vivir con lo que te cuesta sostener tu trabajo creativo.</p></div>
+    <div class="tools"><button type="button" id="example" class="secondary">Cargar caso de práctica</button><button type="button" id="reset" class="secondary">Empezar de nuevo</button></div>
+  </div>
+  <nav aria-label="Módulos"><ol id="steps"></ol></nav>
+  <p id="notice" role="status" class="sr-only"></p>
+  <div id="workspace" class="workspace">
+    <section class="panel" aria-labelledby="step-title">
+      <p class="step-count" id="step-count"></p>
+      <h2 id="step-title" tabindex="-1"></h2>
+      <p id="step-help"></p>
+      <form id="step-form" novalidate>
+        <div id="fields" class="fields"></div>
+        <p id="error" role="alert" hidden></p>
+        <div class="actions"><button type="button" id="back" class="secondary">Atrás</button><button type="submit" id="next">Continuar</button></div>
+      </form>
+    </section>
+    <aside class="result" aria-labelledby="result-title">
+      <h2 id="result-title"></h2>
+      <output id="value" aria-labelledby="result-title"></output>
+      <p id="interpretation"></p>
+      <dl id="breakdown"></dl>
+    </aside>
+  </div>
+  <section id="summary" class="panel" aria-labelledby="summary-title" hidden>
+    <h2 id="summary-title" tabindex="-1">Tu recorrido completo</h2>
+    <dl id="summary-values"></dl>
+    <p>Si tuvieras menos horas facturables al mes y los mismos costos, ¿qué cambiaría en tu precio base y por qué?</p>
+    <button type="button" id="review" class="secondary">Revisar mis datos</button>
+  </section>
+  <footer>Importes en pesos argentinos. Usá cifras ficticias para la prueba. Al cerrar o recargar la página, se borran los datos.</footer>
+  <noscript>Activá JavaScript para usar la calculadora.</noscript>
+</main>
+</body>
+</html>
