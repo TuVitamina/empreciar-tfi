@@ -481,7 +481,7 @@ function llenarLista(elemento, entradas) {
   }));
 }
 
-const coloresGrafico = ["#bf5700", "#146966", "#664195", "#a12b4d", "#346192", "#627d29", "#9a6c14", "#345555"];
+const coloresGrafico = ["#0096a7", "#fab700", "#ea7fa8", "#454844", "#b9bd0c"];
 const porcentaje = new Intl.NumberFormat("es-AR", { style: "percent", maximumFractionDigits: 2 });
 
 function mostrarDistribucion() {
@@ -502,7 +502,11 @@ function mostrarDistribucion() {
   let inicio = 0;
   const capas = [];
   const filas = segmentos.map((segmento, indice) => {
-    const color = coloresGrafico[indice] ?? `hsl(${Math.round(indice * 137.5) % 360} 55% 43%)`;
+    const colorBase = coloresGrafico[indice % coloresGrafico.length];
+    const vuelta = Math.floor(indice / coloresGrafico.length);
+    const mezcla = vuelta % 2 ? "white" : "black";
+    const intensidad = Math.ceil(vuelta / 2);
+    const color = vuelta ? `color-mix(in srgb, ${colorBase}, ${mezcla} ${60 * intensidad / (intensidad + 1)}%)` : colorBase;
     if (segmento.valor > 0) {
       const fin = capas.length === positivos.length - 1 ? 100 : inicio + segmento.proporcion * 100;
       capas.push(`${color} ${inicio}% ${fin}%`);
