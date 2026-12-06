@@ -63,6 +63,7 @@ h3 { margin: 0; font-size: 1.06rem; }
 .registro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; min-width: 0; border: 1px solid var(--line); border-radius: .5rem; padding: .85rem; }
 .registro legend { padding-inline: .35rem; font-weight: 700; }
 .registro button { justify-self: start; grid-column: 1 / -1; }
+.gasto-practica strong { display: block; }
 textarea { width: 100%; min-height: 3.4rem; padding: .45rem .65rem; border: 1px solid #a59a87; border-radius: .4rem; background: white; color: inherit; font: inherit; resize: vertical; }
 .cards:not(:empty) { display: grid; gap: .7rem; margin-top: 1rem; }
 .tarjeta-oferta { padding: .85rem; border: 1px solid var(--line); border-radius: .5rem; background: #fffdf9; overflow-wrap: anywhere; }
@@ -144,6 +145,7 @@ details p { color: #61544b; font-size: .9rem; }
 .profile-form #profile-privacy, .privacy-note { color: #62544a; font-size: .81rem; }
 .course-tools { display: flex; justify-content: space-between; align-items: center; gap: .7rem; margin-bottom: 1rem; flex-wrap: wrap; }
 .course-tools > a, .site-footer a { color: var(--accent-dark); font-weight: 700; }
+.course-tools > a { text-decoration: none; }
 .site-footer { display: flex; flex-wrap: wrap; gap: .65rem 1.15rem; padding: 1.2rem 0 1.7rem; border-top: 1px solid var(--line); font-size: .82rem; }
 @media (max-width: 1050px) {
   :root { --sidebar: 14.5rem; }
@@ -206,8 +208,8 @@ details p { color: #61544b; font-size: .9rem; }
 }
 .sidebar-toggle:hover { background: #fff1dc; }
 #sidebar-arrow { font-size: 1.1rem; line-height: 1; color: var(--accent-dark); }
-.sidebar-logo { display: block; margin-top: auto; padding: 1.15rem .6rem .4rem; }
-.sidebar-logo img { display: block; width: min(100%, 8.25rem); height: 1.45rem; object-fit: cover; object-position: center; }
+.sidebar-logo { display: block; margin-top: auto; padding: 1.15rem .6rem .4rem; text-align: center; }
+.sidebar-logo img { display: block; width: min(100%, 8.25rem); height: 1.45rem; object-fit: cover; object-position: center; margin-inline: auto; }
 .sidebar-logo strong { font-size: .95rem; }
 @media (min-width: 761px) {
   .sidebar-collapsed { --sidebar: 7.65rem; }
