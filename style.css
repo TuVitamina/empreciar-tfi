@@ -132,9 +132,9 @@ progress { accent-color: #612801; width: min(42%, 19rem); height: 1.05rem; }
 .resource-library { background: var(--accent); }
 .resource-profile { background: #ea7fa8; }
 .resource-help { background: #b9bd0c; }
-button, .button-link { background: var(--accent); color: #28170c; font-weight: 700; }
+button, .button-link { background: var(--accent); color: #fafafa; font-weight: 700; }
 .button-link { min-height: 2.65rem; padding: .55rem .85rem; border-radius: .5rem; display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-size: .85rem; }
-button.secondary { background: #fff; }
+button.secondary { background: #fff; color: #28170c; }
 button:disabled { background: #f3eee8; color: #635950; opacity: 1; }
 .library-card h2, .faq-grid h2 { font-size: 1.15rem; }
 .faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
