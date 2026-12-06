@@ -304,3 +304,23 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 .oferta-estimacion p, .oferta-estimacion dl, #oferta-error { font-size: .83rem; }
 .oferta-estimacion dl div { display: flex; justify-content: space-between; gap: .55rem; }
 #oferta-error { color: #9a241b; }
+
+@media print {
+  @page recorrido { size: A4; margin: 12mm; }
+
+  :root:has(.imprimir-recorrido) { background: #fff; }
+  body.imprimir-recorrido {
+    page: recorrido;
+    min-height: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .imprimir-recorrido > :not(main.wrap),
+  .imprimir-recorrido > main.wrap > :not(#course-page),
+  .imprimir-recorrido #course-page > :not(#summary),
+  .imprimir-recorrido #summary button { display: none !important; }
+  .imprimir-recorrido > main.wrap { width: 100%; margin: 0; }
+  .imprimir-recorrido #course-page { padding: 0; min-height: 0; }
+  .imprimir-recorrido #summary h2 { break-after: avoid; }
+  .imprimir-recorrido #summary .tarjeta-oferta { break-inside: avoid; }
+}
