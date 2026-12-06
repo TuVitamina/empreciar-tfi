@@ -258,9 +258,9 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 .tarifa-tarjeta dt { font-size: .79rem; font-weight: 700; }
 .tarifa-tarjeta dd { margin: 0; text-align: left; font-weight: 700; overflow-wrap: anywhere; font-size: .95rem; }
 .tarifa-tarjeta .tarifa-origen { font-size: .71rem; font-style: italic; font-weight: 400; }
-.tarifa-tarjetas .tarifa-vida { background: #fbe5ee; color: #6e2344; }
-.tarifa-tarjetas .tarifa-operativos { background: #dff4f2; color: #15524f; }
-.tarifa-tarjetas .tarifa-total { background: #fff0cc; color: #614300; }
+.tarifa-tarjetas .tarifa-vida { background: color-mix(in srgb, #ea7fa8 24%, #fafafa); border-color: #ea7fa8; color: #454844; }
+.tarifa-tarjetas .tarifa-operativos { background: color-mix(in srgb, #0096a7 24%, #fafafa); border-color: #0096a7; color: #454844; }
+.tarifa-tarjetas .tarifa-total { background: color-mix(in srgb, #fab700 30%, #fafafa); border-color: #fab700; color: #454844; }
 .tarifa-orientacion { margin-top: 1rem; }
 .tarifa-orientacion h3:not(:first-child) { margin-top: .95rem; }
 .tarifa-orientacion p, .tarifa-consejos { font-size: .86rem; }
