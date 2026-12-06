@@ -16,13 +16,13 @@ header strong { font-size: 1.7rem; letter-spacing: -.045em; }
 header sup { color: #ffa651; font-size: .55em; margin-left: .15rem; }
 .intro { align-items: end; gap: 1rem; margin-block: 2.5rem 1.5rem; }
 h1, h2, p { margin: 0; }
-h1 { font: 500 clamp(2.25rem, 6vw, 4rem)/1.04 Georgia, serif; letter-spacing: -.045em; }
+h1 { font: 700 clamp(2.25rem, 6vw, 4rem)/1.04 "Montserrat", "Segoe UI", sans-serif; letter-spacing: -.045em; }
 h2 { font-size: 1.5rem; line-height: 1.2; }
 p { margin-top: .65rem; }
 .intro p, #step-help, footer, small { color: #62594c; }
 .tools { display: flex; gap: .55rem; flex-wrap: wrap; }
 button, input, select { font: inherit; color: inherit; }
-button { min-height: 2.65rem; padding: .48rem .9rem; border: 1px solid transparent; border-radius: .5rem; background: var(--accent); font-weight: 650; cursor: pointer; }
+button { min-height: 2.65rem; padding: .48rem .9rem; border: 1px solid transparent; border-radius: .5rem; background: var(--accent); font-weight: 700; cursor: pointer; }
 button.secondary { background: #fffdf9; border-color: var(--line); }
 button:disabled { cursor: default; opacity: .58; }
 :focus-visible { outline: 3px solid #854400; outline-offset: 3px; }
@@ -36,13 +36,13 @@ nav button[aria-current="step"] { background: #ffe5c3; border-color: #ad5800; }
 .result h2 { font-size: 1.14rem; }
 .step-count { color: #864200; margin: 0 0 .38rem; font-weight: 700; font-size: .9rem; }
 .fields { display: grid; gap: .8rem; margin-block: 1.2rem; }
-label { display: block; font-weight: 650; margin-bottom: .15rem; }
+label { display: block; font-weight: 700; margin-bottom: .15rem; }
 small { display: block; margin-top: .2rem; }
 input, select { width: 100%; min-height: 2.6rem; padding: .45rem .65rem; border: 1px solid #a59a87; border-radius: .4rem; background: white; }
 input[aria-invalid="true"] { border: 2px solid #a12919; }
 #error { color: #a12919; margin: 0 0 .85rem; }
 #next { margin-left: auto; }
-output { display: block; margin-top: .25rem; font-size: clamp(1.7rem, 5vw, 2.65rem); line-height: 1.15; font-weight: 750; overflow-wrap: anywhere; }
+output { display: block; margin-top: .25rem; font-size: clamp(1.7rem, 5vw, 2.65rem); line-height: 1.15; font-weight: 700; overflow-wrap: anywhere; }
 dl { margin: 1rem 0 0; }
 dl div { border-top: 1px solid var(--line); padding-block: .45rem; }
 dd { margin: 0; text-align: right; overflow-wrap: anywhere; min-width: 0; }
@@ -67,7 +67,7 @@ textarea { width: 100%; min-height: 3.4rem; padding: .45rem .65rem; border: 1px 
 .cards:not(:empty) { display: grid; gap: .7rem; margin-top: 1rem; }
 .tarjeta-oferta { padding: .85rem; border: 1px solid var(--line); border-radius: .5rem; background: #fffdf9; overflow-wrap: anywhere; }
 .tarjeta-oferta dl { margin-top: .5rem; }
-.tarjeta-oferta dl div:first-child { font-weight: 750; }
+.tarjeta-oferta dl div:first-child { font-weight: 700; }
 #interpretation:empty { display: none; }
 @media (max-width: 460px) {
   .registro { grid-template-columns: 1fr; }
@@ -87,26 +87,25 @@ body { min-height: 100vh; }
 .wrap { width: min(calc(100% - var(--sidebar) - 4rem), 75rem); margin-left: calc(var(--sidebar) + max(2rem, (100% - var(--sidebar) - 75rem) / 2)); }
 .sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar); overflow: auto; background: var(--paper); padding: 1.55rem 1rem; border-right: 1px solid var(--line); }
 .sidebar a { color: inherit; text-decoration: none; }
-.brand { display: block; margin: 0 .5rem 2rem; padding: .12rem 0 .2rem .65rem; border-left: .34rem solid var(--accent); }
-.brand-wordmark { display: block; color: #64696c; font-family: "Montserrat", "Segoe UI", sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: -.025em; }
+.brand { display: block; margin: 0 0 1.65rem; padding: .12rem 0 .2rem .65rem; border-left: .34rem solid var(--accent); }
+.page-heading .brand-wordmark { display: block; color: #64696c; font-family: "Montserrat", "Segoe UI", sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: -.025em; }
 .brand-em { color: var(--accent); }
 .brand-wordmark sup { font-size: .65em; vertical-align: .15em; margin-left: .03em; }
-.brand-caption { display: block; color: #62544a; font-size: .72rem; margin-top: .45rem; }
+.page-heading .brand-caption { display: block; color: #62544a; font-size: .72rem; margin-top: .45rem; }
 .sidebar nav { display: grid; gap: .3rem; }
-.sidebar nav a, .sidebar nav button { display: block; padding: .65rem .7rem; border: 0; border-radius: .55rem; color: var(--ink); font-weight: 650; font-size: .85rem; background: transparent; }
+.sidebar nav a, .sidebar nav button { display: block; padding: .65rem .7rem; border: 0; border-radius: .55rem; color: var(--ink); font-weight: 700; font-size: .85rem; background: transparent; }
 .sidebar nav a:hover, .sidebar nav button:not(:disabled):hover, .sidebar [aria-current] { background: #fff1dc; color: #733000; }
 .sidebar nav ol { display: grid; grid-template-columns: 1fr; gap: .15rem; margin: 0; }
-.sidebar .nav-label { margin: .9rem .7rem .05rem; color: #62544a; font-size: .68rem; font-weight: 750; text-transform: uppercase; letter-spacing: .065em; }
+.sidebar .nav-label { margin: .9rem .7rem .05rem; color: #62544a; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .065em; }
 .sidebar nav button { min-height: 2.55rem; }
 .sidebar nav button:disabled { opacity: .62; }
 .page { padding-block: clamp(1.5rem, 5vw, 3.8rem) 1.5rem; min-height: 45vh; }
 .page-heading { background: transparent; color: var(--ink); margin-bottom: 1.65rem; }
-.page-heading h1 { font: 800 clamp(1.9rem, 4vw, 3.35rem)/1.07 "Montserrat", "Segoe UI", sans-serif; letter-spacing: -.05em; }
+.page-heading h1 { font: 700 clamp(1.9rem, 4vw, 3.35rem)/1.07 "Montserrat", "Segoe UI", sans-serif; letter-spacing: -.05em; }
 .page-heading p { max-width: 56ch; color: #5e5148; }
-.page-heading .eyebrow { color: var(--accent-dark); font-weight: 750; letter-spacing: .07em; font-size: .72rem; margin: 0 0 .65rem; }
 .progress-panel { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; padding: 1.45rem clamp(1rem, 4vw, 2rem); margin-bottom: 2.15rem; color: #311b0b; background: linear-gradient(110deg, #ef7d00, #ffb13f); border-radius: .95rem; }
 .progress-panel h2 { font-size: 1.2rem; }
-.progress-panel p { margin-top: .2rem; font-weight: 600; font-size: .86rem; }
+.progress-panel p { margin-top: .2rem; font-weight: 700; font-size: .86rem; }
 progress { accent-color: #612801; width: min(42%, 19rem); height: 1.05rem; }
 .module-grid, .resource-grid, .faq-grid { display: grid; gap: 1rem; }
 .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 1rem 1.5rem; }
@@ -117,7 +116,7 @@ progress { accent-color: #612801; width: min(42%, 19rem); height: 1.05rem; }
 .module-card p, .library-card p { margin: 0; color: #62544a; font-size: .87rem; }
 .module-card button, .library-card .button-link { margin-top: auto; }
 .module-card p, .library-card p { padding-bottom: .4rem; }
-.card-symbol { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .7rem; background: var(--symbol-bg, #ffe6bf); color: var(--symbol-fg, #793700); font-size: 1.29rem; font-weight: 750; }
+.card-symbol { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .7rem; background: var(--symbol-bg, #ffe6bf); color: var(--symbol-fg, #793700); font-size: 1.29rem; font-weight: 700; }
 .tema-0, .library-card:nth-child(1) { --symbol-bg: #fbe5ee; --symbol-fg: #a1235a; }
 .tema-1, .library-card:nth-child(2) { --symbol-bg: #e6eaff; --symbol-fg: #34499c; }
 .tema-2 { --symbol-bg: #eee5ff; --symbol-fg: #6643ad; }
@@ -144,7 +143,7 @@ details p { color: #61544b; font-size: .9rem; }
 .profile-form .actions { margin-top: .95rem; justify-content: flex-start; flex-wrap: wrap; }
 .profile-form #profile-privacy, .privacy-note { color: #62544a; font-size: .81rem; }
 .course-tools { display: flex; justify-content: space-between; align-items: center; gap: .7rem; margin-bottom: 1rem; flex-wrap: wrap; }
-.course-tools > a, .site-footer a { color: var(--accent-dark); font-weight: 650; }
+.course-tools > a, .site-footer a { color: var(--accent-dark); font-weight: 700; }
 .site-footer { display: flex; flex-wrap: wrap; gap: .65rem 1.15rem; padding: 1.2rem 0 1.7rem; border-top: 1px solid var(--line); font-size: .82rem; }
 @media (max-width: 1050px) {
   :root { --sidebar: 14.5rem; }
@@ -152,7 +151,6 @@ details p { color: #61544b; font-size: .9rem; }
 }
 @media (max-width: 760px) {
   .sidebar { position: static; width: 100%; padding: 1rem; border: 0; border-bottom: 1px solid var(--line); }
-  .brand { margin: 0 0 .7rem; }
   .sidebar nav { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem; }
   .sidebar .nav-label { display: none; }
   .sidebar nav ol { display: none; }
@@ -176,7 +174,7 @@ details p { color: #61544b; font-size: .9rem; }
 }
 .video-card h2, .video-card h3 { color: var(--ink); margin: 0; }
 .video-card p { color: #62544a; font-size: .88rem; }
-.video-card a { display: inline-block; margin-top: .55rem; color: var(--accent-dark); font-size: .82rem; font-weight: 650; }
+.video-card a { display: inline-block; margin-top: .55rem; color: var(--accent-dark); font-size: .82rem; font-weight: 700; }
 .video-espacio {
   display: grid;
   place-content: center;
@@ -189,7 +187,7 @@ details p { color: #61544b; font-size: .9rem; }
   background: #fff0db;
   border-radius: .6rem;
   font-size: .77rem;
-  font-weight: 650;
+  font-weight: 700;
 }
 .video-simbolo { font-size: 1.55rem; line-height: 1; }
 .video-espacio.video-reproduccion { display: block; padding: 0; overflow: hidden; }
@@ -223,3 +221,6 @@ details p { color: #61544b; font-size: .9rem; }
   .sidebar-logo { margin-top: .7rem; padding-top: .55rem; }
   .sidebar-toggle { align-self: flex-start; }
 }
+
+.sidebar-toggle[aria-expanded="false"] #sidebar-arrow { order: 1; }
+cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }

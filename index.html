@@ -6,21 +6,17 @@
 <title>empreciar® · Precio base</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700;750;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 <script defer src="calculos.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
 <aside class="sidebar" aria-label="Navegación de empreciar">
-  <button type="button" class="sidebar-toggle secondary" id="sidebar-toggle" aria-expanded="true" aria-controls="sidebar-panel">
-    <span id="sidebar-arrow" aria-hidden="true">←</span><span id="sidebar-toggle-label">Cerrar menú</span>
+  <button type="button" class="sidebar-toggle secondary" id="sidebar-toggle" aria-label="Cerrar menú" aria-expanded="true" aria-controls="sidebar-panel">
+    <span id="sidebar-arrow" aria-hidden="true">&lt;</span><span>Menú</span>
   </button>
   <div class="sidebar-panel" id="sidebar-panel">
-    <a class="brand" href="#inicio">
-      <strong class="brand-wordmark"><span class="brand-em">em</span>preciar<sup>®</sup></strong>
-      <span class="brand-caption">Calculadora creativa para la sostenibilidad.</span>
-    </a>
     <nav aria-label="Recorrido y recursos">
       <a href="#inicio" data-page="inicio">Inicio</a>
       <p class="nav-label">Módulos de aprendizaje</p>
@@ -38,10 +34,9 @@
 </aside>
 <main class="wrap">
   <section id="home-page" class="page" aria-labelledby="home-title">
-    <header class="page-heading">
-
-      <h1 id="home-title" tabindex="-1">Fijá precios sostenibles</h1>
-      <p>Cuatro módulos para pasar de tus costos personales al precio base financiero de tus productos o servicios.</p>
+    <header class="page-heading brand">
+      <h1 id="home-title" class="brand-wordmark" tabindex="-1"><span class="brand-em">em</span>preciar<sup>®</sup></h1>
+      <p class="brand-caption">Calculadora creativa para la sostenibilidad.</p>
     </header>
     <section id="welcome-video" class="video-card"></section>
     <div class="progress-panel">
@@ -77,7 +72,7 @@
     </div>
   </section>
   <section id="profile-page" class="page" aria-labelledby="profile-title" hidden>
-    <header class="page-heading"><h1 id="profile-title" tabindex="-1">Mi perfil</h1><p>Personalizá cómo te recibe empreciar®.</p></header>
+    <header class="page-heading"><h1 id="profile-title" tabindex="-1">Mi perfil</h1><p>Guardá tu nombre o alias y tu actividad creativa.</p></header>
     <form id="profile-form" class="panel profile-form">
       <label for="profile-name">¿Cómo querés que te llamemos?</label><input id="profile-name" maxlength="60" required>
       <label for="profile-work">Actividad creativa (opcional)</label><input id="profile-work" maxlength="100" placeholder="Por ejemplo, cerámica o encuadernación">

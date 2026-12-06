@@ -98,8 +98,8 @@ const resumenModulos = [
 ];
 const simbolosModulos = ["♡", "▤", "◷", "$"];
 const videoBienvenida = {
-  titulo: "Bienvenida a empreciar®",
-  descripcion: "Conocé cómo se conectan los cuatro módulos, cómo cargar el caso de práctica y dónde consultar los resultados y la ayuda.",
+  titulo: "Tu precio también cuenta tu historia.",
+  descripcion: "Empecemos por conocer cómo usar esta app.",
   video: null
 };
 
@@ -139,8 +139,6 @@ function leerPerfil() {
 }
 
 function reflejarPerfil() {
-  porId("home-title").textContent = perfil.nombre
-    ? `Hola, ${perfil.nombre}` : "Fijá precios sostenibles";
   porId("profile-name").value = perfil.nombre ?? "";
   porId("profile-work").value = perfil.actividad ?? "";
 }
@@ -276,8 +274,8 @@ function presentarMenu(abierto) {
   porId("sidebar-panel").hidden = !abierto;
   document.body.classList.toggle("sidebar-collapsed", !abierto);
   botonMenu.setAttribute("aria-expanded", String(abierto));
-  porId("sidebar-arrow").textContent = abierto ? "←" : "→";
-  porId("sidebar-toggle-label").textContent = abierto ? "Cerrar menú" : "Abrir menú";
+  porId("sidebar-arrow").textContent = abierto ? "<" : ">";
+  botonMenu.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
 }
 
 botonMenu.addEventListener("click", () => presentarMenu(botonMenu.getAttribute("aria-expanded") !== "true"));
