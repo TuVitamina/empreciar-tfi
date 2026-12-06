@@ -159,6 +159,8 @@ details p { font-size: .9rem; }
 .course-tools > a, .site-footer a { color: var(--ink); font-weight: 700; }
 .course-tools > a { justify-self: start; text-decoration: none; }
 .site-footer { display: flex; flex-wrap: wrap; gap: .65rem 1.15rem; padding: 1.2rem 0 1.7rem; border-top: 1px solid var(--line); font-size: .82rem; }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { color: var(--accent); }
 @media (max-width: 1050px) {
   :root { --sidebar: 14.5rem; }
   .resource-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
