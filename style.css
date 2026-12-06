@@ -27,7 +27,7 @@ button:disabled { cursor: default; opacity: .58; }
 :focus-visible { outline: 3px solid #854400; outline-offset: 3px; }
 nav ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; gap: .55rem; padding: 0; margin: 0 0 1rem; }
 nav button { background: #eeeae0; text-align: left; width: 100%; height: 100%; }
-nav button[aria-current="step"] { background: #ffe5c3; border-color: #ad5800; }
+nav button[aria-current="step"] { background: #ffe5c3; color: var(--on-soft-orange); border-color: #ad5800; }
 .workspace, .course-tools { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1rem; }
 .workspace { align-items: start; }
 .panel, .result { border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); }
@@ -56,7 +56,7 @@ footer { padding-block: 1rem 2rem; font-size: .9rem; }
   nav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.lesson { margin-block: 1rem 1.4rem; padding: .85rem 1rem; border-left: .25rem solid var(--accent); background: #faf3e6; }
+.lesson { margin-block: 1rem 1.4rem; padding: .85rem 1rem; border-left: .25rem solid var(--accent); background: #faf3e6; color: var(--on-soft-orange); }
 h3 { margin: 0; font-size: 1.06rem; }
 .lesson h3:not(:first-child) { margin-top: .85rem; }
 .lesson p, .reflection p { margin-top: .3rem; }
@@ -79,7 +79,7 @@ textarea { width: 100%; min-height: 3.4rem; padding: .45rem .65rem; border: 1px 
   background: #fcfaf5;
   --accent: #ef7d00;
   --ink: #000;
-  --on-orange: #28170c;
+  --on-soft-orange: #733000;
   --on-brand: #fafafa;
   --example-ink: #64696c;
   --line: #e9dfd3;
@@ -97,7 +97,7 @@ body { min-height: 100vh; }
 .page-heading .brand-caption { display: block; font-size: .72rem; margin-top: .45rem; }
 .sidebar nav { display: grid; gap: .3rem; }
 .sidebar nav a, .sidebar nav button { display: block; padding: .65rem .7rem; border: 0; border-radius: .55rem; color: var(--ink); font-weight: 700; font-size: .85rem; background: transparent; }
-.sidebar nav a:hover, .sidebar nav button:not(:disabled):hover, .sidebar [aria-current] { background: #fff1dc; color: var(--ink); }
+.sidebar nav a:hover, .sidebar nav button:not(:disabled):hover, .sidebar [aria-current] { background: #fff1dc; color: var(--on-soft-orange); }
 .sidebar nav ol { display: grid; grid-template-columns: 1fr; gap: .15rem; margin: 0; }
 .sidebar .nav-label { margin: .9rem .7rem .05rem; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .065em; }
 .sidebar nav button { min-height: 2.55rem; }
@@ -105,7 +105,7 @@ body { min-height: 100vh; }
 .page-heading { background: transparent; color: var(--ink); margin-bottom: 1.65rem; }
 .page-heading h1 { font: 700 clamp(1.9rem, 4vw, 3.35rem)/1.07 "Montserrat", "Segoe UI", sans-serif; letter-spacing: -.05em; }
 .page-heading p { max-width: 56ch; }
-.progress-panel { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; padding: 1.45rem clamp(1rem, 4vw, 2rem); margin-bottom: 2.15rem; color: var(--on-orange); background: linear-gradient(110deg, #ef7d00, #ffb13f); border-radius: .95rem; }
+.progress-panel { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; padding: 1.45rem clamp(1rem, 4vw, 2rem); margin-bottom: 2.15rem; color: var(--on-brand); background: linear-gradient(110deg, #ef7d00, #ffb13f); border-radius: .95rem; }
 .progress-panel h2 { font-size: 1.2rem; }
 .progress-panel p { margin-top: .2rem; font-weight: 700; font-size: .86rem; }
 progress { accent-color: #0096a7; width: min(42%, 19rem); height: 1.05rem; }
@@ -125,16 +125,16 @@ progress { accent-color: #0096a7; width: min(42%, 19rem); height: 1.05rem; }
 .tema-3 { --symbol-bg: #b9bd0c; --symbol-fg: var(--on-brand); }
 .library-card:nth-child(1) { --symbol-bg: #ea7fa8; --symbol-fg: var(--on-brand); }
 .library-card:nth-child(2) { --symbol-bg: #0096a7; --symbol-fg: var(--on-brand); }
-.library-card:nth-child(3) { --symbol-bg: var(--accent); --symbol-fg: var(--on-orange); }
+.library-card:nth-child(3) { --symbol-bg: var(--accent); --symbol-fg: var(--on-brand); }
 .module-state { font-size: .75rem; font-weight: 700; }
 .resource-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .resource-card { display: grid; gap: .3rem; padding: 1rem; color: var(--on-brand); text-decoration: none; }
 .resource-card:hover, .button-link:hover { text-decoration: underline; }
 .resource-card span { font-size: .83rem; }
-.resource-library { background: var(--accent); color: var(--on-orange); }
+.resource-library { background: var(--accent); }
 .resource-profile { background: #ea7fa8; }
 .resource-help { background: #b9bd0c; }
-button, .button-link { background: var(--accent); color: var(--on-orange); font-weight: 700; }
+button, .button-link { background: var(--accent); color: var(--on-brand); font-weight: 700; }
 .button-link { min-height: 2.65rem; padding: .55rem .85rem; border-radius: .5rem; display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-size: .85rem; }
 button.secondary { background: #fff; color: var(--ink); }
 button:disabled { background: #f3eee8; color: var(--ink); opacity: 1; }
@@ -190,6 +190,7 @@ details p { font-size: .9rem; }
   min-height: 7rem;
   text-align: center;
   background: #fff0db;
+  color: var(--on-soft-orange);
   border-radius: .6rem;
   font-size: .77rem;
   font-weight: 700;
@@ -209,8 +210,8 @@ details p { font-size: .9rem; }
   min-height: 2.45rem; padding: .42rem .58rem; align-self: flex-end;
   font-size: .74rem; white-space: nowrap;
 }
-.sidebar-toggle:hover { background: #fff1dc; }
-#sidebar-arrow { font-size: 1.1rem; line-height: 1; color: var(--ink); }
+.sidebar-toggle:hover { background: #fff1dc; color: var(--on-soft-orange); }
+#sidebar-arrow { font-size: 1.1rem; line-height: 1; }
 .sidebar-logo { display: block; margin-top: auto; padding: 1.15rem .6rem .4rem; text-align: center; }
 .sidebar-logo img { display: block; width: min(100%, 8.25rem); height: 1.45rem; object-fit: cover; object-position: center; margin-inline: auto; }
 .sidebar-logo strong { font-size: .95rem; }
@@ -256,7 +257,7 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 .tarifa-tarjetas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; margin-top: .6rem; }
 .tarifa-tarjetas .tarifa-tarjeta {
   display: grid; align-content: start; gap: .35rem; margin: 0; padding: .72rem;
-  border: 1px solid var(--line); border-radius: .6rem; background: #fff8e9;
+  border: 1px solid var(--line); border-radius: .6rem; background: #fff8e9; color: var(--on-soft-orange);
 }
 .tarifa-tarjeta dt { font-size: .79rem; font-weight: 700; }
 .tarifa-tarjeta dd { margin: 0; text-align: left; font-weight: 700; overflow-wrap: anywhere; font-size: .95rem; }
@@ -284,7 +285,7 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 .tarjeta-oferta { display: flex; flex-direction: column; gap: .48rem; }
 .tarjeta-oferta p { margin: 0; font-size: .84rem; }
 .oferta-encabezado, .oferta-precio { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem; }
-.oferta-tipo { background: #f8efdf; border-radius: .3rem; padding: .16rem .4rem; font-size: .7rem; }
+.oferta-tipo { background: #f8efdf; color: var(--on-soft-orange); border-radius: .3rem; padding: .16rem .4rem; font-size: .7rem; }
 .oferta-detalle { font-size: .8rem; }
 .oferta-detalle div { display: flex; justify-content: space-between; gap: .7rem; }
 .tarjeta-oferta .oferta-detalle div:first-child { font-weight: 400; }
@@ -298,8 +299,8 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 #oferta-dialog::backdrop { background: #211a15a6; }
 #oferta-form .fields { gap: .65rem; }
 #oferta-form .actions { margin-top: 1rem; }
-.oferta-estimacion { padding: .8rem; background: #fff4e2; border: 1px solid #efd3ab; border-radius: .6rem; }
-.oferta-estimacion output { color: var(--ink); font-size: 1.55rem; }
+.oferta-estimacion { padding: .8rem; background: #fff4e2; color: var(--on-soft-orange); border: 1px solid #efd3ab; border-radius: .6rem; }
+.oferta-estimacion output { font-size: 1.55rem; }
 .oferta-estimacion p, .oferta-estimacion dl, #oferta-error { font-size: .83rem; }
 .oferta-estimacion dl div { display: flex; justify-content: space-between; gap: .55rem; }
 
