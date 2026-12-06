@@ -207,7 +207,7 @@ details p { color: #61544b; font-size: .9rem; }
 .sidebar-toggle:hover { background: #fff1dc; }
 #sidebar-arrow { font-size: 1.1rem; line-height: 1; color: var(--accent-dark); }
 .sidebar-logo { display: block; margin-top: auto; padding: 1.15rem .6rem .4rem; }
-.sidebar-logo img { display: block; width: min(100%, 8.25rem); height: auto; }
+.sidebar-logo img { display: block; width: min(100%, 8.25rem); height: 1.45rem; object-fit: cover; object-position: center; }
 .sidebar-logo strong { font-size: .95rem; }
 @media (min-width: 761px) {
   .sidebar-collapsed { --sidebar: 7.65rem; }
@@ -224,3 +224,10 @@ details p { color: #61544b; font-size: .9rem; }
 
 .sidebar-toggle[aria-expanded="false"] #sidebar-arrow { order: 1; }
 cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
+
+.sumar-vida { align-self: end; }
+.error-vida { grid-column: 1 / -1; color: #9a241b; }
+.error-vida:empty { display: none; }
+#campo-fields-notasVida:focus::placeholder { color: transparent; }
+#breakdown .gasto-confirmado small { margin-top: .12rem; }
+#breakdown .gasto-confirmado button { min-height: 2rem; font-size: .72rem; margin: .45rem .3rem 0 0; }

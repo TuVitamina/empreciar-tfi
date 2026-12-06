@@ -2,6 +2,13 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { calcular, mensualizar, leerNumero } = require("./calculos.js");
 
+test("convierte todas las frecuencias del costo de vida a importes mensuales", () => {
+  assert.equal(mensualizar({ importe: "120000", frecuencia: "anual" }), 10000);
+  assert.equal(mensualizar({ importe: "60000", frecuencia: "semestral" }), 10000);
+  assert.equal(mensualizar({ importe: "10000", frecuencia: "mensual" }), 10000);
+  assert.equal(mensualizar({ importe: "5000", frecuencia: "quincenal" }), 10000);
+});
+
 const caso = {
   vida: [{ importe: "420000" }],
   operativos: [{ importe: "120000" }],

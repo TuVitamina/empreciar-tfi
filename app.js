@@ -23,8 +23,8 @@ const pasos = [
   {
     titulo: "Costo de vida",
     objetivo: "Reconocer cuánto necesitás cubrir cada mes para sostener tu vida y por qué ese importe es el punto de partida de tus precios.",
-    conceptos: "Clasificá los gastos personales y del hogar. Si pagás un gasto una vez por año, dividilo en 12 meses para conocer su incidencia mensual. Podés usar las categorías como referencia y sumar las que necesites.",
-    actividad: "Registrá cada gasto, su categoría y el importe. La fecha es opcional. Trabajá con los gastos de un mes representativo y con la parte mensual de los pagos anuales.",
+    conceptos: "Clasificá tus gastos personales y del hogar. La app convierte cada importe a su equivalente mensual según la frecuencia. Para los gastos quincenales, cuenta dos pagos por mes.",
+    actividad: "Registrá cada gasto con su categoría, importe y frecuencia. La fecha es opcional. Presioná «Sumar a la cuenta» para incorporarlo al listado y al total mensual.",
     reflexion: "¿Qué gasto solías dejar afuera al pensar cuánto necesitás ganar?",
     resultado: "Costo de vida mensual", clave: "vida", filas: "vida"
   },
@@ -55,7 +55,7 @@ const pasos = [
 ];
 
 const inicial = () => ({
-  vida: [{ categoria: "", descripcion: "", importe: "", frecuencia: "mensual", fecha: "" }],
+  vida: [],
   operativos: [{ tipo: "Fijo", categoria: "", descripcion: "", importe: "", frecuencia: "mensual", fecha: "" }],
   horasDia: "", dias: "", margen: "30", notas: "", notasVida: "",
   ofertas: [{ tipo: "Producto", nombre: "", descripcion: "", horas: "", materiales: "" }]
@@ -79,6 +79,9 @@ const moneda = new Intl.NumberFormat("es-AR", { style: "currency", currency: "AR
 const cantidad = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
 const importe = valor => valor === null ? "—" : moneda.format(valor);
 let datos = inicial();
+const nuevoGastoVida = () => ({ categoria: "", descripcion: "", importe: "", frecuencia: "mensual", fecha: "" });
+let borradorVida = nuevoGastoVida();
+let vidaEnEdicion = null;
 let actual = 0;
 let completos = 0;
 
@@ -313,6 +316,7 @@ function crearCampo(host, estado, clave, etiqueta, opciones = {}) {
   if (opciones.tipo) entrada.type = opciones.tipo;
   if (opciones.numero) entrada.inputMode = "decimal";
   if (opciones.requerido) entrada.required = true;
+  if (opciones.ejemplo) entrada.placeholder = opciones.ejemplo;
   entrada.value = estado[clave] ?? "";
   fila.append(nombre, entrada);
   if (opciones.sugerencias) {
@@ -359,7 +363,7 @@ function camposDeFila(host, fila, grupo, indice) {
         }));
       } });
     }
-    campo("categoria", "Categoría", { sugerencias: grupo === "vida" ? vidaCategorias : costosCategorias[fila.tipo], requerido: true });
+    campo("categoria", "Categoría", { sugerencias: costosCategorias[fila.tipo], requerido: true });
     campo("descripcion", "Descripción");
     campo("fecha", "Fecha (opcional)", { tipo: "date" });
     campo("importe", "Importe ($)", { numero: true, requerido: true });
@@ -375,6 +379,94 @@ function camposDeFila(host, fila, grupo, indice) {
     caja.append(quitar);
   }
   host.append(caja);
+}
+
+function reiniciarGastoVida() {
+  borradorVida = nuevoGastoVida();
+  vidaEnEdicion = null;
+}
+
+function errorGastoVida(campo, mensaje) {
+  const entrada = porId(campo);
+  porId("error-vida").textContent = mensaje;
+  entrada.focus();
+}
+
+function mostrarFormularioVida(host) {
+  const caja = nodo("fieldset", undefined, "registro");
+  caja.id = "gasto-vida";
+  caja.append(nodo("legend", vidaEnEdicion === null ? "Gasto personal" : "Editar gasto personal"));
+  const campo = (clave, etiqueta, opciones = {}) => crearCampo(caja, borradorVida, clave, etiqueta, {
+    ...opciones, alCambiar: () => { porId("error-vida").textContent = ""; }
+  });
+  campo("categoria", "Categoría", { sugerencias: vidaCategorias, requerido: true });
+  campo("descripcion", "Descripción");
+  campo("fecha", "Fecha (opcional)", { tipo: "date" });
+  campo("importe", "Importe ($)", { numero: true, requerido: true });
+  campo("frecuencia", "Frecuencia del importe", { valores: ["anual", "semestral", "mensual", "quincenal"] });
+  const sumar = nodo("button", "Sumar a la cuenta", "sumar-vida");
+  sumar.type = "button";
+  sumar.addEventListener("click", () => {
+    if (!borradorVida.categoria.trim()) return errorGastoVida("campo-gasto-vida-categoria", "Elegí o escribí una categoría para el gasto.");
+    if (mensualizar(borradorVida) === null) return errorGastoVida("campo-gasto-vida-importe", "Ingresá un importe válido.");
+    const gasto = { ...borradorVida, categoria: borradorVida.categoria.trim(), descripcion: borradorVida.descripcion.trim() };
+    if (vidaEnEdicion === null) datos.vida.push(gasto);
+    else datos.vida[vidaEnEdicion] = gasto;
+    reiniciarGastoVida();
+    mostrar(0, false);
+    porId("campo-gasto-vida-categoria").focus();
+    porId("notice").textContent = "La cuenta de costo de vida se actualizó.";
+  });
+  const error = nodo("p", "", "error-vida");
+  error.id = "error-vida";
+  error.setAttribute("role", "alert");
+  caja.append(sumar, error);
+  if (vidaEnEdicion !== null) {
+    const cancelar = nodo("button", "Cancelar edición", "secondary");
+    cancelar.type = "button";
+    cancelar.addEventListener("click", () => {
+      reiniciarGastoVida();
+      mostrar(0, false);
+      porId("campo-gasto-vida-categoria").focus();
+    });
+    caja.append(cancelar);
+  }
+  host.append(caja);
+  crearCampo(host, datos, "notasVida", "Notas sobre tu costo de vida (opcional)", {
+    multilinea: true, ejemplo: "Ejemplo: En marzo pago el seguro del auto. Voy a revisar si el importe cambió respecto del año pasado."
+  });
+}
+
+function mostrarCuentaVida(elemento) {
+  elemento.replaceChildren(...datos.vida.map((gasto, indice) => {
+    const fila = nodo("div", undefined, "gasto-confirmado");
+    const concepto = nodo("dt", gasto.descripcion || gasto.categoria);
+    concepto.append(nodo("small", [gasto.descripcion && gasto.categoria, gasto.frecuencia, gasto.fecha].filter(Boolean).join(" · ")));
+    const monto = nodo("dd", `${importe(mensualizar(gasto))} por mes`);
+    const editar = nodo("button", "Editar", "secondary");
+    editar.type = "button";
+    editar.setAttribute("aria-label", `Editar gasto: ${gasto.descripcion || gasto.categoria}`);
+    editar.addEventListener("click", () => {
+      borradorVida = { ...gasto };
+      vidaEnEdicion = indice;
+      mostrar(0, false);
+      porId("campo-gasto-vida-categoria").focus();
+    });
+    const quitar = nodo("button", "Quitar", "secondary");
+    quitar.type = "button";
+    quitar.setAttribute("aria-label", `Quitar gasto: ${gasto.descripcion || gasto.categoria}`);
+    quitar.addEventListener("click", () => {
+      datos.vida.splice(indice, 1);
+      if (vidaEnEdicion === indice) reiniciarGastoVida();
+      else if (vidaEnEdicion !== null && vidaEnEdicion > indice) vidaEnEdicion -= 1;
+      mostrar(0, false);
+      porId("campo-gasto-vida-categoria").focus();
+      porId("notice").textContent = "Gasto quitado de la cuenta.";
+    });
+    concepto.append(editar, quitar);
+    fila.append(concepto, monto);
+    return fila;
+  }));
 }
 
 function llenarLista(elemento, entradas) {
@@ -413,6 +505,9 @@ function mostrarTarjetas(elemento, resultados) {
 }
 
 function primerError(indice) {
+  if (indice === 0) {
+    return datos.vida.length ? null : ["campo-gasto-vida-categoria", "Sumá al menos un gasto a la cuenta para continuar."];
+  }
   const paso = pasos[indice];
   if (paso.filas) {
     for (const [i, fila] of datos[paso.filas].entries()) {
@@ -459,8 +554,13 @@ function actualizar() {
   porId("progress-text").textContent = `${progreso} de ${pasos.length} módulos completados`;
   porId("value").hidden = actual === 3;
   porId("value").textContent = importe(r[paso.clave] ?? null);
-  porId("breakdown").hidden = actual === 3;
-  if (actual === 0) llenarLista(porId("breakdown"), distribucion(datos.vida, "categoria"));
+  porId("breakdown").hidden = actual === 3 || (actual === 0 && !datos.vida.length);
+  if (actual === 0) {
+    porId("interpretation").textContent = datos.vida.length
+      ? "Equivalente mensual de los gastos que sumaste a la cuenta."
+      : "Todavía no sumaste gastos a la cuenta.";
+    mostrarCuentaVida(porId("breakdown"));
+  }
   if (actual === 1) llenarLista(porId("breakdown"), [
     ...distribucion(datos.operativos, "tipo"), ...distribucion(datos.operativos, "categoria")
   ]);
@@ -496,7 +596,9 @@ function mostrar(indice, enfocar = true) {
   porId("next").textContent = indice === pasos.length - 1 ? "Ver mi recorrido" : "Continuar";
   const campos = porId("fields");
   campos.replaceChildren();
-  if (paso.filas) {
+  if (indice === 0) {
+    mostrarFormularioVida(campos);
+  } else if (paso.filas) {
     const grupo = paso.filas;
     datos[grupo].forEach((fila, i) => camposDeFila(campos, fila, grupo, i));
     const agregar = nodo("button", grupo === "ofertas" ? "Agregar otro producto o servicio" : "Agregar otro gasto", "secondary");
@@ -507,7 +609,6 @@ function mostrar(indice, enfocar = true) {
       campos.querySelector("fieldset:last-of-type input, fieldset:last-of-type select")?.focus();
     });
     campos.append(agregar);
-    if (grupo === "vida") crearCampo(campos, datos, "notasVida", "Notas sobre tu costo de vida (opcional)", { multilinea: true });
   } else {
     crearCampo(campos, datos, "horasDia", "Horas facturables por día", { numero: true, requerido: true });
     crearCampo(campos, datos, "dias", "Días de trabajo al mes", { numero: true, requerido: true });
@@ -562,6 +663,7 @@ porId("review").addEventListener("click", () => mostrar(actual));
 porId("example").addEventListener("click", () => {
   if (!confirm("¿Querés cargar el caso de práctica y reemplazar el recorrido actual?")) return;
   datos = caso();
+  reiniciarGastoVida();
   aprobados.clear();
   completos = pasos.length;
   mostrar(0);
@@ -570,6 +672,7 @@ porId("example").addEventListener("click", () => {
 porId("reset").addEventListener("click", () => {
   if (!confirm("¿Querés borrar los datos de este recorrido?")) return;
   datos = inicial();
+  reiniciarGastoVida();
   aprobados.clear();
   completos = 0;
   mostrar(0);

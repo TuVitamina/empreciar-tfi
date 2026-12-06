@@ -10,7 +10,10 @@ function leerNumero(texto) {
 function mensualizar(registro) {
   const importe = leerNumero(registro.importe);
   if (importe === null) return null;
-  return registro.frecuencia === "anual" ? importe / 12 : importe;
+  if (registro.frecuencia === "anual") return importe / 12;
+  if (registro.frecuencia === "semestral") return importe / 6;
+  if (registro.frecuencia === "quincenal") return importe * 2;
+  return importe;
 }
 
 function sumarRegistros(registros) {
