@@ -79,6 +79,7 @@ const moneda = new Intl.NumberFormat("es-AR", { style: "currency", currency: "AR
 const cantidad = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
 const importe = valor => valor === null ? "—" : moneda.format(valor);
 let datos = inicial();
+let enCasoDePractica = false;
 const gastos = {
   vida: {
     nombre: "Gasto personal", titulo: "Distribución de tu costo de vida",
@@ -439,6 +440,28 @@ function mostrarFormularioGastos(host, grupo) {
   });
 }
 
+function mostrarTarjetasDeGastos(host, grupo) {
+  datos[grupo].forEach((gasto, indice) => {
+    const tarjeta = nodo("fieldset", undefined, "registro gasto-practica");
+    tarjeta.append(nodo("legend", `${gastos[grupo].nombre} ${indice + 1} · En la cuenta`));
+    const campos = [
+      ["Tipo de gasto", grupo === "operativos" ? gasto.tipo : ""],
+      ["Categoría", gasto.categoria],
+      ["Descripción", gasto.descripcion],
+      ["Fecha", gasto.fecha],
+      ["Importe", importe(leerNumero(gasto.importe))],
+      ["Frecuencia del importe", gasto.frecuencia]
+    ];
+    for (const [etiqueta, valor] of campos) {
+      if (!valor) continue;
+      const campo = nodo("div", undefined, "field");
+      campo.append(nodo("strong", etiqueta), nodo("span", valor));
+      tarjeta.append(campo);
+    }
+    host.append(tarjeta);
+  });
+}
+
 function mostrarCuentaGastos(elemento, grupo) {
   elemento.replaceChildren(...datos[grupo].map((gasto, indice) => {
     const fila = nodo("div", undefined, "gasto-confirmado");
@@ -766,6 +789,7 @@ function mostrar(indice, enfocar = true) {
   campos.replaceChildren();
   campos.hidden = verCatalogo;
   if (gastos[paso.filas]) {
+    if (enCasoDePractica) mostrarTarjetasDeGastos(campos, paso.filas);
     mostrarFormularioGastos(campos, paso.filas);
   } else if (!verCatalogo) {
     crearCampo(campos, datos, "horasDia", "Horas facturables por día", { numero: true, requerido: true });
@@ -823,6 +847,7 @@ porId("review").addEventListener("click", () => mostrar(actual));
 porId("example").addEventListener("click", () => {
   if (!confirm("¿Querés cargar el caso de práctica y reemplazar el recorrido actual?")) return;
   datos = caso();
+  enCasoDePractica = true;
   filtroOferta = "Producto";
   ediciones.vida = nuevaEdicion("vida");
   ediciones.operativos = nuevaEdicion("operativos");
@@ -834,6 +859,7 @@ porId("example").addEventListener("click", () => {
 porId("reset").addEventListener("click", () => {
   if (!confirm("¿Querés borrar los datos de este recorrido?")) return;
   datos = inicial();
+  enCasoDePractica = false;
   filtroOferta = "Producto";
   ediciones.vida = nuevaEdicion("vida");
   ediciones.operativos = nuevaEdicion("operativos");
