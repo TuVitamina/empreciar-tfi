@@ -34,11 +34,14 @@
   </div>
 </aside>
 <main class="wrap">
-  <section id="home-page" class="page" aria-labelledby="home-title">
-    <header class="page-heading brand">
-      <h1 id="home-title" class="brand-wordmark" tabindex="-1"><span class="brand-em">em</span>preciar<sup>®</sup></h1>
+  <div class="app-heading">
+    <header class="brand">
+      <p id="home-title" class="brand-wordmark" tabindex="-1"><span class="brand-em">em</span>preciar<sup>®</sup></p>
       <p class="brand-caption">Calculadora creativa para la sostenibilidad.</p>
     </header>
+    <div class="tools" id="course-tools" hidden><button type="button" id="example" class="secondary">Cargar ejemplo</button><button type="button" id="reset" class="secondary">Empezar de nuevo</button></div>
+  </div>
+  <section id="home-page" class="page" aria-labelledby="home-title">
     <section id="welcome-video" class="video-card"></section>
     <div class="progress-panel">
       <div><h2>Tu progreso</h2><p id="progress-text" aria-live="polite"></p></div>
@@ -132,7 +135,6 @@
     </form>
   </section>
   <div id="course-page" class="page" hidden>
-    <div class="course-tools"><a href="#inicio"><span aria-hidden="true">&lt;</span> Inicio</a><div class="tools"><button type="button" id="example" class="secondary">Cargar ejemplo</button><button type="button" id="reset" class="secondary">Empezar de nuevo</button></div></div>
   <p id="notice" role="status" class="sr-only"></p>
   <div id="workspace" class="workspace">
     <section class="panel" aria-labelledby="step-title">
@@ -237,7 +239,10 @@
     </dialog>
     <p class="privacy-note">Importes en pesos argentinos. Usá cifras ficticias para la prueba. Los datos del ejercicio se borran al recargar o cerrar.</p>
   </div>
-  <footer class="site-footer"><div><strong>Jimena Caballero® | TuVitamina®</strong><br>© 2026 | Todos los derechos reservados.</div><a href="https://tuvitamina.work/" target="_blank" rel="noopener noreferrer">Web</a><a href="https://www.instagram.com/tuvitamina/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://ar.linkedin.com/in/jimena-caballero-di" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
+  <footer class="site-footer">
+    <div class="footer-links"><a href="https://tuvitamina.work/" target="_blank" rel="noopener noreferrer">Web</a><a href="https://www.instagram.com/tuvitamina/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://ar.linkedin.com/in/jimena-caballero-di" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    <div class="footer-copyright"><strong>Jimena Caballero® | TuVitamina®</strong><br>© 2026 | Todos los derechos reservados.</div>
+  </footer>
   <noscript>Activá JavaScript para usar la calculadora.</noscript>
 </main>
 </body>
