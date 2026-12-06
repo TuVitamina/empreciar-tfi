@@ -118,20 +118,20 @@ progress { accent-color: #612801; width: min(42%, 19rem); height: 1.05rem; }
 .module-card button, .library-card .button-link { margin-top: auto; }
 .module-card p, .library-card p { padding-bottom: .4rem; }
 .card-symbol { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .7rem; background: var(--symbol-bg, #ffe6bf); color: var(--symbol-fg, #793700); font-size: 1.29rem; font-weight: 700; }
-.tema-0 { --symbol-bg: color-mix(in srgb, #ea7fa8 30%, #fafafa); --symbol-fg: #454844; }
-.tema-1 { --symbol-bg: color-mix(in srgb, #0096a7 30%, #fafafa); --symbol-fg: #454844; }
-.tema-2 { --symbol-bg: color-mix(in srgb, #fab700 30%, #fafafa); --symbol-fg: #454844; }
-.tema-3 { --symbol-bg: color-mix(in srgb, #b9bd0c 30%, #fafafa); --symbol-fg: #454844; }
+.tema-0 { --symbol-bg: #ea7fa8; --symbol-fg: #454844; }
+.tema-1 { --symbol-bg: #0096a7; --symbol-fg: #252019; }
+.tema-2 { --symbol-bg: #fab700; --symbol-fg: #454844; }
+.tema-3 { --symbol-bg: #b9bd0c; --symbol-fg: #454844; }
 .library-card:nth-child(1) { --symbol-bg: #fbe5ee; --symbol-fg: #a1235a; }
 .library-card:nth-child(2) { --symbol-bg: #e6eaff; --symbol-fg: #34499c; }
 .module-state { color: #236447; font-size: .75rem; font-weight: 700; }
 .resource-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .resource-card { display: grid; gap: .3rem; padding: 1rem; color: var(--ink); text-decoration: none; }
 .resource-card:hover, .button-link:hover { text-decoration: underline; }
-.resource-card span { color: #534b45; font-size: .83rem; }
-.resource-library { background: color-mix(in srgb, var(--accent) 16%, #fafafa); }
-.resource-profile { background: color-mix(in srgb, #ea7fa8 20%, #fafafa); }
-.resource-help { background: color-mix(in srgb, #b9bd0c 19%, #fafafa); }
+.resource-card span { font-size: .83rem; }
+.resource-library { background: var(--accent); }
+.resource-profile { background: #ea7fa8; }
+.resource-help { background: #b9bd0c; }
 button, .button-link { background: var(--accent); color: #28170c; font-weight: 700; }
 .button-link { min-height: 2.65rem; padding: .55rem .85rem; border-radius: .5rem; display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-size: .85rem; }
 button.secondary { background: #fff; }
@@ -260,9 +260,9 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 .tarifa-tarjeta dt { font-size: .79rem; font-weight: 700; }
 .tarifa-tarjeta dd { margin: 0; text-align: left; font-weight: 700; overflow-wrap: anywhere; font-size: .95rem; }
 .tarifa-tarjeta .tarifa-origen { font-size: .71rem; font-style: italic; font-weight: 400; }
-.tarifa-tarjetas .tarifa-vida { background: color-mix(in srgb, #ea7fa8 24%, #fafafa); border-color: #ea7fa8; color: #454844; }
-.tarifa-tarjetas .tarifa-operativos { background: color-mix(in srgb, #0096a7 24%, #fafafa); border-color: #0096a7; color: #454844; }
-.tarifa-tarjetas .tarifa-total { background: color-mix(in srgb, #fab700 30%, #fafafa); border-color: #fab700; color: #454844; }
+.tarifa-tarjetas .tarifa-vida { background: #ea7fa8; border-color: #ea7fa8; color: var(--ink); }
+.tarifa-tarjetas .tarifa-operativos { background: #0096a7; border-color: #0096a7; color: #252019; }
+.tarifa-tarjetas .tarifa-total { background: #fab700; border-color: #fab700; color: #454844; }
 .tarifa-orientacion { margin-top: 1rem; }
 .tarifa-orientacion h3:not(:first-child) { margin-top: .95rem; }
 .tarifa-orientacion p, .tarifa-consejos { font-size: .86rem; }
