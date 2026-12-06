@@ -849,36 +849,15 @@ porId("step-form").addEventListener("submit", evento => {
 porId("back").addEventListener("click", () => mostrar(actual - 1));
 porId("review").addEventListener("click", () => mostrar(actual));
 porId("download-summary").addEventListener("click", () => {
-  const resumen = porId("summary").cloneNode(true);
-  resumen.querySelectorAll("button").forEach(boton => boton.remove());
-  const archivo = new Blob([`<!doctype html>
-<html lang="es-AR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tu recorrido completo · empreciar®</title>
-  <style>
-    body { margin: 2rem auto; padding: 0 1rem; max-width: 48rem; font: 1rem/1.5 Montserrat, system-ui, sans-serif; color: #252019; }
-    dl div, .oferta-encabezado, .oferta-precio { display: flex; justify-content: space-between; gap: .75rem; }
-    dl div, .oferta-precio { border-top: 1px solid #ddd4c4; padding: .45rem 0; }
-    dd { margin: 0; text-align: right; }
-    article { margin: 1rem 0; padding: 1rem; border: 1px solid #ddd4c4; border-radius: .5rem; overflow-wrap: anywhere; }
-    h3 { margin: 0; }
-    @media print { article { break-inside: avoid; } }
-  </style>
-</head>
-<body>
-  <main>${resumen.outerHTML}</main>
-</body>
-</html>`], { type: "text/html;charset=utf-8" });
-  const enlace = nodo("a");
-  const url = URL.createObjectURL(archivo);
-  enlace.href = url;
-  enlace.download = "empreciar-mi-recorrido.html";
-  document.body.append(enlace);
-  enlace.click();
-  enlace.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  const titulo = document.title;
+  const periodo = porId("summary-date").dateTime.slice(0, 7);
+  document.title = `empreciar-mi-recorrido-${periodo}`;
+  document.body.classList.add("imprimir-recorrido");
+  window.addEventListener("afterprint", () => {
+    document.body.classList.remove("imprimir-recorrido");
+    document.title = titulo;
+  }, { once: true });
+  window.print();
 });
 porId("example").addEventListener("click", () => {
   if (!confirm("¿Querés cargar el caso de práctica y reemplazar el recorrido actual?")) return;
