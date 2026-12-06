@@ -734,6 +734,7 @@ function primerError(indice) {
 }
 
 function actualizar() {
+  porId("example").setAttribute("aria-pressed", String(enCasoDePractica));
   const r = calcular(datos);
   const paso = pasos[actual];
   const maximo = pasos.findIndex((_, indice) => primerError(indice));
