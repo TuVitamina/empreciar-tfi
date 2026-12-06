@@ -88,9 +88,10 @@ body { min-height: 100vh; }
 .sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar); overflow: auto; background: var(--paper); padding: 1.55rem 1rem; border-right: 1px solid var(--line); }
 .sidebar a { color: inherit; text-decoration: none; }
 .brand { display: block; margin: 0 .5rem 2rem; padding: .12rem 0 .2rem .65rem; border-left: .34rem solid var(--accent); }
-.brand strong { display: block; font-size: 1.6rem; letter-spacing: -.055em; line-height: 1; font-weight: 800; }
-.brand sup { color: var(--accent-dark); font-size: .5em; margin-left: .1em; }
-.brand span { display: block; color: #62544a; font-size: .72rem; margin-top: .45rem; }
+.brand-wordmark { display: block; color: #64696c; font-family: "Montserrat", "Segoe UI", sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: -.025em; }
+.brand-em { color: var(--accent); }
+.brand-wordmark sup { font-size: .65em; vertical-align: .15em; margin-left: .03em; }
+.brand-caption { display: block; color: #62544a; font-size: .72rem; margin-top: .45rem; }
 .sidebar nav { display: grid; gap: .3rem; }
 .sidebar nav a, .sidebar nav button { display: block; padding: .65rem .7rem; border: 0; border-radius: .55rem; color: var(--ink); font-weight: 650; font-size: .85rem; background: transparent; }
 .sidebar nav a:hover, .sidebar nav button:not(:disabled):hover, .sidebar [aria-current] { background: #fff1dc; color: #733000; }
