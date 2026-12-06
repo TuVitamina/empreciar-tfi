@@ -176,12 +176,13 @@ details p { font-size: .9rem; }
   margin-block: 0 1.3rem;
   padding: 1.1rem;
   background: #fffaf2;
+  color: #64696c;
   border: 1px solid #f1d7b7;
   border-radius: .85rem;
 }
-.video-card h2, .video-card h3 { color: var(--ink); margin: 0; }
+.video-card h2, .video-card h3 { margin: 0; }
 .video-card p { font-size: .88rem; }
-.video-card a { display: inline-block; margin-top: .55rem; color: var(--ink); font-size: .82rem; font-weight: 700; }
+.video-card a { display: inline-block; margin-top: .55rem; color: inherit; font-size: .82rem; font-weight: 700; }
 .video-espacio {
   display: grid;
   place-content: center;
