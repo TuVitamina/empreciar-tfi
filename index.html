@@ -25,6 +25,7 @@
       <a href="#biblioteca" data-page="biblioteca">Biblioteca de recursos</a>
       <a href="#perfil" data-page="perfil">Mi perfil</a>
       <a href="#soporte" data-page="soporte">Preguntas frecuentes</a>
+      <a href="#opiniones" data-page="opiniones">Calificar y enviar comentarios</a>
     </nav>
     <a class="sidebar-logo" href="https://tuvitamina.work/" target="_blank" rel="noopener noreferrer">
       <img id="sidebar-logo-image" src="%C3%ADconos%20marca%20h-40.png" alt="TuVitamina®">
@@ -45,10 +46,11 @@
     </div>
     <h2 id="modules-title">Módulos de aprendizaje</h2>
     <div id="module-cards" class="module-grid" aria-labelledby="modules-title"></div>
-    <div class="resource-grid">
+    <div class="resource-grid home-resource-grid">
       <a class="resource-card resource-library" href="#biblioteca"><strong>Biblioteca de recursos</strong><span>Newsletter, descargables y el libro</span></a>
       <a class="resource-card resource-profile" href="#perfil"><strong>Mi perfil</strong><span>Identificá tu actividad creativa</span></a>
       <a class="resource-card resource-help" href="#soporte"><strong>Preguntas frecuentes</strong><span>Ayuda para usar la app y entender los cálculos</span></a>
+      <a class="resource-card resource-feedback" href="#opiniones"><strong>Calificar y enviar comentarios</strong><span>Contanos cómo te fue con la app</span></a>
     </div>
   </section>
   <section id="library-page" class="page" aria-labelledby="library-title" hidden>
@@ -96,6 +98,24 @@
         <details><summary>¿El precio base financiero es el precio de venta?</summary><p>Es la referencia que obtenés con tu tarifa y los materiales directos por unidad. Para decidir el precio de venta también podés evaluar el público, el canal y las condiciones de comercialización.</p></details>
       </section>
     </div>
+  </section>
+  <section id="feedback-page" class="page" aria-labelledby="feedback-title" hidden>
+    <header class="page-heading"><h1 id="feedback-title" tabindex="-1">Calificar y enviar comentarios</h1><p>Tu devolución nos ayuda a mejorar esta versión de prueba de empreciar®.</p></header>
+    <form id="feedback-form" class="panel feedback-form">
+      <label for="feedback-rating">¿Qué tan útil te resultó la app?</label>
+      <select id="feedback-rating" required>
+        <option value="">Elegí una calificación</option>
+        <option value="1">1 · Nada útil</option>
+        <option value="2">2 · Poco útil</option>
+        <option value="3">3 · Algo útil</option>
+        <option value="4">4 · Útil</option>
+        <option value="5">5 · Muy útil</option>
+      </select>
+      <label for="feedback-comment">¿Qué te sirvió o qué mejorarías? (opcional)</label>
+      <textarea id="feedback-comment" maxlength="500" rows="4" placeholder="Ejemplo: En el módulo de costos operativos me costó encontrar el total."></textarea>
+      <p>Se abrirá tu aplicación de correo con el mensaje preparado. Podés revisarlo antes de enviarlo.</p>
+      <button type="submit">Continuar al correo</button>
+    </form>
   </section>
   <div id="course-page" class="page" hidden>
     <div class="course-tools"><a href="#inicio"><span aria-hidden="true">&lt;</span> Inicio</a><div class="tools"><button type="button" id="example" class="secondary">Cargar ejemplo</button><button type="button" id="reset" class="secondary">Empezar de nuevo</button></div></div>
