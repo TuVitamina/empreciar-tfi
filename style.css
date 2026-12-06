@@ -104,7 +104,7 @@ body { min-height: 100vh; }
 .page-heading { background: transparent; color: var(--ink); margin-bottom: 1.65rem; }
 .page-heading h1 { font: 700 clamp(1.9rem, 4vw, 3.35rem)/1.07 "Montserrat", "Segoe UI", sans-serif; letter-spacing: -.05em; }
 .page-heading p { max-width: 56ch; color: #5e5148; }
-.progress-panel { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; padding: 1.45rem clamp(1rem, 4vw, 2rem); margin-bottom: 2.15rem; color: #311b0b; background: linear-gradient(110deg, #ef7d00, #ffb13f); border-radius: .95rem; }
+.progress-panel { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; padding: 1.45rem clamp(1rem, 4vw, 2rem); margin-bottom: 2.15rem; color: #fafafa; background: linear-gradient(110deg, #ef7d00, #ffb13f); border-radius: .95rem; }
 .progress-panel h2 { font-size: 1.2rem; }
 .progress-panel p { margin-top: .2rem; font-weight: 700; font-size: .86rem; }
 progress { accent-color: #612801; width: min(42%, 19rem); height: 1.05rem; }
@@ -118,15 +118,16 @@ progress { accent-color: #612801; width: min(42%, 19rem); height: 1.05rem; }
 .module-card button, .library-card .button-link { margin-top: auto; }
 .module-card p, .library-card p { padding-bottom: .4rem; }
 .card-symbol { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .7rem; background: var(--symbol-bg, #ffe6bf); color: var(--symbol-fg, #793700); font-size: 1.29rem; font-weight: 700; }
-.tema-0 { --symbol-bg: #ea7fa8; --symbol-fg: #454844; }
-.tema-1 { --symbol-bg: #0096a7; --symbol-fg: #252019; }
-.tema-2 { --symbol-bg: #fab700; --symbol-fg: #454844; }
-.tema-3 { --symbol-bg: #b9bd0c; --symbol-fg: #454844; }
-.library-card:nth-child(1) { --symbol-bg: #fbe5ee; --symbol-fg: #a1235a; }
-.library-card:nth-child(2) { --symbol-bg: #e6eaff; --symbol-fg: #34499c; }
+.tema-0 { --symbol-bg: #ea7fa8; --symbol-fg: #fafafa; }
+.tema-1 { --symbol-bg: #0096a7; --symbol-fg: #fafafa; }
+.tema-2 { --symbol-bg: #fab700; --symbol-fg: #fafafa; }
+.tema-3 { --symbol-bg: #b9bd0c; --symbol-fg: #fafafa; }
+.library-card:nth-child(1) { --symbol-bg: #ea7fa8; --symbol-fg: #fafafa; }
+.library-card:nth-child(2) { --symbol-bg: #0096a7; --symbol-fg: #fafafa; }
+.library-card:nth-child(3) { --symbol-bg: var(--accent); --symbol-fg: #fafafa; }
 .module-state { color: #236447; font-size: .75rem; font-weight: 700; }
 .resource-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.resource-card { display: grid; gap: .3rem; padding: 1rem; color: var(--ink); text-decoration: none; }
+.resource-card { display: grid; gap: .3rem; padding: 1rem; color: #fafafa; text-decoration: none; }
 .resource-card:hover, .button-link:hover { text-decoration: underline; }
 .resource-card span { font-size: .83rem; }
 .resource-library { background: var(--accent); }
@@ -260,9 +261,9 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 .tarifa-tarjeta dt { font-size: .79rem; font-weight: 700; }
 .tarifa-tarjeta dd { margin: 0; text-align: left; font-weight: 700; overflow-wrap: anywhere; font-size: .95rem; }
 .tarifa-tarjeta .tarifa-origen { font-size: .71rem; font-style: italic; font-weight: 400; }
-.tarifa-tarjetas .tarifa-vida { background: #ea7fa8; border-color: #ea7fa8; color: var(--ink); }
-.tarifa-tarjetas .tarifa-operativos { background: #0096a7; border-color: #0096a7; color: #252019; }
-.tarifa-tarjetas .tarifa-total { background: #fab700; border-color: #fab700; color: #454844; }
+.tarifa-tarjetas .tarifa-vida { background: #ea7fa8; border-color: #ea7fa8; color: #fafafa; }
+.tarifa-tarjetas .tarifa-operativos { background: #0096a7; border-color: #0096a7; color: #fafafa; }
+.tarifa-tarjetas .tarifa-total { background: #fab700; border-color: #fab700; color: #fafafa; }
 .tarifa-orientacion { margin-top: 1rem; }
 .tarifa-orientacion h3:not(:first-child) { margin-top: .95rem; }
 .tarifa-orientacion p, .tarifa-consejos { font-size: .86rem; }
