@@ -1,6 +1,21 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { calcular, mensualizar, leerNumero } = require("./calculos.js");
+const { calcular, mensualizar, leerNumero, agruparCostos } = require("./calculos.js");
+
+test("agrupa importes mensuales por categoría o tipo y obtiene su participación", () => {
+  const gastos = [
+    { categoria: "Alquiler", tipo: "Fijo", importe: "120000", frecuencia: "anual" },
+    { categoria: "Comisiones", tipo: "Variable", importe: "5000", frecuencia: "mensual" },
+    { categoria: "alquiler", tipo: "Fijo", importe: "5000", frecuencia: "mensual" }
+  ];
+  assert.deepEqual(agruparCostos(gastos, "categoria"), [
+    { etiqueta: "Alquiler", valor: 15000, proporcion: 0.75 },
+    { etiqueta: "Comisiones", valor: 5000, proporcion: 0.25 }
+  ]);
+  assert.equal(agruparCostos(gastos, "tipo")[0].etiqueta, "Fijo");
+  assert.equal(agruparCostos([{ categoria: "Otros", importe: "0" }], "categoria")[0].proporcion, 0);
+  assert.deepEqual(agruparCostos([], "categoria"), []);
+});
 
 test("convierte todas las frecuencias del costo de vida a importes mensuales", () => {
   assert.equal(mensualizar({ importe: "120000", frecuencia: "anual" }), 10000);

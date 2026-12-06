@@ -225,9 +225,23 @@ details p { color: #61544b; font-size: .9rem; }
 .sidebar-toggle[aria-expanded="false"] #sidebar-arrow { order: 1; }
 cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 
-.sumar-vida { align-self: end; }
-.error-vida { grid-column: 1 / -1; color: #9a241b; }
-.error-vida:empty { display: none; }
-#campo-fields-notasVida:focus::placeholder { color: transparent; }
+.sumar-gasto { align-self: end; }
+.error-gasto { grid-column: 1 / -1; color: #9a241b; }
+.error-gasto:empty { display: none; }
+#campo-fields-notasVida:focus::placeholder, #campo-fields-notasOperativos:focus::placeholder { color: transparent; }
 #breakdown .gasto-confirmado small { margin-top: .12rem; }
 #breakdown .gasto-confirmado button { min-height: 2rem; font-size: .72rem; margin: .45rem .3rem 0 0; }
+
+.cost-chart { margin: 1.1rem 0 0; }
+.cost-chart figcaption, .expense-list-title { font-size: .95rem; font-weight: 700; }
+.cost-chart-filter { margin-top: .65rem; font-size: .8rem; }
+.cost-chart-filter select { min-height: 2rem; }
+.cost-chart-pie { width: min(100%, 9rem); aspect-ratio: 1; margin: .8rem auto; border-radius: 50%; }
+.cost-chart p { font-size: .84rem; }
+.cost-chart-legend { margin-top: .55rem; font-size: .8rem; }
+.cost-chart-legend dt { display: flex; gap: .38rem; align-items: baseline; }
+.cost-chart-legend dt::before {
+  content: ""; width: .65rem; height: .65rem; flex: 0 0 .65rem;
+  border-radius: .15rem; background: var(--segment-color);
+}
+.expense-list-title { border-top: 1px solid var(--line); padding-top: .8rem; margin-top: 1rem; }

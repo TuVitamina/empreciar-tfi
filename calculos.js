@@ -21,6 +21,21 @@ function sumarRegistros(registros) {
   return registros.reduce((total, registro) => total + mensualizar(registro), 0);
 }
 
+function agruparCostos(registros, atributo) {
+  const grupos = new Map();
+  for (const registro of registros) {
+    const etiqueta = registro[atributo]?.trim();
+    const valor = mensualizar(registro);
+    if (!etiqueta || valor === null) continue;
+    const clave = etiqueta.toLocaleLowerCase("es-AR");
+    if (!grupos.has(clave)) grupos.set(clave, { etiqueta, valor: 0 });
+    grupos.get(clave).valor += valor;
+  }
+  const resultado = [...grupos.values()];
+  const total = resultado.reduce((suma, grupo) => suma + grupo.valor, 0);
+  return resultado.map(grupo => ({ ...grupo, proporcion: total > 0 ? grupo.valor / total : 0 }));
+}
+
 function calcular(datos) {
   const vida = sumarRegistros(datos.vida);
   const operativos = sumarRegistros(datos.operativos);
@@ -44,4 +59,4 @@ function calcular(datos) {
   return { vida, operativos, mensual, horasMes, tarifa, tarifaMargen, diario, diferencia, ofertas };
 }
 
-if (typeof module !== "undefined") module.exports = { leerNumero, mensualizar, sumarRegistros, calcular };
+if (typeof module !== "undefined") module.exports = { leerNumero, mensualizar, sumarRegistros, agruparCostos, calcular };

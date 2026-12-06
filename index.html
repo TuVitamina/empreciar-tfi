@@ -117,6 +117,17 @@
       <h2 id="result-title"></h2>
       <output id="value" aria-labelledby="result-title"></output>
       <p id="interpretation"></p>
+      <figure id="cost-chart" class="cost-chart" hidden>
+        <figcaption id="cost-chart-title"></figcaption>
+        <div id="cost-chart-filter" class="cost-chart-filter" hidden>
+          <label for="cost-chart-group">Ver distribución por</label>
+          <select id="cost-chart-group"><option value="tipo">Tipo de gasto</option><option value="categoria">Categoría</option></select>
+        </div>
+        <div id="cost-chart-pie" class="cost-chart-pie" aria-hidden="true" hidden></div>
+        <p id="cost-chart-empty"></p>
+        <dl id="cost-chart-legend" class="cost-chart-legend"></dl>
+      </figure>
+      <h3 id="expense-list-title" class="expense-list-title" hidden>Gastos sumados a la cuenta</h3>
       <dl id="breakdown"></dl><div id="cards" class="cards"></div>
     </aside>
   </div>

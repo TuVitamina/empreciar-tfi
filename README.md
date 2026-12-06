@@ -8,8 +8,8 @@ Cada módulo tiene un objetivo, una explicación, una actividad, resultados que 
 
 | Módulo TFI | Actividad | Resultado |
 | --- | --- | --- |
-| 1. Costo de vida | Registrar, clasificar y confirmar cada gasto personal con «Sumar a la cuenta». Elegir frecuencia anual, semestral, mensual o quincenal. | Listado de gastos confirmados y sus equivalentes mensuales. |
-| 2. Costos operativos | Clasificar los gastos del emprendimiento en fijos o variables y asignarles una categoría. | Total mensual y distribución por tipo. |
+| 1. Costo de vida | Registrar, clasificar y confirmar cada gasto personal con «Sumar a la cuenta». Elegir frecuencia anual, semestral, mensual o quincenal. | Gastos confirmados, total mensual y distribución circular por categoría. |
+| 2. Costos operativos | Clasificar y confirmar cada gasto del emprendimiento, distinguiendo fijos de variables. | Gastos confirmados, total mensual y distribución circular por tipo de gasto o por categoría. |
 | 3. Tarifa por hora | Estimar las horas facturables diarias y los días de trabajo del mes. Probar un margen por experiencia y especialización. | Horas facturables, total a cubrir, tarifa sin margen, tarifa con margen, diferencia y mínimo diario. |
 | 4. Precio base financiero | Registrar cada producto o servicio con nombre, descripción, dedicación y materiales directos por unidad o encargo. | Tarjeta por oferta con el costo del tiempo, materiales y precio base financiero. |
 
@@ -19,7 +19,7 @@ La planilla del Kit aporta el contenido mínimo. La organización en módulos de
 
 - La tarifa sin margen divide los costos mensuales acumulados entre las horas facturables. La tarifa con margen divide dicho resultado por (1 − margen expresado como fracción), según la planilla.
 - El precio base financiero suma a los materiales directos el tiempo de trabajo valorizado a la tarifa **con margen**, según la referencia del Módulo 4 a la celda N29 del Módulo 3.
-- En Costo de vida la cuenta se actualiza al confirmar cada gasto. La aplicación divide en 12 el importe anual, en 6 el semestral y multiplica por 2 el quincenal. En Costos operativos, la distribución expresa en pesos y porcentajes cuánto aporta cada grupo de gastos.
+- En Costo de vida y Costos operativos, la cuenta y el gráfico se actualizan al confirmar o quitar un gasto. La aplicación divide en 12 el importe anual, en 6 el semestral y multiplica por 2 el quincenal. La leyenda de cada gráfico expresa en pesos y porcentajes cuánto aporta cada grupo al total mensual.
 - La experiencia de aprendizaje incluye explicaciones escritas. Los videos del Kit requieren vinculación con sus versiones definitivas.
 
 ## Verificación para el TFI

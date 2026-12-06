@@ -32,7 +32,7 @@ const pasos = [
     titulo: "Costos operativos",
     objetivo: "Identificar cuánto cuesta sostener tu actividad creativa y distinguir sus costos fijos de los variables.",
     conceptos: "Los costos fijos se pagan aunque ese mes no vendas, como el alquiler del taller. Los variables cambian con el volumen de trabajo, como comisiones, envíos o insumos.",
-    actividad: "Clasificá cada gasto operativo por tipo, elegí o escribí una categoría y anotá su importe. Marcá los pagos anuales para prorratearlos.",
+    actividad: "Clasificá cada gasto operativo por tipo, elegí o escribí una categoría y anotá su importe. Marcá los pagos anuales para prorratearlos y presioná «Sumar a la cuenta».",
     reflexion: "¿Qué costos crecen cuando producís más? Revisá si ya cubriste tu remuneración en el módulo anterior o si algún material se cargará por unidad en el módulo 4. Contá cada importe una sola vez.",
     resultado: "Costo operativo mensual", clave: "operativos", filas: "operativos"
   },
@@ -56,8 +56,8 @@ const pasos = [
 
 const inicial = () => ({
   vida: [],
-  operativos: [{ tipo: "Fijo", categoria: "", descripcion: "", importe: "", frecuencia: "mensual", fecha: "" }],
-  horasDia: "", dias: "", margen: "30", notas: "", notasVida: "",
+  operativos: [],
+  horasDia: "", dias: "", margen: "30", notas: "", notasVida: "", notasOperativos: "",
   ofertas: [{ tipo: "Producto", nombre: "", descripcion: "", horas: "", materiales: "" }]
 });
 const caso = () => ({
@@ -70,7 +70,7 @@ const caso = () => ({
     { tipo: "Fijo", categoria: "Alquiler del espacio / taller", descripcion: "Espacio de trabajo", importe: "100000", frecuencia: "mensual" },
     { tipo: "Variable", categoria: "Comisiones de venta y cobro", descripcion: "Promedio mensual", importe: "20000", frecuencia: "mensual" }
   ],
-  horasDia: "5", dias: "18", margen: "30", notas: "", notasVida: "",
+  horasDia: "5", dias: "18", margen: "30", notas: "", notasVida: "", notasOperativos: "",
   ofertas: [{ tipo: "Producto", nombre: "Cuadernillo encuadernado a mano", descripcion: "Una pieza", horas: "2,5", materiales: "4500" }]
 });
 
@@ -79,9 +79,26 @@ const moneda = new Intl.NumberFormat("es-AR", { style: "currency", currency: "AR
 const cantidad = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
 const importe = valor => valor === null ? "—" : moneda.format(valor);
 let datos = inicial();
-const nuevoGastoVida = () => ({ categoria: "", descripcion: "", importe: "", frecuencia: "mensual", fecha: "" });
-let borradorVida = nuevoGastoVida();
-let vidaEnEdicion = null;
+const gastos = {
+  vida: {
+    nombre: "Gasto personal", titulo: "Distribución de tu costo de vida",
+    frecuencias: ["anual", "semestral", "mensual", "quincenal"], notas: "notasVida",
+    etiqueta: "Notas sobre tu costo de vida (opcional)",
+    ejemplo: "Ejemplo: En marzo pago el seguro del auto. Voy a revisar si el importe cambió respecto del año pasado."
+  },
+  operativos: {
+    nombre: "Gasto operativo", titulo: "Distribución de tus costos operativos",
+    frecuencias: ["mensual", "anual"], notas: "notasOperativos",
+    etiqueta: "Notas sobre tus costos operativos (opcional)",
+    ejemplo: "Ejemplo: En agosto renuevo mi licencia de diseño. Voy a revisar si me conviene pagar el abono anual."
+  }
+};
+function nuevaEdicion(grupo) {
+  return { indice: null, borrador: {
+    tipo: grupo === "operativos" ? "Fijo" : "", categoria: "", descripcion: "", importe: "", frecuencia: "mensual", fecha: ""
+  } };
+}
+const ediciones = { vida: nuevaEdicion("vida"), operativos: nuevaEdicion("operativos") };
 let actual = 0;
 let completos = 0;
 
@@ -341,39 +358,21 @@ function crearCampo(host, estado, clave, etiqueta, opciones = {}) {
   return entrada;
 }
 
-function camposDeFila(host, fila, grupo, indice) {
+function camposOferta(host, fila, indice) {
   const caja = nodo("fieldset", undefined, "registro");
   caja.id = `fila-${indice}`;
-  caja.append(nodo("legend", `${grupo === "ofertas" ? "Producto o servicio" : "Gasto"} ${indice + 1}`));
+  caja.append(nodo("legend", `Producto o servicio ${indice + 1}`));
   const campo = (clave, etiqueta, opciones) => crearCampo(caja, fila, clave, etiqueta, opciones);
-  if (grupo === "ofertas") {
-    campo("tipo", "Tipo", { valores: ["Producto", "Servicio"] });
-    campo("nombre", "Nombre", { requerido: true });
-    campo("descripcion", "Descripción", { multilinea: true });
-    campo("horas", "Horas por unidad o encargo", { numero: true, requerido: true });
-    campo("materiales", "Materiales por unidad ($)", { numero: true, requerido: true });
-  } else {
-    if (grupo === "operativos") {
-      campo("tipo", "Tipo de gasto", { valores: ["Fijo", "Variable"], alCambiar: () => {
-        const lista = document.getElementById(`campo-${caja.id}-categoria-lista`);
-        lista.replaceChildren(...costosCategorias[fila.tipo].map(valor => {
-          const opcion = nodo("option");
-          opcion.value = valor;
-          return opcion;
-        }));
-      } });
-    }
-    campo("categoria", "Categoría", { sugerencias: costosCategorias[fila.tipo], requerido: true });
-    campo("descripcion", "Descripción");
-    campo("fecha", "Fecha (opcional)", { tipo: "date" });
-    campo("importe", "Importe ($)", { numero: true, requerido: true });
-    campo("frecuencia", "Frecuencia del importe", { valores: ["mensual", "anual"] });
-  }
-  if (datos[grupo].length > 1) {
+  campo("tipo", "Tipo", { valores: ["Producto", "Servicio"] });
+  campo("nombre", "Nombre", { requerido: true });
+  campo("descripcion", "Descripción", { multilinea: true });
+  campo("horas", "Horas por unidad o encargo", { numero: true, requerido: true });
+  campo("materiales", "Materiales por unidad ($)", { numero: true, requerido: true });
+  if (datos.ofertas.length > 1) {
     const quitar = nodo("button", "Quitar este registro", "secondary");
     quitar.type = "button";
     quitar.addEventListener("click", () => {
-      datos[grupo].splice(indice, 1);
+      datos.ofertas.splice(indice, 1);
       mostrar(actual);
     });
     caja.append(quitar);
@@ -381,86 +380,105 @@ function camposDeFila(host, fila, grupo, indice) {
   host.append(caja);
 }
 
-function reiniciarGastoVida() {
-  borradorVida = nuevoGastoVida();
-  vidaEnEdicion = null;
+function enfocarGasto() {
+  porId("campo-gasto-categoria").focus();
 }
 
-function errorGastoVida(campo, mensaje) {
-  const entrada = porId(campo);
-  porId("error-vida").textContent = mensaje;
-  entrada.focus();
-}
-
-function mostrarFormularioVida(host) {
+function mostrarFormularioGastos(host, grupo) {
+  const config = gastos[grupo];
+  const edicion = ediciones[grupo];
+  const borrador = edicion.borrador;
   const caja = nodo("fieldset", undefined, "registro");
-  caja.id = "gasto-vida";
-  caja.append(nodo("legend", vidaEnEdicion === null ? "Gasto personal" : "Editar gasto personal"));
-  const campo = (clave, etiqueta, opciones = {}) => crearCampo(caja, borradorVida, clave, etiqueta, {
-    ...opciones, alCambiar: () => { porId("error-vida").textContent = ""; }
+  caja.id = "gasto";
+  caja.append(nodo("legend", edicion.indice === null ? config.nombre : `Editar ${config.nombre.toLowerCase()}`));
+  const error = nodo("p", "", "error-gasto");
+  error.setAttribute("role", "alert");
+  const campo = (clave, etiqueta, opciones = {}) => crearCampo(caja, borrador, clave, etiqueta, {
+    ...opciones, alCambiar: () => {
+      error.textContent = "";
+      opciones.alCambiar?.();
+    }
   });
-  campo("categoria", "Categoría", { sugerencias: vidaCategorias, requerido: true });
+  if (grupo === "operativos") {
+    campo("tipo", "Tipo de gasto", { valores: ["Fijo", "Variable"], alCambiar: () => {
+      porId("campo-gasto-categoria-lista").replaceChildren(...costosCategorias[borrador.tipo].map(valor => {
+        const opcion = nodo("option");
+        opcion.value = valor;
+        return opcion;
+      }));
+    } });
+  }
+  const categoria = campo("categoria", "Categoría", {
+    sugerencias: grupo === "vida" ? vidaCategorias : costosCategorias[borrador.tipo], requerido: true
+  });
   campo("descripcion", "Descripción");
   campo("fecha", "Fecha (opcional)", { tipo: "date" });
-  campo("importe", "Importe ($)", { numero: true, requerido: true });
-  campo("frecuencia", "Frecuencia del importe", { valores: ["anual", "semestral", "mensual", "quincenal"] });
-  const sumar = nodo("button", "Sumar a la cuenta", "sumar-vida");
+  const monto = campo("importe", "Importe ($)", { numero: true, requerido: true });
+  campo("frecuencia", "Frecuencia del importe", { valores: config.frecuencias });
+  const sumar = nodo("button", "Sumar a la cuenta", "sumar-gasto");
   sumar.type = "button";
   sumar.addEventListener("click", () => {
-    if (!borradorVida.categoria.trim()) return errorGastoVida("campo-gasto-vida-categoria", "Elegí o escribí una categoría para el gasto.");
-    if (mensualizar(borradorVida) === null) return errorGastoVida("campo-gasto-vida-importe", "Ingresá un importe válido.");
-    const gasto = { ...borradorVida, categoria: borradorVida.categoria.trim(), descripcion: borradorVida.descripcion.trim() };
-    if (vidaEnEdicion === null) datos.vida.push(gasto);
-    else datos.vida[vidaEnEdicion] = gasto;
-    reiniciarGastoVida();
-    mostrar(0, false);
-    porId("campo-gasto-vida-categoria").focus();
-    porId("notice").textContent = "La cuenta de costo de vida se actualizó.";
+    if (!borrador.categoria.trim()) {
+      error.textContent = "Elegí o escribí una categoría para el gasto.";
+      categoria.focus();
+      return;
+    }
+    if (mensualizar(borrador) === null) {
+      error.textContent = "Ingresá un importe válido.";
+      monto.focus();
+      return;
+    }
+    const gasto = { ...borrador, categoria: borrador.categoria.trim(), descripcion: borrador.descripcion.trim() };
+    if (edicion.indice === null) datos[grupo].push(gasto);
+    else datos[grupo][edicion.indice] = gasto;
+    ediciones[grupo] = nuevaEdicion(grupo);
+    mostrar(actual, false);
+    enfocarGasto();
+    porId("notice").textContent = "La cuenta se actualizó.";
   });
-  const error = nodo("p", "", "error-vida");
-  error.id = "error-vida";
-  error.setAttribute("role", "alert");
   caja.append(sumar, error);
-  if (vidaEnEdicion !== null) {
+  if (edicion.indice !== null) {
     const cancelar = nodo("button", "Cancelar edición", "secondary");
     cancelar.type = "button";
     cancelar.addEventListener("click", () => {
-      reiniciarGastoVida();
-      mostrar(0, false);
-      porId("campo-gasto-vida-categoria").focus();
+      ediciones[grupo] = nuevaEdicion(grupo);
+      mostrar(actual, false);
+      enfocarGasto();
     });
     caja.append(cancelar);
   }
   host.append(caja);
-  crearCampo(host, datos, "notasVida", "Notas sobre tu costo de vida (opcional)", {
-    multilinea: true, ejemplo: "Ejemplo: En marzo pago el seguro del auto. Voy a revisar si el importe cambió respecto del año pasado."
+  crearCampo(host, datos, config.notas, config.etiqueta, {
+    multilinea: true, ejemplo: config.ejemplo
   });
 }
 
-function mostrarCuentaVida(elemento) {
-  elemento.replaceChildren(...datos.vida.map((gasto, indice) => {
+function mostrarCuentaGastos(elemento, grupo) {
+  elemento.replaceChildren(...datos[grupo].map((gasto, indice) => {
     const fila = nodo("div", undefined, "gasto-confirmado");
-    const concepto = nodo("dt", gasto.descripcion || gasto.categoria);
-    concepto.append(nodo("small", [gasto.descripcion && gasto.categoria, gasto.frecuencia, gasto.fecha].filter(Boolean).join(" · ")));
+    const nombre = gasto.descripcion || gasto.categoria;
+    const concepto = nodo("dt", nombre);
+    const tipo = grupo === "operativos" ? gasto.tipo : "";
+    concepto.append(nodo("small", [gasto.descripcion && gasto.categoria, tipo, gasto.frecuencia, gasto.fecha].filter(Boolean).join(" · ")));
     const monto = nodo("dd", `${importe(mensualizar(gasto))} por mes`);
     const editar = nodo("button", "Editar", "secondary");
     editar.type = "button";
-    editar.setAttribute("aria-label", `Editar gasto: ${gasto.descripcion || gasto.categoria}`);
+    editar.setAttribute("aria-label", `Editar gasto: ${nombre}`);
     editar.addEventListener("click", () => {
-      borradorVida = { ...gasto };
-      vidaEnEdicion = indice;
-      mostrar(0, false);
-      porId("campo-gasto-vida-categoria").focus();
+      ediciones[grupo] = { borrador: { ...gasto }, indice };
+      mostrar(actual, false);
+      enfocarGasto();
     });
     const quitar = nodo("button", "Quitar", "secondary");
     quitar.type = "button";
-    quitar.setAttribute("aria-label", `Quitar gasto: ${gasto.descripcion || gasto.categoria}`);
+    quitar.setAttribute("aria-label", `Quitar gasto: ${nombre}`);
     quitar.addEventListener("click", () => {
-      datos.vida.splice(indice, 1);
-      if (vidaEnEdicion === indice) reiniciarGastoVida();
-      else if (vidaEnEdicion !== null && vidaEnEdicion > indice) vidaEnEdicion -= 1;
-      mostrar(0, false);
-      porId("campo-gasto-vida-categoria").focus();
+      const edicion = ediciones[grupo];
+      datos[grupo].splice(indice, 1);
+      if (edicion.indice === indice) ediciones[grupo] = nuevaEdicion(grupo);
+      else if (edicion.indice !== null && edicion.indice > indice) edicion.indice -= 1;
+      mostrar(actual, false);
+      enfocarGasto();
       porId("notice").textContent = "Gasto quitado de la cuenta.";
     });
     concepto.append(editar, quitar);
@@ -477,17 +495,44 @@ function llenarLista(elemento, entradas) {
   }));
 }
 
-function distribucion(registros, atributo) {
-  const sumas = new Map();
-  const total = sumarRegistros(registros);
-  for (const fila of registros) {
-    if (!fila[atributo]?.trim()) continue;
-    const clave = fila[atributo].trim();
-    sumas.set(clave, (sumas.get(clave) ?? 0) + (mensualizar(fila) ?? 0));
-  }
-  return [...sumas].map(([clave, valor]) => [clave, total > 0
-    ? `${importe(valor)} · ${cantidad.format(valor / total * 100)} %` : importe(valor)]);
+const coloresGrafico = ["#bf5700", "#146966", "#664195", "#a12b4d", "#346192", "#627d29", "#9a6c14", "#345555"];
+const porcentaje = new Intl.NumberFormat("es-AR", { style: "percent", maximumFractionDigits: 2 });
+
+function mostrarDistribucion() {
+  const grupo = pasos[actual].filas;
+  const config = gastos[grupo];
+  porId("cost-chart").hidden = !config;
+  if (!config) return;
+  porId("cost-chart-title").textContent = config.titulo;
+  porId("cost-chart-filter").hidden = grupo !== "operativos";
+  const atributo = grupo === "operativos" ? porId("cost-chart-group").value : "categoria";
+  const segmentos = agruparCostos(datos[grupo], atributo);
+  const positivos = segmentos.filter(segmento => segmento.valor > 0);
+  const imagen = porId("cost-chart-pie");
+  const aviso = porId("cost-chart-empty");
+  imagen.hidden = positivos.length === 0;
+  aviso.hidden = positivos.length > 0;
+  aviso.textContent = segmentos.length ? "La cuenta suma $0. El gráfico aparece cuando sumás un importe mayor que cero." : "Sumá un gasto a la cuenta para ver cómo se distribuyen tus costos.";
+  let inicio = 0;
+  const capas = [];
+  const filas = segmentos.map((segmento, indice) => {
+    const color = coloresGrafico[indice] ?? `hsl(${Math.round(indice * 137.5) % 360} 55% 43%)`;
+    if (segmento.valor > 0) {
+      const fin = capas.length === positivos.length - 1 ? 100 : inicio + segmento.proporcion * 100;
+      capas.push(`${color} ${inicio}% ${fin}%`);
+      inicio = fin;
+    }
+    const fila = nodo("div");
+    const etiqueta = nodo("dt", segmento.etiqueta);
+    etiqueta.style.setProperty("--segment-color", color);
+    fila.append(etiqueta, nodo("dd", `${importe(segmento.valor)} · ${porcentaje.format(segmento.proporcion)}`));
+    return fila;
+  });
+  imagen.style.background = capas.length ? `conic-gradient(${capas.join(", ")})` : "";
+  porId("cost-chart-legend").replaceChildren(...filas);
 }
+
+porId("cost-chart-group").addEventListener("change", mostrarDistribucion);
 
 function mostrarTarjetas(elemento, resultados) {
   elemento.replaceChildren(...resultados.ofertas.filter(oferta => oferta.nombre.trim() || oferta.precio !== null).map(oferta => {
@@ -505,21 +550,16 @@ function mostrarTarjetas(elemento, resultados) {
 }
 
 function primerError(indice) {
-  if (indice === 0) {
-    return datos.vida.length ? null : ["campo-gasto-vida-categoria", "Sumá al menos un gasto a la cuenta para continuar."];
-  }
   const paso = pasos[indice];
-  if (paso.filas) {
-    for (const [i, fila] of datos[paso.filas].entries()) {
+  if (gastos[paso.filas]) {
+    return datos[paso.filas].length ? null : ["campo-gasto-categoria", "Sumá al menos un gasto a la cuenta para continuar."];
+  }
+  if (paso.filas === "ofertas") {
+    for (const [i, fila] of datos.ofertas.entries()) {
       const id = clave => `campo-fila-${i}-${clave}`;
-      if (paso.filas !== "ofertas") {
-        if (!fila.categoria.trim()) return [id("categoria"), "Elegí o escribí una categoría para el gasto."];
-        if (mensualizar(fila) === null) return [id("importe"), "Ingresá un importe válido. Usá 0 si no tenés un costo en esta categoría."];
-      } else {
-        if (!fila.nombre.trim()) return [id("nombre"), "Escribí el nombre del producto o servicio."];
-        if (leerNumero(fila.horas) === null) return [id("horas"), "Ingresá las horas por unidad o encargo."];
-        if (leerNumero(fila.materiales) === null) return [id("materiales"), "Ingresá el costo de materiales por unidad. Si no hay, ingresá 0."];
-      }
+      if (!fila.nombre.trim()) return [id("nombre"), "Escribí el nombre del producto o servicio."];
+      if (leerNumero(fila.horas) === null) return [id("horas"), "Ingresá las horas por unidad o encargo."];
+      if (leerNumero(fila.materiales) === null) return [id("materiales"), "Ingresá el costo de materiales por unidad. Si no hay, ingresá 0."];
     }
   } else {
     const horas = leerNumero(datos.horasDia);
@@ -554,16 +594,16 @@ function actualizar() {
   porId("progress-text").textContent = `${progreso} de ${pasos.length} módulos completados`;
   porId("value").hidden = actual === 3;
   porId("value").textContent = importe(r[paso.clave] ?? null);
-  porId("breakdown").hidden = actual === 3 || (actual === 0 && !datos.vida.length);
-  if (actual === 0) {
-    porId("interpretation").textContent = datos.vida.length
-      ? "Equivalente mensual de los gastos que sumaste a la cuenta."
-      : "Todavía no sumaste gastos a la cuenta.";
-    mostrarCuentaVida(porId("breakdown"));
+  const grupo = paso.filas;
+  const esGasto = Boolean(gastos[grupo]);
+  const tieneGastos = esGasto && datos[grupo].length > 0;
+  porId("breakdown").hidden = actual === 3 || (esGasto && !tieneGastos);
+  porId("expense-list-title").hidden = !tieneGastos;
+  if (esGasto) {
+    porId("interpretation").textContent = tieneGastos ? "Total mensual de los gastos que sumaste a la cuenta." : "";
+    mostrarCuentaGastos(porId("breakdown"), grupo);
   }
-  if (actual === 1) llenarLista(porId("breakdown"), [
-    ...distribucion(datos.operativos, "tipo"), ...distribucion(datos.operativos, "categoria")
-  ]);
+  mostrarDistribucion();
   if (actual === 2) llenarLista(porId("breakdown"), [
     ["Costo de vida mensual", importe(r.vida)], ["Costo operativo mensual", importe(r.operativos)],
     ["Total mensual a cubrir", importe(r.mensual)], ["Horas facturables al mes", r.horasMes === null ? "—" : cantidad.format(r.horasMes)],
@@ -596,15 +636,14 @@ function mostrar(indice, enfocar = true) {
   porId("next").textContent = indice === pasos.length - 1 ? "Ver mi recorrido" : "Continuar";
   const campos = porId("fields");
   campos.replaceChildren();
-  if (indice === 0) {
-    mostrarFormularioVida(campos);
-  } else if (paso.filas) {
-    const grupo = paso.filas;
-    datos[grupo].forEach((fila, i) => camposDeFila(campos, fila, grupo, i));
-    const agregar = nodo("button", grupo === "ofertas" ? "Agregar otro producto o servicio" : "Agregar otro gasto", "secondary");
+  if (gastos[paso.filas]) {
+    mostrarFormularioGastos(campos, paso.filas);
+  } else if (paso.filas === "ofertas") {
+    datos.ofertas.forEach((fila, i) => camposOferta(campos, fila, i));
+    const agregar = nodo("button", "Agregar otro producto o servicio", "secondary");
     agregar.type = "button";
     agregar.addEventListener("click", () => {
-      datos[grupo].push(inicial()[grupo][0]);
+      datos.ofertas.push(inicial().ofertas[0]);
       mostrar(actual, false);
       campos.querySelector("fieldset:last-of-type input, fieldset:last-of-type select")?.focus();
     });
@@ -663,7 +702,8 @@ porId("review").addEventListener("click", () => mostrar(actual));
 porId("example").addEventListener("click", () => {
   if (!confirm("¿Querés cargar el caso de práctica y reemplazar el recorrido actual?")) return;
   datos = caso();
-  reiniciarGastoVida();
+  ediciones.vida = nuevaEdicion("vida");
+  ediciones.operativos = nuevaEdicion("operativos");
   aprobados.clear();
   completos = pasos.length;
   mostrar(0);
@@ -672,7 +712,8 @@ porId("example").addEventListener("click", () => {
 porId("reset").addEventListener("click", () => {
   if (!confirm("¿Querés borrar los datos de este recorrido?")) return;
   datos = inicial();
-  reiniciarGastoVida();
+  ediciones.vida = nuevaEdicion("vida");
+  ediciones.operativos = nuevaEdicion("operativos");
   aprobados.clear();
   completos = 0;
   mostrar(0);
