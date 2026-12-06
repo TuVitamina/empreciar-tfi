@@ -292,13 +292,24 @@ porId("profile-clear").addEventListener("click", () => {
   }
   reflejarPerfil();
 });
-porId("feedback-form").addEventListener("submit", evento => {
+const formularioOpiniones = porId("feedback-form");
+formularioOpiniones.addEventListener("input", () => { porId("feedback-draft").hidden = true; });
+formularioOpiniones.addEventListener("submit", evento => {
   evento.preventDefault();
   const calificacion = porId("feedback-rating").value;
   const comentario = porId("feedback-comment").value.trim();
-  const asunto = encodeURIComponent(`Prueba de empreciar® · ${calificacion}/5`);
+  const destino = "jimena.caballero@gmail.com";
+  const asunto = `Prueba de empreciar® · ${calificacion}/5`;
   const mensaje = [`Calificación de utilidad: ${calificacion}/5`, comentario].filter(Boolean).join("\r\n\r\n");
-  location.href = `mailto:jimena.caballero@gmail.com?subject=${asunto}&body=${encodeURIComponent(mensaje)}`;
+  const gmail = new URL("https://mail.google.com/mail/");
+  gmail.search = new URLSearchParams({ view: "cm", fs: "1", to: destino, su: asunto, body: mensaje }).toString();
+  porId("feedback-gmail").href = gmail.href;
+  porId("feedback-mail").href = `mailto:${destino}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje)}`;
+  porId("feedback-recipient").textContent = destino;
+  porId("feedback-subject").textContent = asunto;
+  porId("feedback-body").value = mensaje;
+  porId("feedback-draft").hidden = false;
+  porId("feedback-draft-title").focus();
 });
 window.addEventListener("hashchange", () => leerPagina());
 
