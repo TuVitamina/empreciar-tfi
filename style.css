@@ -146,6 +146,14 @@ button:disabled { background: #f3eee8; color: var(--ink); opacity: 1; }
 .faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .faq-grid details { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .75rem; }
 details summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.faq-grid summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; list-style: none; }
+.faq-grid summary::-webkit-details-marker { display: none; }
+.faq-grid summary::after, #sidebar-arrow {
+  width: .45rem; height: .45rem; flex: none;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+}
+.faq-grid summary::after { content: ""; transform: rotate(45deg); }
+.faq-grid details[open] summary::after { transform: rotate(-135deg); }
 details p { font-size: .9rem; }
 .profile-form { max-width: 37rem; }
 .profile-form label:not(:first-child) { margin-top: .9rem; }
@@ -222,7 +230,7 @@ details p { font-size: .9rem; }
   font-size: .74rem; white-space: nowrap;
 }
 .sidebar-toggle:hover { background: #fff1dc; color: var(--on-soft-orange); }
-#sidebar-arrow { font-size: 1.1rem; line-height: 1; }
+#sidebar-arrow { transform: rotate(135deg); }
 .sidebar-logo { display: block; margin-top: auto; padding: 1.15rem .6rem .4rem; text-align: center; }
 .sidebar-logo img { display: block; width: min(100%, 8.25rem); height: 1.45rem; object-fit: cover; object-position: center; margin-inline: auto; }
 .sidebar-logo strong { font-size: .95rem; }
@@ -239,7 +247,7 @@ details p { font-size: .9rem; }
   .sidebar-toggle { align-self: flex-start; }
 }
 
-.sidebar-toggle[aria-expanded="false"] #sidebar-arrow { order: 1; }
+.sidebar-toggle[aria-expanded="false"] #sidebar-arrow { order: 1; transform: rotate(-45deg); }
 cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 
 .sumar-gasto { align-self: end; }
