@@ -91,7 +91,7 @@ body { min-height: 100vh; }
 .brand { display: block; margin: 0 0 1.65rem; padding: .12rem 0 .2rem .65rem; border-left: .34rem solid var(--accent); }
 .page-heading .brand-wordmark { display: block; color: #64696c; font-family: "Montserrat", "Segoe UI", sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: -.025em; }
 .brand-em { color: var(--accent); }
-.brand-wordmark sup { font-size: .65em; vertical-align: .15em; margin-left: .03em; }
+.brand-wordmark sup { color: inherit; font-size: .65em; vertical-align: .15em; margin-left: .03em; }
 .page-heading .brand-caption { display: block; color: #62544a; font-size: .72rem; margin-top: .45rem; }
 .sidebar nav { display: grid; gap: .3rem; }
 .sidebar nav a, .sidebar nav button { display: block; padding: .65rem .7rem; border: 0; border-radius: .55rem; color: var(--ink); font-weight: 700; font-size: .85rem; background: transparent; }
