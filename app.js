@@ -140,7 +140,7 @@ function leerPerfil() {
 
 function reflejarPerfil() {
   porId("home-title").textContent = perfil.nombre
-    ? `Hola, ${perfil.nombre}` : "Aprendé a construir tus precios";
+    ? `Hola, ${perfil.nombre}` : "Fijá precios sostenibles";
   porId("profile-name").value = perfil.nombre ?? "";
   porId("profile-work").value = perfil.actividad ?? "";
 }
