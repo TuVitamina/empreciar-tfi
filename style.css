@@ -228,7 +228,8 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 .sumar-gasto { align-self: end; }
 .error-gasto { grid-column: 1 / -1; color: #9a241b; }
 .error-gasto:empty { display: none; }
-#campo-fields-notasVida:focus::placeholder, #campo-fields-notasOperativos:focus::placeholder { color: transparent; }
+#campo-fields-notasVida:focus::placeholder, #campo-fields-notasOperativos:focus::placeholder,
+#campo-fields-notas:focus::placeholder { color: transparent; }
 #breakdown .gasto-confirmado small { margin-top: .12rem; }
 #breakdown .gasto-confirmado button { min-height: 2rem; font-size: .72rem; margin: .45rem .3rem 0 0; }
 
@@ -245,3 +246,27 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
   border-radius: .15rem; background: var(--segment-color);
 }
 .expense-list-title { border-top: 1px solid var(--line); padding-top: .8rem; margin-top: 1rem; }
+
+.tarifa-guia, .tarifa-referencias { margin-block: 1.2rem; }
+.tarifa-tarjetas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; margin-top: .6rem; }
+.tarifa-tarjetas .tarifa-tarjeta {
+  display: grid; align-content: start; gap: .35rem; margin: 0; padding: .72rem;
+  border: 1px solid var(--line); border-radius: .6rem; background: #fff8e9;
+}
+.tarifa-tarjeta dt { font-size: .79rem; font-weight: 700; }
+.tarifa-tarjeta dd { margin: 0; text-align: left; font-weight: 700; overflow-wrap: anywhere; font-size: .95rem; }
+.tarifa-tarjeta .tarifa-origen { font-size: .71rem; font-style: italic; font-weight: 400; }
+.tarifa-tarjetas .tarifa-vida { background: #fbe5ee; color: #6e2344; }
+.tarifa-tarjetas .tarifa-operativos { background: #dff4f2; color: #15524f; }
+.tarifa-tarjetas .tarifa-total { background: #fff0cc; color: #614300; }
+.tarifa-orientacion { margin-top: 1rem; }
+.tarifa-orientacion h3:not(:first-child) { margin-top: .95rem; }
+.tarifa-orientacion p, .tarifa-consejos { font-size: .86rem; }
+.tarifa-consejos { margin-bottom: 0; padding-left: 1.2rem; }
+.tarifa-consejos li + li { margin-top: .35rem; }
+.tarifa-con-margen { border-top: 1px solid var(--line); margin-top: .9rem; padding-top: .85rem; }
+.tarifa-con-margen output { font-size: 1.65rem; }
+.tarifa-con-margen p { font-size: .82rem; }
+@media (max-width: 950px) {
+  .tarifa-tarjetas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+}

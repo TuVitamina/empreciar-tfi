@@ -37,12 +37,12 @@ const pasos = [
     resultado: "Costo operativo mensual", clave: "operativos", filas: "operativos"
   },
   {
-    titulo: "Tarifa por hora",
-    objetivo: "Calcular cuánto debe cubrir cada hora de trabajo y reconocer cómo influyen el tiempo y el margen por experiencia o especialización.",
-    conceptos: "Las horas facturables se incorporan al precio de un producto o servicio. La gestión general, la difusión y otras horas no facturables se sostienen con lo que cobrás en las horas facturables.",
+    titulo: "Tarifa mínima por hora",
+    objetivo: "Calcular cuánto necesitás facturar por hora para cubrir tu costo de vida y los costos de tu emprendimiento.",
+    conceptos: "Cada hora que cobrás cubre una parte de tus costos mensuales. Con el mismo total de costos, si podés facturar menos horas, tu tarifa mínima aumenta.",
     actividad: "Estimá las horas facturables promedio por día y cuántos días trabajás al mes. Multiplicamos los dos valores. Después, probá un margen y observá qué cambia.",
-    reflexion: "¿Qué pasa con tu tarifa si tenés menos horas facturables? Multiplicá la tarifa por el tiempo estimado cuando prepares un presupuesto y volvé a revisarla si cambian tus costos.",
-    resultado: "Tarifa base sin margen", clave: "tarifa"
+    reflexion: "¿Cuántas horas del último encargo pudiste facturar? ¿Qué cambió en tu tarifa cuando probaste con esa cantidad de horas?",
+    resultado: "Tarifa mínima por hora", clave: "tarifa"
   },
   {
     titulo: "Precio base financiero",
@@ -135,8 +135,8 @@ const tutoriales = [
     video: null
   },
   {
-    titulo: "Cómo construir tu tarifa por hora",
-    descripcion: "Entendé por qué importa el tiempo que podés facturar. Mirá cómo cargar las horas y días de trabajo y cómo interpretar la diferencia entre la tarifa base y la tarifa con margen.",
+    titulo: "Cómo calcular tu tarifa mínima por hora",
+    descripcion: "Entendé por qué importa el tiempo que podés facturar. Mirá cómo cargar las horas y días de trabajo y cómo interpretar la diferencia entre la tarifa mínima y la tarifa con margen.",
     video: null
   },
   {
@@ -597,19 +597,22 @@ function actualizar() {
   const grupo = paso.filas;
   const esGasto = Boolean(gastos[grupo]);
   const tieneGastos = esGasto && datos[grupo].length > 0;
-  porId("breakdown").hidden = actual === 3 || (esGasto && !tieneGastos);
+  porId("breakdown").hidden = !tieneGastos;
   porId("expense-list-title").hidden = !tieneGastos;
   if (esGasto) {
     porId("interpretation").textContent = tieneGastos ? "Total mensual de los gastos que sumaste a la cuenta." : "";
     mostrarCuentaGastos(porId("breakdown"), grupo);
   }
   mostrarDistribucion();
-  if (actual === 2) llenarLista(porId("breakdown"), [
-    ["Costo de vida mensual", importe(r.vida)], ["Costo operativo mensual", importe(r.operativos)],
-    ["Total mensual a cubrir", importe(r.mensual)], ["Horas facturables al mes", r.horasMes === null ? "—" : cantidad.format(r.horasMes)],
-    ["Tarifa con margen", importe(r.tarifaMargen)], ["Diferencia por margen", importe(r.diferencia)],
-    ["Monto mínimo diario", importe(r.diario)]
-  ]);
+  if (actual === 2) {
+    porId("tarifa-costo-vida").textContent = importe(r.vida);
+    porId("tarifa-costo-operativo").textContent = importe(r.operativos);
+    porId("tarifa-costo-total").textContent = importe(r.mensual);
+    porId("tarifa-horas").textContent = r.horasMes === null ? "—" : cantidad.format(r.horasMes);
+    porId("tarifa-diferencia").textContent = importe(r.diferencia);
+    porId("tarifa-diario").textContent = importe(r.diario);
+    porId("tarifa-margen-importe").textContent = importe(r.tarifaMargen);
+  }
   mostrarTarjetas(porId("cards"), actual === 3 ? r : { ofertas: [] });
   porId("cards").hidden = actual !== 3;
   return r;
@@ -628,8 +631,11 @@ function mostrar(indice, enfocar = true) {
   mostrarVideo("module-tutorial", tutoriales[indice], "h3");
   porId("reflection").textContent = paso.reflexion;
   porId("result-title").textContent = paso.resultado;
+  for (const id of ["tarifa-guia", "tarifa-referencias", "tarifa-con-margen"]) {
+    porId(id).hidden = indice !== 2;
+  }
   porId("interpretation").textContent = indice === 2
-    ? "Tarifa base = total mensual ÷ horas facturables. Tarifa con margen = tarifa base ÷ (1 − margen expresado como fracción)."
+    ? "Total mensual a cubrir ÷ horas facturables al mes."
     : "";
   porId("error").hidden = true;
   porId("back").hidden = indice === 0;
@@ -651,8 +657,10 @@ function mostrar(indice, enfocar = true) {
   } else {
     crearCampo(campos, datos, "horasDia", "Horas facturables por día", { numero: true, requerido: true });
     crearCampo(campos, datos, "dias", "Días de trabajo al mes", { numero: true, requerido: true });
-    crearCampo(campos, datos, "margen", "Margen por experiencia y especialización (%)", { numero: true, requerido: true });
-    crearCampo(campos, datos, "notas", "Notas sobre tu tarifa (opcional)", { multilinea: true });
+    crearCampo(campos, datos, "margen", "Margen sobre la tarifa final (%)", { numero: true, requerido: true });
+    crearCampo(campos, datos, "notas", "Notas sobre tu tarifa (opcional)", {
+      multilinea: true, ejemplo: "Ejemplo: Voy a revisar cuántas horas puedo facturar por semana y reservar parte del margen para renovar mis herramientas."
+    });
   }
   actualizar();
   if (enfocar) porId("step-title").focus();
@@ -688,7 +696,7 @@ porId("step-form").addEventListener("submit", evento => {
   }
   llenarLista(porId("summary-values"), [
     ["Costo de vida mensual", importe(r.vida)], ["Costos operativos mensuales", importe(r.operativos)],
-    ["Tarifa base por hora", importe(r.tarifa)], ["Tarifa por hora con margen", importe(r.tarifaMargen)]
+    ["Tarifa mínima por hora", importe(r.tarifa)], ["Tarifa por hora con margen", importe(r.tarifaMargen)]
   ]);
   mostrarTarjetas(porId("summary-cards"), r);
   porId("workspace").hidden = true;

@@ -92,7 +92,7 @@
       <section class="panel"><h2>Cómo interpretar los cálculos</h2>
         <details><summary>¿Dónde registro un gasto anual?</summary><p>Cargá el importe total en el módulo que corresponda y elegí <strong>anual</strong>. La app lo divide por 12 para calcular cuánto representa por mes.</p></details>
         <details><summary>¿Qué son las horas facturables?</summary><p>Son las horas atribuibles al trabajo que cobrás como parte de un producto o servicio. El tiempo de gestión general y difusión también se sostiene con lo que ingresás por esas horas facturables.</p></details>
-        <details><summary>¿Un margen del 30 % equivale a sumar 30 %?</summary><p>El Kit calcula el 30 % sobre la tarifa final. Para obtenerla, divide la tarifa base por 0,70. Con una base de $6.000, la tarifa resultante es $8.571,43.</p></details>
+        <details><summary>¿Un margen del 30 % equivale a sumar 30 %?</summary><p>El Kit calcula el 30 % sobre la tarifa con margen. Para obtenerla, divide la tarifa mínima por 0,70. Con una tarifa mínima de $6.000, la tarifa con margen es $8.571,43.</p></details>
         <details><summary>¿El precio base financiero es el precio de venta?</summary><p>Es la referencia que obtenés con tu tarifa y los materiales directos por unidad. Para decidir el precio de venta también podés evaluar el público, el canal y las condiciones de comercialización.</p></details>
       </section>
     </div>
@@ -106,9 +106,38 @@
       <h2 id="step-title" tabindex="-1"></h2>
       <div class="lesson"><h3>Qué vas a aprender</h3><p id="step-help"></p><h3>Antes de empezar</h3><p id="concepts"></p></div>
       <section id="module-tutorial" class="video-card"></section>
+      <section id="tarifa-guia" class="tarifa-guia" aria-labelledby="tarifa-costos-title" hidden>
+        <h3 id="tarifa-costos-title">Qué necesitás cubrir cada mes</h3>
+        <dl class="tarifa-tarjetas">
+          <div class="tarifa-tarjeta tarifa-vida"><dt>Costo de vida mensual</dt><dd id="tarifa-costo-vida">—</dd><dd class="tarifa-origen">Módulo 1</dd></div>
+          <div class="tarifa-tarjeta tarifa-operativos"><dt>Costo operativo mensual</dt><dd id="tarifa-costo-operativo">—</dd><dd class="tarifa-origen">Módulo 2</dd></div>
+          <div class="tarifa-tarjeta tarifa-total"><dt>Total mensual a cubrir</dt><dd id="tarifa-costo-total">—</dd><dd class="tarifa-origen">Costo de vida + costos operativos</dd></div>
+        </dl>
+        <div class="tarifa-orientacion">
+          <h3>Horas facturables y no facturables</h3>
+          <p><strong>Facturables.</strong> Son las horas que cobrás directamente o que están incluidas en el precio de un producto o servicio.</p>
+          <p><strong>No facturables.</strong> Son horas de gestión, difusión o preparación general. Lo que cobrás por las horas facturables también tiene que sostener ese tiempo.</p>
+          <h3>Para qué sirve el margen</h3>
+          <p>La tarifa mínima te indica cuánto necesitás facturar por hora para cubrir tus costos. El margen te permite proyectar una parte de la tarifa para reinvertir, formar una reserva u obtener una ganancia.</p>
+          <p><em>Ejemplo: con una tarifa mínima de $6.000 y un margen del 30 %, la tarifa con margen es $8.571,43. Se divide $6.000 por 0,70 porque el 30 % se calcula sobre la tarifa con margen.</em></p>
+        </div>
+      </section>
       <h3>Actividad</h3><p id="activity"></p>
       <form id="step-form" novalidate>
         <div id="fields" class="fields"></div>
+        <section id="tarifa-referencias" class="tarifa-referencias" aria-labelledby="tarifa-referencias-title" hidden>
+          <h3 id="tarifa-referencias-title">Referencias para usar tu tarifa</h3>
+          <dl class="tarifa-tarjetas">
+            <div class="tarifa-tarjeta"><dt>Horas facturables al mes</dt><dd id="tarifa-horas">—</dd></div>
+            <div class="tarifa-tarjeta"><dt>Diferencia por margen, por hora</dt><dd id="tarifa-diferencia">—</dd></div>
+            <div class="tarifa-tarjeta"><dt>Monto mínimo por día</dt><dd id="tarifa-diario">—</dd></div>
+          </dl>
+          <ul class="tarifa-consejos">
+            <li><strong>Para servicios.</strong> Multiplicá la tarifa por las horas que te lleva el trabajo.</li>
+            <li><strong>Para presupuestos.</strong> Estimá el tiempo de trabajo y usá tu tarifa como referencia.</li>
+            <li><strong>Para revisar tu tarifa.</strong> Volvé a calcularla cuando cambien tu costo de vida, tus costos operativos o tus horas facturables.</li>
+          </ul>
+        </section>
         <p id="error" role="alert" hidden></p><div class="reflection"><h3>Para revisar</h3><p id="reflection"></p></div>
         <div class="actions"><button type="button" id="back" class="secondary">Atrás</button><button type="submit" id="next">Continuar</button></div>
       </form>
@@ -117,6 +146,11 @@
       <h2 id="result-title"></h2>
       <output id="value" aria-labelledby="result-title"></output>
       <p id="interpretation"></p>
+      <section id="tarifa-con-margen" class="tarifa-con-margen" aria-labelledby="tarifa-margen-title" hidden>
+        <h3 id="tarifa-margen-title">Tarifa por hora con margen</h3>
+        <output id="tarifa-margen-importe" aria-labelledby="tarifa-margen-title">—</output>
+        <p>Esta tarifa se usa en el módulo de Precio base financiero.</p>
+      </section>
       <figure id="cost-chart" class="cost-chart" hidden>
         <figcaption id="cost-chart-title"></figcaption>
         <div id="cost-chart-filter" class="cost-chart-filter" hidden>
