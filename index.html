@@ -103,10 +103,7 @@
   <div id="workspace" class="workspace">
     <section class="panel" aria-labelledby="step-title">
       <p class="step-count" id="step-count"></p>
-      <div class="step-heading">
-        <h2 id="step-title" tabindex="-1"></h2>
-        <button type="button" id="crear-oferta" aria-haspopup="dialog" hidden>Crear producto o servicio</button>
-      </div>
+      <h2 id="step-title" tabindex="-1"></h2>
       <div class="lesson"><h3>Qué vas a aprender</h3><p id="step-help"></p><h3>Antes de empezar</h3><p id="concepts"></p></div>
       <section id="module-tutorial" class="video-card"></section>
       <section id="tarifa-guia" class="tarifa-guia" aria-labelledby="tarifa-costos-title" hidden>
@@ -126,16 +123,8 @@
         </div>
       </section>
       <h3>Actividad</h3><p id="activity"></p>
-      <section id="catalogo-ofertas" class="catalogo-ofertas" aria-labelledby="catalogo-title" hidden>
-        <h3 id="catalogo-title">Tus productos y servicios</h3>
-        <div class="filtros-ofertas" role="group" aria-label="Filtrar productos y servicios">
-          <button type="button" id="filtro-productos" class="secondary" aria-pressed="true" aria-controls="catalogo-tarjetas">Productos</button>
-          <button type="button" id="filtro-servicios" class="secondary" aria-pressed="false" aria-controls="catalogo-tarjetas">Servicios</button>
-        </div>
-        <p id="catalogo-vacio"></p>
-        <div id="catalogo-tarjetas" class="cards"></div>
-      </section>
       <form id="step-form" novalidate>
+        <button type="button" id="crear-oferta" aria-haspopup="dialog" hidden>Crear producto o servicio</button>
         <div id="fields" class="fields"></div>
         <section id="tarifa-referencias" class="tarifa-referencias" aria-labelledby="tarifa-referencias-title" hidden>
           <h3 id="tarifa-referencias-title">Referencias para usar tu tarifa</h3>
@@ -175,6 +164,15 @@
       </figure>
       <h3 id="expense-list-title" class="expense-list-title" hidden>Gastos sumados a la cuenta</h3>
       <dl id="breakdown"></dl>
+    </aside>
+    <aside id="catalogo-ofertas" class="result" aria-labelledby="catalogo-title" hidden>
+      <h2 id="catalogo-title">Tus productos y servicios</h2>
+      <div class="filtros-ofertas" role="group" aria-label="Filtrar productos y servicios">
+        <button type="button" id="filtro-productos" class="secondary" aria-pressed="true" aria-controls="catalogo-tarjetas">Productos</button>
+        <button type="button" id="filtro-servicios" class="secondary" aria-pressed="false" aria-controls="catalogo-tarjetas">Servicios</button>
+      </div>
+      <p id="catalogo-vacio"></p>
+      <div id="catalogo-tarjetas" class="cards"></div>
     </aside>
   </div>
   <section id="summary" class="panel" aria-labelledby="summary-title" hidden>
