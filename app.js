@@ -830,6 +830,11 @@ porId("step-form").addEventListener("submit", evento => {
     mostrar(actual + 1);
     return;
   }
+  const hoy = new Date();
+  const fecha = porId("summary-date");
+  fecha.dateTime = [hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate()]
+    .map(valor => String(valor).padStart(2, "0")).join("-");
+  fecha.textContent = hoy.toLocaleDateString("es-AR", { dateStyle: "long" });
   llenarLista(porId("summary-values"), [
     ["Costo de vida mensual", importe(r.vida)], ["Costos operativos mensuales", importe(r.operativos)],
     ["Tarifa mínima por hora", importe(r.tarifa)], ["Tarifa por hora con margen", importe(r.tarifaMargen)]
