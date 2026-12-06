@@ -107,7 +107,7 @@ body { min-height: 100vh; }
 .progress-panel { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; padding: 1.45rem clamp(1rem, 4vw, 2rem); margin-bottom: 2.15rem; color: #fafafa; background: linear-gradient(110deg, #ef7d00, #ffb13f); border-radius: .95rem; }
 .progress-panel h2 { font-size: 1.2rem; }
 .progress-panel p { margin-top: .2rem; font-weight: 700; font-size: .86rem; }
-progress { accent-color: #612801; width: min(42%, 19rem); height: 1.05rem; }
+progress { accent-color: #0096a7; width: min(42%, 19rem); height: 1.05rem; }
 .module-grid, .resource-grid, .faq-grid { display: grid; gap: 1rem; }
 .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 1rem 1.5rem; }
 .module-card, .resource-card, .panel, .result { background: var(--paper); border: 1px solid var(--line); border-radius: .9rem; box-shadow: 0 7px 20px #4b30100b; }
