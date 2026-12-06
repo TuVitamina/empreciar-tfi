@@ -112,6 +112,7 @@ const paginas = {
   biblioteca: ["library-page", "library-title"],
   perfil: ["profile-page", "profile-title"],
   soporte: ["support-page", "support-title"],
+  opiniones: ["feedback-page", "feedback-title"],
   modulos: ["course-page", "step-title"]
 };
 
@@ -290,6 +291,14 @@ porId("profile-clear").addEventListener("click", () => {
     porId("profile-feedback").textContent = "Se borró el perfil de la sesión. El navegador bloqueó el acceso al perfil guardado.";
   }
   reflejarPerfil();
+});
+porId("feedback-form").addEventListener("submit", evento => {
+  evento.preventDefault();
+  const calificacion = porId("feedback-rating").value;
+  const comentario = porId("feedback-comment").value.trim();
+  const asunto = encodeURIComponent(`Prueba de empreciar® · ${calificacion}/5`);
+  const mensaje = [`Calificación de utilidad: ${calificacion}/5`, comentario].filter(Boolean).join("\r\n\r\n");
+  location.href = `mailto:jimena.caballero@gmail.com?subject=${asunto}&body=${encodeURIComponent(mensaje)}`;
 });
 window.addEventListener("hashchange", () => leerPagina());
 
