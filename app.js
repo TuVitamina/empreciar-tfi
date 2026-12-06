@@ -48,7 +48,7 @@ const pasos = [
     titulo: "Precio base financiero",
     objetivo: "Construir un precio base financiero para cada producto o servicio a partir del valor de tu tiempo y sus materiales directos.",
     conceptos: "La fórmula del Kit multiplica las horas de la pieza o el encargo por la tarifa con margen del módulo 3 y suma los materiales directos. Este resultado es el punto de partida para decisiones de precio que también tendrán en cuenta el público y el mercado.",
-    actividad: "Elegí producto o servicio y registrá nombre, descripción, horas y materiales por unidad. Si comprás insumos en cantidad, calculá el costo de la cantidad usada. Si no hay materiales directos, ingresá 0.",
+    actividad: "Abrí «Crear producto o servicio» y revisá el cálculo antes de guardar la ficha. Si comprás insumos en cantidad, cargá el costo de la parte que usás en cada unidad o encargo.",
     reflexion: "¿Qué cambiaría si una pieza te llevara más tiempo del que estimaste? Revisá que los materiales por unidad no estén incluidos también en tu tarifa.",
     resultado: "Precio base financiero por oferta", filas: "ofertas"
   }
@@ -58,7 +58,7 @@ const inicial = () => ({
   vida: [],
   operativos: [],
   horasDia: "", dias: "", margen: "30", notas: "", notasVida: "", notasOperativos: "",
-  ofertas: [{ tipo: "Producto", nombre: "", descripcion: "", horas: "", materiales: "" }]
+  ofertas: []
 });
 const caso = () => ({
   vida: [
@@ -101,6 +101,10 @@ function nuevaEdicion(grupo) {
 const ediciones = { vida: nuevaEdicion("vida"), operativos: nuevaEdicion("operativos") };
 let actual = 0;
 let completos = 0;
+let filtroOferta = "Producto";
+let borradorOferta = null;
+let indiceOferta = null;
+let focoCatalogo = "crear-oferta";
 
 const paginas = {
   inicio: ["home-page", "home-title"],
@@ -350,34 +354,16 @@ function crearCampo(host, estado, clave, etiqueta, opciones = {}) {
   entrada.addEventListener("input", () => {
     estado[clave] = entrada.value;
     entrada.removeAttribute("aria-invalid");
+    if (opciones.soloBorrador) {
+      opciones.alCambiar();
+      return;
+    }
     if (!porId("fields").querySelector('[aria-invalid="true"]')) porId("error").hidden = true;
     if (opciones.alCambiar) opciones.alCambiar();
     actualizar();
   });
   host.append(fila);
   return entrada;
-}
-
-function camposOferta(host, fila, indice) {
-  const caja = nodo("fieldset", undefined, "registro");
-  caja.id = `fila-${indice}`;
-  caja.append(nodo("legend", `Producto o servicio ${indice + 1}`));
-  const campo = (clave, etiqueta, opciones) => crearCampo(caja, fila, clave, etiqueta, opciones);
-  campo("tipo", "Tipo", { valores: ["Producto", "Servicio"] });
-  campo("nombre", "Nombre", { requerido: true });
-  campo("descripcion", "Descripción", { multilinea: true });
-  campo("horas", "Horas por unidad o encargo", { numero: true, requerido: true });
-  campo("materiales", "Materiales por unidad ($)", { numero: true, requerido: true });
-  if (datos.ofertas.length > 1) {
-    const quitar = nodo("button", "Quitar este registro", "secondary");
-    quitar.type = "button";
-    quitar.addEventListener("click", () => {
-      datos.ofertas.splice(indice, 1);
-      mostrar(actual);
-    });
-    caja.append(quitar);
-  }
-  host.append(caja);
 }
 
 function enfocarGasto() {
@@ -534,20 +520,153 @@ function mostrarDistribucion() {
 
 porId("cost-chart-group").addEventListener("change", mostrarDistribucion);
 
-function mostrarTarjetas(elemento, resultados) {
-  elemento.replaceChildren(...resultados.ofertas.filter(oferta => oferta.nombre.trim() || oferta.precio !== null).map(oferta => {
+function datosDeOferta(resultados, oferta) {
+  const horas = leerNumero(oferta.horas);
+  return [
+    ["Horas de trabajo", horas === null ? "—" : `${cantidad.format(horas)} h`],
+    ["Tarifa por hora con margen", importe(resultados.tarifaMargen)],
+    ["Margen incluido en la tarifa", `${cantidad.format(leerNumero(datos.margen) ?? 0)} %`],
+    ["Valor del tiempo", importe(oferta.trabajo)],
+    ["Materiales directos", importe(oferta.materiales)]
+  ];
+}
+
+function mostrarVistaOferta() {
+  if (!borradorOferta) return;
+  const resultados = calcular(datos);
+  const oferta = calcularOferta(borradorOferta, resultados.tarifaMargen);
+  porId("oferta-error").hidden = true;
+  porId("oferta-preview").textContent = importe(oferta.precio);
+  llenarLista(porId("oferta-preview-detalle"), [
+    ["Tarifa con margen del Módulo 3", importe(resultados.tarifaMargen)],
+    ["Valor del tiempo", importe(oferta.trabajo)]
+  ]);
+}
+
+function abrirFichaOferta(indice = null, origen = "crear-oferta") {
+  indiceOferta = indice;
+  focoCatalogo = origen;
+  borradorOferta = indice === null
+    ? { tipo: filtroOferta, nombre: "", descripcion: "", horas: "", materiales: "" }
+    : { ...datos.ofertas[indice] };
+  const campos = porId("oferta-campos");
+  campos.replaceChildren();
+  const campo = (clave, etiqueta, opciones) => crearCampo(campos, borradorOferta, clave, etiqueta, {
+    ...opciones, soloBorrador: true, alCambiar: mostrarVistaOferta
+  });
+  campo("tipo", "Tipo", { valores: ["Producto", "Servicio"] });
+  const nombre = campo("nombre", "Nombre", { requerido: true, ejemplo: "Ejemplo: Cuadernillo encuadernado a mano" });
+  campo("descripcion", "Descripción (opcional)", { multilinea: true });
+  campo("horas", "Horas de trabajo por unidad o encargo", { numero: true, requerido: true });
+  campo("materiales", "Materiales directos por unidad o encargo ($)", {
+    numero: true, requerido: true, ejemplo: "Ingresá 0 si no usás materiales"
+  });
+  porId("oferta-dialog-title").textContent = indice === null ? "Crear producto o servicio" : "Editar producto o servicio";
+  porId("oferta-confirmar").textContent = indice === null ? "Crear" : "Guardar cambios";
+  mostrarVistaOferta();
+  porId("oferta-dialog").showModal();
+  nombre.focus();
+}
+
+function guardarOferta(evento) {
+  evento.preventDefault();
+  if (!borradorOferta) return;
+  const nombre = borradorOferta.nombre.trim();
+  const error = porId("oferta-error");
+  const invalido = mostrarError => {
+    const [clave, descripcion] = mostrarError;
+    error.textContent = descripcion;
+    error.hidden = false;
+    const campo = porId(`campo-oferta-campos-${clave}`);
+    campo.setAttribute("aria-invalid", "true");
+    campo.focus();
+  };
+  if (!nombre) return invalido(["nombre", "Escribí el nombre del producto o servicio."]);
+  if (leerNumero(borradorOferta.horas) === null) return invalido(["horas", "Ingresá las horas de trabajo por unidad o encargo."]);
+  if (leerNumero(borradorOferta.materiales) === null) return invalido(["materiales", "Ingresá el costo de materiales. Si no hay, ingresá 0."]);
+  if (calcular(datos).tarifaMargen === null) {
+    error.textContent = "Completá la tarifa por hora con margen del Módulo 3 para guardar el precio base.";
+    error.hidden = false;
+    return;
+  }
+  const oferta = { ...borradorOferta, nombre, descripcion: borradorOferta.descripcion.trim() };
+  if (indiceOferta === null) datos.ofertas.push(oferta);
+  else datos.ofertas[indiceOferta] = oferta;
+  focoCatalogo = indiceOferta === null ? "crear-oferta" : `editar-oferta-${indiceOferta}`;
+  filtroOferta = oferta.tipo;
+  porId("oferta-dialog").close();
+  actualizar();
+  porId("notice").textContent = `${oferta.nombre} quedó guardado en el catálogo.`;
+}
+
+function mostrarTarjetas(elemento, resultados, editable = false) {
+  elemento.replaceChildren(...resultados.ofertas.flatMap((oferta, indice) => {
+    if (editable && oferta.tipo !== filtroOferta) return [];
     const tarjeta = nodo("article", undefined, "tarjeta-oferta");
-    tarjeta.append(nodo("h3", oferta.nombre.trim() || oferta.tipo));
-    if (oferta.descripcion.trim()) tarjeta.append(nodo("p", oferta.descripcion));
-    const detalle = nodo("dl");
-    llenarLista(detalle, [
-      [oferta.tipo, importe(oferta.precio)], ["Tarifa por hora aplicada", importe(resultados.tarifaMargen)],
-      ["Valor del tiempo", importe(oferta.trabajo)], ["Materiales por unidad", importe(oferta.materiales)]
-    ]);
-    tarjeta.append(detalle);
-    return tarjeta;
+    const encabezado = nodo("div", undefined, "oferta-encabezado");
+    encabezado.append(nodo("h3", oferta.nombre), nodo("span", oferta.tipo, "oferta-tipo"));
+    tarjeta.append(encabezado);
+    if (oferta.descripcion) tarjeta.append(nodo("p", oferta.descripcion));
+    const detalle = nodo("dl", undefined, "oferta-detalle");
+    llenarLista(detalle, datosDeOferta(resultados, oferta));
+    const pie = nodo("div", undefined, "oferta-precio");
+    pie.append(nodo("strong", "Precio base financiero"), nodo("strong", importe(oferta.precio)));
+    tarjeta.append(detalle, pie);
+    if (editable) {
+      const controles = nodo("div", undefined, "acciones-oferta");
+      const editar = nodo("button", "Editar", "secondary");
+      editar.type = "button";
+      editar.id = `editar-oferta-${indice}`;
+      editar.setAttribute("aria-label", `Editar ${oferta.nombre}`);
+      editar.addEventListener("click", () => abrirFichaOferta(indice, editar.id));
+      const eliminar = nodo("button", "Eliminar", "secondary");
+      eliminar.type = "button";
+      eliminar.setAttribute("aria-label", `Eliminar ${oferta.nombre}`);
+      eliminar.addEventListener("click", () => {
+        if (!confirm(`¿Querés eliminar «${oferta.nombre}» del catálogo?`)) return;
+        datos.ofertas.splice(indice, 1);
+        actualizar();
+        porId("crear-oferta").focus();
+        porId("notice").textContent = `${oferta.nombre} se eliminó del catálogo.`;
+      });
+      controles.append(editar, eliminar);
+      tarjeta.append(controles);
+    }
+    return [tarjeta];
   }));
 }
+
+function mostrarCatalogo(resultados) {
+  const productos = resultados.ofertas.filter(oferta => oferta.tipo === "Producto").length;
+  const servicios = resultados.ofertas.length - productos;
+  const botonProductos = porId("filtro-productos");
+  const botonServicios = porId("filtro-servicios");
+  botonProductos.textContent = `Productos (${productos})`;
+  botonServicios.textContent = `Servicios (${servicios})`;
+  botonProductos.setAttribute("aria-pressed", String(filtroOferta === "Producto"));
+  botonServicios.setAttribute("aria-pressed", String(filtroOferta === "Servicio"));
+  const hayResultados = filtroOferta === "Producto" ? productos > 0 : servicios > 0;
+  porId("catalogo-vacio").textContent = filtroOferta === "Producto" ? "Todavía no creaste productos." : "Todavía no creaste servicios.";
+  porId("catalogo-vacio").hidden = hayResultados;
+  mostrarTarjetas(porId("catalogo-tarjetas"), resultados, true);
+}
+
+porId("crear-oferta").addEventListener("click", () => abrirFichaOferta());
+porId("oferta-form").addEventListener("submit", guardarOferta);
+porId("oferta-cancelar").addEventListener("click", () => porId("oferta-dialog").close());
+porId("oferta-dialog").addEventListener("close", () => {
+  borradorOferta = null;
+  indiceOferta = null;
+  (porId(focoCatalogo) ?? porId("crear-oferta")).focus();
+});
+porId("filtro-productos").addEventListener("click", () => {
+  filtroOferta = "Producto";
+  actualizar();
+});
+porId("filtro-servicios").addEventListener("click", () => {
+  filtroOferta = "Servicio";
+  actualizar();
+});
 
 function primerError(indice) {
   const paso = pasos[indice];
@@ -555,12 +674,7 @@ function primerError(indice) {
     return datos[paso.filas].length ? null : ["campo-gasto-categoria", "Sumá al menos un gasto a la cuenta para continuar."];
   }
   if (paso.filas === "ofertas") {
-    for (const [i, fila] of datos.ofertas.entries()) {
-      const id = clave => `campo-fila-${i}-${clave}`;
-      if (!fila.nombre.trim()) return [id("nombre"), "Escribí el nombre del producto o servicio."];
-      if (leerNumero(fila.horas) === null) return [id("horas"), "Ingresá las horas por unidad o encargo."];
-      if (leerNumero(fila.materiales) === null) return [id("materiales"), "Ingresá el costo de materiales por unidad. Si no hay, ingresá 0."];
-    }
+    return datos.ofertas.length ? null : ["crear-oferta", "Creá al menos un producto o servicio para ver tu recorrido completo."];
   } else {
     const horas = leerNumero(datos.horasDia);
     const dias = leerNumero(datos.dias);
@@ -613,8 +727,7 @@ function actualizar() {
     porId("tarifa-diario").textContent = importe(r.diario);
     porId("tarifa-margen-importe").textContent = importe(r.tarifaMargen);
   }
-  mostrarTarjetas(porId("cards"), actual === 3 ? r : { ofertas: [] });
-  porId("cards").hidden = actual !== 3;
+  if (actual === 3) mostrarCatalogo(r);
   return r;
 }
 
@@ -631,6 +744,11 @@ function mostrar(indice, enfocar = true) {
   mostrarVideo("module-tutorial", tutoriales[indice], "h3");
   porId("reflection").textContent = paso.reflexion;
   porId("result-title").textContent = paso.resultado;
+  const verCatalogo = indice === 3;
+  porId("workspace").classList.toggle("workspace-catalogo", verCatalogo);
+  porId("module-result").hidden = verCatalogo;
+  porId("crear-oferta").hidden = !verCatalogo;
+  porId("catalogo-ofertas").hidden = !verCatalogo;
   for (const id of ["tarifa-guia", "tarifa-referencias", "tarifa-con-margen"]) {
     porId(id).hidden = indice !== 2;
   }
@@ -642,19 +760,10 @@ function mostrar(indice, enfocar = true) {
   porId("next").textContent = indice === pasos.length - 1 ? "Ver mi recorrido" : "Continuar";
   const campos = porId("fields");
   campos.replaceChildren();
+  campos.hidden = verCatalogo;
   if (gastos[paso.filas]) {
     mostrarFormularioGastos(campos, paso.filas);
-  } else if (paso.filas === "ofertas") {
-    datos.ofertas.forEach((fila, i) => camposOferta(campos, fila, i));
-    const agregar = nodo("button", "Agregar otro producto o servicio", "secondary");
-    agregar.type = "button";
-    agregar.addEventListener("click", () => {
-      datos.ofertas.push(inicial().ofertas[0]);
-      mostrar(actual, false);
-      campos.querySelector("fieldset:last-of-type input, fieldset:last-of-type select")?.focus();
-    });
-    campos.append(agregar);
-  } else {
+  } else if (!verCatalogo) {
     crearCampo(campos, datos, "horasDia", "Horas facturables por día", { numero: true, requerido: true });
     crearCampo(campos, datos, "dias", "Días de trabajo al mes", { numero: true, requerido: true });
     crearCampo(campos, datos, "margen", "Margen sobre la tarifa final (%)", { numero: true, requerido: true });
@@ -684,7 +793,7 @@ porId("step-form").addEventListener("submit", evento => {
     const [campo, mensaje] = invalido;
     porId("error").textContent = mensaje;
     porId("error").hidden = false;
-    porId(campo).setAttribute("aria-invalid", "true");
+    if (campo !== "crear-oferta") porId(campo).setAttribute("aria-invalid", "true");
     porId(campo).focus();
     return;
   }
@@ -710,6 +819,7 @@ porId("review").addEventListener("click", () => mostrar(actual));
 porId("example").addEventListener("click", () => {
   if (!confirm("¿Querés cargar el caso de práctica y reemplazar el recorrido actual?")) return;
   datos = caso();
+  filtroOferta = "Producto";
   ediciones.vida = nuevaEdicion("vida");
   ediciones.operativos = nuevaEdicion("operativos");
   aprobados.clear();
@@ -720,6 +830,7 @@ porId("example").addEventListener("click", () => {
 porId("reset").addEventListener("click", () => {
   if (!confirm("¿Querés borrar los datos de este recorrido?")) return;
   datos = inicial();
+  filtroOferta = "Producto";
   ediciones.vida = nuevaEdicion("vida");
   ediciones.operativos = nuevaEdicion("operativos");
   aprobados.clear();

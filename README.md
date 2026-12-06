@@ -11,7 +11,7 @@ Cada módulo tiene un objetivo, una explicación, una actividad, resultados que 
 | 1. Costo de vida | Registrar, clasificar y confirmar cada gasto personal con «Sumar a la cuenta». Elegir frecuencia anual, semestral, mensual o quincenal. | Gastos confirmados, total mensual y distribución circular por categoría. |
 | 2. Costos operativos | Clasificar y confirmar cada gasto del emprendimiento, distinguiendo fijos de variables. | Gastos confirmados, total mensual y distribución circular por tipo de gasto o por categoría. |
 | 3. Tarifa mínima por hora | Estimar las horas facturables y evaluar un margen para reinversión o ganancia. | Tarjetas de costos mensuales, tarifa mínima y tarifa con margen. Las horas, la diferencia por margen y el mínimo diario se muestran junto a la actividad. |
-| 4. Precio base financiero | Registrar cada producto o servicio con nombre, descripción, dedicación y materiales directos por unidad o encargo. | Tarjeta por oferta con el costo del tiempo, materiales y precio base financiero. |
+| 4. Precio base financiero | Abrir la ficha «Crear producto o servicio», ingresar las horas y los materiales directos y revisar la vista previa. | Catálogo de productos y servicios con el desglose del precio y controles para editar o eliminar cada ficha. |
 
 ## Correspondencia con el Kit y Base44
 

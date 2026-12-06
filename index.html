@@ -103,7 +103,10 @@
   <div id="workspace" class="workspace">
     <section class="panel" aria-labelledby="step-title">
       <p class="step-count" id="step-count"></p>
-      <h2 id="step-title" tabindex="-1"></h2>
+      <div class="step-heading">
+        <h2 id="step-title" tabindex="-1"></h2>
+        <button type="button" id="crear-oferta" aria-haspopup="dialog" hidden>Crear producto o servicio</button>
+      </div>
       <div class="lesson"><h3>Qué vas a aprender</h3><p id="step-help"></p><h3>Antes de empezar</h3><p id="concepts"></p></div>
       <section id="module-tutorial" class="video-card"></section>
       <section id="tarifa-guia" class="tarifa-guia" aria-labelledby="tarifa-costos-title" hidden>
@@ -123,6 +126,15 @@
         </div>
       </section>
       <h3>Actividad</h3><p id="activity"></p>
+      <section id="catalogo-ofertas" class="catalogo-ofertas" aria-labelledby="catalogo-title" hidden>
+        <h3 id="catalogo-title">Tus productos y servicios</h3>
+        <div class="filtros-ofertas" role="group" aria-label="Filtrar productos y servicios">
+          <button type="button" id="filtro-productos" class="secondary" aria-pressed="true" aria-controls="catalogo-tarjetas">Productos</button>
+          <button type="button" id="filtro-servicios" class="secondary" aria-pressed="false" aria-controls="catalogo-tarjetas">Servicios</button>
+        </div>
+        <p id="catalogo-vacio"></p>
+        <div id="catalogo-tarjetas" class="cards"></div>
+      </section>
       <form id="step-form" novalidate>
         <div id="fields" class="fields"></div>
         <section id="tarifa-referencias" class="tarifa-referencias" aria-labelledby="tarifa-referencias-title" hidden>
@@ -142,7 +154,7 @@
         <div class="actions"><button type="button" id="back" class="secondary">Atrás</button><button type="submit" id="next">Continuar</button></div>
       </form>
     </section>
-    <aside class="result" aria-labelledby="result-title">
+    <aside id="module-result" class="result" aria-labelledby="result-title">
       <h2 id="result-title"></h2>
       <output id="value" aria-labelledby="result-title"></output>
       <p id="interpretation"></p>
@@ -162,7 +174,7 @@
         <dl id="cost-chart-legend" class="cost-chart-legend"></dl>
       </figure>
       <h3 id="expense-list-title" class="expense-list-title" hidden>Gastos sumados a la cuenta</h3>
-      <dl id="breakdown"></dl><div id="cards" class="cards"></div>
+      <dl id="breakdown"></dl>
     </aside>
   </div>
   <section id="summary" class="panel" aria-labelledby="summary-title" hidden>
@@ -171,6 +183,23 @@
     <p>Si tuvieras menos horas facturables al mes y los mismos costos, ¿qué cambiaría en tu precio base y por qué?</p>
     <button type="button" id="review" class="secondary">Revisar mis datos</button>
   </section>
+    <dialog id="oferta-dialog" aria-labelledby="oferta-dialog-title">
+      <form id="oferta-form" novalidate>
+        <h2 id="oferta-dialog-title">Crear producto o servicio</h2>
+        <div id="oferta-campos" class="fields"></div>
+        <section class="oferta-estimacion" aria-labelledby="oferta-preview-title">
+          <h3 id="oferta-preview-title">Precio base financiero</h3>
+          <output id="oferta-preview" aria-labelledby="oferta-preview-title">—</output>
+          <p>Horas de trabajo × tarifa por hora con margen del Módulo 3 + materiales directos.</p>
+          <dl id="oferta-preview-detalle"></dl>
+        </section>
+        <p id="oferta-error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" id="oferta-cancelar" class="secondary">Cancelar</button>
+          <button type="submit" id="oferta-confirmar">Crear</button>
+        </div>
+      </form>
+    </dialog>
     <p class="privacy-note">Importes en pesos argentinos. Usá cifras ficticias para la prueba. Los datos del ejercicio se borran al recargar o cerrar.</p>
   </div>
   <footer class="site-footer"><strong>TuVitamina®</strong><a href="https://tuvitamina.work/" target="_blank" rel="noopener noreferrer">Web</a><a href="https://www.instagram.com/tuvitamina/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://ar.linkedin.com/in/jimena-caballero-di" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>

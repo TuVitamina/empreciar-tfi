@@ -36,6 +36,14 @@ function agruparCostos(registros, atributo) {
   return resultado.map(grupo => ({ ...grupo, proporcion: total > 0 ? grupo.valor / total : 0 }));
 }
 
+function calcularOferta(oferta, tarifaMargen) {
+  const horas = leerNumero(oferta.horas);
+  const materiales = leerNumero(oferta.materiales);
+  const trabajo = tarifaMargen !== null && horas !== null ? tarifaMargen * horas : null;
+  const precio = trabajo !== null && materiales !== null ? trabajo + materiales : null;
+  return { ...oferta, trabajo, materiales, precio };
+}
+
 function calcular(datos) {
   const vida = sumarRegistros(datos.vida);
   const operativos = sumarRegistros(datos.operativos);
@@ -49,14 +57,8 @@ function calcular(datos) {
   const tarifaMargen = tarifa !== null && margen !== null && margen < 100 ? tarifa / (1 - margen / 100) : null;
   const diario = tarifa === null ? null : tarifa * horasDia;
   const diferencia = tarifaMargen === null ? null : tarifaMargen - tarifa;
-  const ofertas = datos.ofertas.map(oferta => {
-    const horas = leerNumero(oferta.horas);
-    const materiales = leerNumero(oferta.materiales);
-    const trabajo = tarifaMargen !== null && horas !== null ? tarifaMargen * horas : null;
-    const precio = trabajo !== null && materiales !== null ? trabajo + materiales : null;
-    return { ...oferta, trabajo, materiales, precio };
-  });
+  const ofertas = datos.ofertas.map(oferta => calcularOferta(oferta, tarifaMargen));
   return { vida, operativos, mensual, horasMes, tarifa, tarifaMargen, diario, diferencia, ofertas };
 }
 
-if (typeof module !== "undefined") module.exports = { leerNumero, mensualizar, sumarRegistros, agruparCostos, calcular };
+if (typeof module !== "undefined") module.exports = { leerNumero, mensualizar, sumarRegistros, agruparCostos, calcularOferta, calcular };
