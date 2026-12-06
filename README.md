@@ -1,6 +1,6 @@
 # empreciar® · Prototipo web para el TFI
 
-Abrí `index.html` en un navegador con los demás archivos en la misma carpeta. El recorrido funciona sin conexión. Los datos de cada ejercicio viven en la página y se reinician al recargar o cerrar. **Cargar caso de práctica** completa un ejemplo ficticio.
+Abrí `index.html` en un navegador con los demás archivos en la misma carpeta. El recorrido funciona sin conexión. Los datos de cada ejercicio viven en la página y se reinician al recargar o cerrar. **Cargar ejemplo** completa un ejemplo ficticio.
 
 ## Recorrido de aprendizaje
 
