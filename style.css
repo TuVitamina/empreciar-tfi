@@ -153,6 +153,8 @@ details p { font-size: .9rem; }
 .profile-form #profile-privacy, .privacy-note { font-size: .81rem; }
 .feedback-form { max-width: 37rem; }
 .feedback-form label:not(:first-child), .feedback-form button { margin-top: .9rem; }
+#feedback-draft { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+#feedback-draft .actions { justify-content: flex-start; flex-wrap: wrap; margin-top: .65rem; }
 .course-tools { align-items: center; margin-bottom: 1rem; }
 .course-tools > a, .site-footer a { color: var(--ink); font-weight: 700; }
 .course-tools > a { justify-self: start; text-decoration: none; }
