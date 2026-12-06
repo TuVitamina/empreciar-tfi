@@ -276,9 +276,7 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
   .tarifa-tarjetas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
 }
 
-.workspace-catalogo { grid-template-columns: minmax(0, 1fr); }
-.step-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
-.catalogo-ofertas { margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: .8rem; }
+#crear-oferta { margin-block: .8rem 1rem; }
 .filtros-ofertas, .acciones-oferta { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
 .filtros-ofertas button[aria-pressed="true"] { background: #fff1dc; color: #733000; border-color: #d49b60; }
 #catalogo-vacio { font-size: .87rem; }
