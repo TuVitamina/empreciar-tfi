@@ -141,6 +141,7 @@ button, .button-link { background: var(--accent); color: var(--on-brand); font-w
 .button-link { min-height: 2.65rem; padding: .55rem .85rem; border-radius: .5rem; display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-size: .85rem; }
 button.secondary { background: #fff; color: var(--ink); }
 button:disabled { background: #f3eee8; color: var(--ink); opacity: 1; }
+.module-button:disabled { color: #64696c; }
 .library-card h2, .faq-grid h2 { font-size: 1.15rem; }
 .faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .faq-grid details { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .75rem; }
