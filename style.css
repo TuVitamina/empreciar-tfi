@@ -101,6 +101,7 @@ body { min-height: 100vh; }
 .sidebar nav ol { display: grid; grid-template-columns: 1fr; gap: .15rem; margin: 0; }
 .sidebar .nav-label { margin: .9rem .7rem .05rem; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .065em; }
 .sidebar nav button { min-height: 2.55rem; }
+#steps button:disabled { color: #64696c; }
 .page { padding-block: clamp(1.5rem, 5vw, 3.8rem) 1.5rem; min-height: 45vh; }
 .page-heading { background: transparent; color: var(--ink); margin-bottom: 1.65rem; }
 .page-heading h1 { font: 700 clamp(1.9rem, 4vw, 3.35rem)/1.07 "Montserrat", "Segoe UI", sans-serif; letter-spacing: -.05em; }
