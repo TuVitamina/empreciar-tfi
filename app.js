@@ -171,12 +171,13 @@ function reflejarPerfil() {
 
 function mostrarPagina(nombre, enfocar = true) {
   if (enPagina === "inicio" && nombre !== "inicio" && porId("welcome-video").querySelector("iframe")) {
-    mostrarVideo("welcome-video", videoBienvenida, "h2");
+    mostrarVideo("welcome-video", videoBienvenida, "h1");
   }
   if (enPagina === "modulos" && nombre !== "modulos" && porId("module-tutorial").querySelector("iframe")) {
     mostrarVideo("module-tutorial", tutoriales[actual], "h3");
   }
   enPagina = nombre;
+  porId("course-tools").hidden = nombre !== "modulos";
   for (const [clave, [id]] of Object.entries(paginas)) porId(id).hidden = clave !== nombre;
   for (const enlace of document.querySelectorAll("[data-page]")) {
     if (enlace.dataset.page === nombre) enlace.setAttribute("aria-current", "page");
@@ -902,7 +903,7 @@ porId("reset").addEventListener("click", () => {
   mostrar(0);
   porId("notice").textContent = "Se borraron los datos del recorrido.";
 });
-mostrarVideo("welcome-video", videoBienvenida, "h2");
+mostrarVideo("welcome-video", videoBienvenida, "h1");
 mostrar(0, false);
 reflejarPerfil();
 leerPagina(false);
