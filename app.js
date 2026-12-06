@@ -772,7 +772,6 @@ function mostrar(indice, enfocar = true) {
   porId("reflection").textContent = paso.reflexion;
   porId("result-title").textContent = paso.resultado;
   const verCatalogo = indice === 3;
-  porId("workspace").classList.toggle("workspace-catalogo", verCatalogo);
   porId("module-result").hidden = verCatalogo;
   porId("crear-oferta").hidden = !verCatalogo;
   porId("catalogo-ofertas").hidden = !verCatalogo;
