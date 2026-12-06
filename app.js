@@ -270,6 +270,32 @@ porId("profile-clear").addEventListener("click", () => {
 });
 window.addEventListener("hashchange", () => leerPagina());
 
+const botonMenu = porId("sidebar-toggle");
+
+function presentarMenu(abierto) {
+  porId("sidebar-panel").hidden = !abierto;
+  document.body.classList.toggle("sidebar-collapsed", !abierto);
+  botonMenu.setAttribute("aria-expanded", String(abierto));
+  porId("sidebar-arrow").textContent = abierto ? "←" : "→";
+  porId("sidebar-toggle-label").textContent = abierto ? "Cerrar menú" : "Abrir menú";
+}
+
+botonMenu.addEventListener("click", () => presentarMenu(botonMenu.getAttribute("aria-expanded") !== "true"));
+botonMenu.closest("aside").addEventListener("keydown", evento => {
+  if (evento.key === "Escape" && botonMenu.getAttribute("aria-expanded") === "true") {
+    presentarMenu(false);
+    botonMenu.focus();
+  }
+});
+
+const logoLateral = porId("sidebar-logo-image");
+function mostrarMarcaAlternativa() {
+  logoLateral.hidden = true;
+  porId("sidebar-logo-fallback").hidden = false;
+}
+logoLateral.addEventListener("error", mostrarMarcaAlternativa);
+if (logoLateral.complete && !logoLateral.naturalWidth) mostrarMarcaAlternativa();
+
 function nodo(tipo, texto, clase) {
   const elemento = document.createElement(tipo);
   if (texto !== undefined) elemento.textContent = texto;

@@ -13,19 +13,28 @@
 </head>
 <body>
 <aside class="sidebar" aria-label="Navegación de empreciar">
-  <a class="brand" href="#inicio">
-    <strong class="brand-wordmark"><span class="brand-em">em</span>preciar<sup>®</sup></strong>
-    <span class="brand-caption">Calculadora creativa para la sostenibilidad.</span>
-  </a>
-  <nav aria-label="Recorrido y recursos">
-    <a href="#inicio" data-page="inicio">Inicio</a>
-    <p class="nav-label">Módulos de aprendizaje</p>
-    <ol id="steps"></ol>
-    <p class="nav-label">Recursos</p>
-    <a href="#biblioteca" data-page="biblioteca">Biblioteca educativa</a>
-    <a href="#perfil" data-page="perfil">Mi perfil</a>
-    <a href="#soporte" data-page="soporte">Preguntas frecuentes</a>
-  </nav>
+  <button type="button" class="sidebar-toggle secondary" id="sidebar-toggle" aria-expanded="true" aria-controls="sidebar-panel">
+    <span id="sidebar-arrow" aria-hidden="true">←</span><span id="sidebar-toggle-label">Cerrar menú</span>
+  </button>
+  <div class="sidebar-panel" id="sidebar-panel">
+    <a class="brand" href="#inicio">
+      <strong class="brand-wordmark"><span class="brand-em">em</span>preciar<sup>®</sup></strong>
+      <span class="brand-caption">Calculadora creativa para la sostenibilidad.</span>
+    </a>
+    <nav aria-label="Recorrido y recursos">
+      <a href="#inicio" data-page="inicio">Inicio</a>
+      <p class="nav-label">Módulos de aprendizaje</p>
+      <ol id="steps"></ol>
+      <p class="nav-label">Recursos</p>
+      <a href="#biblioteca" data-page="biblioteca">Biblioteca educativa</a>
+      <a href="#perfil" data-page="perfil">Mi perfil</a>
+      <a href="#soporte" data-page="soporte">Preguntas frecuentes</a>
+    </nav>
+    <a class="sidebar-logo" href="https://tuvitamina.work/" target="_blank" rel="noopener noreferrer">
+      <img id="sidebar-logo-image" src="https://d3ekkp2oigezer.cloudfront.net/business/38666/images/logo_6777019c8d7f6_small.png" alt="TuVitamina®" referrerpolicy="no-referrer">
+      <strong id="sidebar-logo-fallback" hidden>TuVitamina®</strong>
+    </a>
+  </div>
 </aside>
 <main class="wrap">
   <section id="home-page" class="page" aria-labelledby="home-title">

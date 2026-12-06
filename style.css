@@ -198,3 +198,28 @@ details p { color: #61544b; font-size: .9rem; }
 @media (max-width: 620px) {
   .video-card { grid-template-columns: 1fr; }
 }
+
+.sidebar { display: flex; flex-direction: column; gap: .9rem; padding-top: 1rem; }
+.sidebar-panel { display: flex; flex: 1; flex-direction: column; min-height: min-content; }
+.sidebar-toggle {
+  display: flex; align-items: center; justify-content: flex-start; gap: .42rem;
+  min-height: 2.45rem; padding: .42rem .58rem; align-self: flex-end;
+  font-size: .74rem; white-space: nowrap;
+}
+.sidebar-toggle:hover { background: #fff1dc; }
+#sidebar-arrow { font-size: 1.1rem; line-height: 1; color: var(--accent-dark); }
+.sidebar-logo { display: block; margin-top: auto; padding: 1.15rem .6rem .4rem; }
+.sidebar-logo img { display: block; width: min(100%, 8.25rem); height: auto; }
+.sidebar-logo strong { font-size: .95rem; }
+@media (min-width: 761px) {
+  .sidebar-collapsed { --sidebar: 7.65rem; }
+  .sidebar-collapsed .sidebar { padding-inline: .6rem; }
+  .sidebar-collapsed .sidebar-toggle { align-self: stretch; justify-content: center; }
+}
+@media (max-width: 760px) {
+  .sidebar { gap: .6rem; }
+  .sidebar nav, .sidebar nav ol { display: grid; }
+  .sidebar .nav-label { display: block; }
+  .sidebar-logo { margin-top: .7rem; padding-top: .55rem; }
+  .sidebar-toggle { align-self: flex-start; }
+}
