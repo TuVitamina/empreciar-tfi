@@ -319,7 +319,6 @@ function presentarMenu(abierto) {
   porId("sidebar-panel").hidden = !abierto;
   document.body.classList.toggle("sidebar-collapsed", !abierto);
   botonMenu.setAttribute("aria-expanded", String(abierto));
-  porId("sidebar-arrow").textContent = abierto ? "<" : ">";
   botonMenu.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
 }
 
