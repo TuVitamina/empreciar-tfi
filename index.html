@@ -113,8 +113,19 @@
       </select>
       <label for="feedback-comment">¿Qué te sirvió o qué mejorarías? (opcional)</label>
       <textarea id="feedback-comment" maxlength="500" rows="4" placeholder="Ejemplo: En el módulo de costos operativos me costó encontrar el total."></textarea>
-      <p>Se abrirá tu aplicación de correo con el mensaje preparado. Podés revisarlo antes de enviarlo.</p>
-      <button type="submit">Continuar al correo</button>
+      <button type="submit">Preparar mensaje</button>
+      <section id="feedback-draft" aria-labelledby="feedback-draft-title" hidden>
+        <h2 id="feedback-draft-title" tabindex="-1">Tu mensaje está listo</h2>
+        <p>Abrilo en Gmail o en tu aplicación de correo. Revisá el mensaje y elegí «Enviar» allí.</p>
+        <div class="actions">
+          <a id="feedback-gmail" class="button-link" target="_blank" rel="noopener noreferrer">Abrir en Gmail</a>
+          <a id="feedback-mail" class="button-link">Abrir otra app de correo</a>
+        </div>
+        <p>También podés copiar el mensaje y enviarlo a la dirección indicada.</p>
+        <dl><div><dt>Para</dt><dd id="feedback-recipient"></dd></div><div><dt>Asunto</dt><dd id="feedback-subject"></dd></div></dl>
+        <label for="feedback-body">Mensaje para copiar</label>
+        <textarea id="feedback-body" rows="4" readonly></textarea>
+      </section>
     </form>
   </section>
   <div id="course-page" class="page" hidden>
