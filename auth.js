@@ -91,13 +91,15 @@
       salir.disabled = false;
     });
 
-    await import("./app.js");
+    const { iniciarPerfil } = await import("./app.js?v=perfil-2");
     if (!aplicacion.dataset.userId) return;
+    const presentaPerfil = iniciarPerfil(cliente.auth, user);
     barra.hidden = false;
     aplicacion.hidden = false;
     pantalla.hidden = true;
 
-    if (vuelveDeGoogle) document.getElementById("home-title").focus();
+    if (presentaPerfil) document.getElementById("profile-title").focus();
+    else if (vuelveDeGoogle) document.getElementById("home-title").focus();
   } catch {
     mostrarError(errorConexion);
   }

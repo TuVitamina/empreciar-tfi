@@ -152,23 +152,8 @@ const tutoriales = [
   }
 ];
 
-const clavePerfil = `empreciar-perfil-v1:${porId("app-main").dataset.userId}`;
-let perfil = leerPerfil();
 let enPagina = "inicio";
 const aprobados = new Set();
-
-function leerPerfil() {
-  try {
-    return JSON.parse(localStorage.getItem(clavePerfil)) ?? {};
-  } catch {
-    return {};
-  }
-}
-
-function reflejarPerfil() {
-  porId("profile-name").value = perfil.nombre ?? "";
-  porId("profile-work").value = perfil.actividad ?? "";
-}
 
 function mostrarPagina(nombre, enfocar = true) {
   if (enPagina === "inicio" && nombre !== "inicio" && porId("welcome-video").querySelector("iframe")) {
@@ -266,34 +251,121 @@ function mostrarVideo(seccion, contenido, nivel) {
   contenedor.replaceChildren(texto, espacio);
 }
 
-porId("profile-form").addEventListener("submit", evento => {
-  evento.preventDefault();
-  const nombre = porId("profile-name").value.trim();
-  if (!nombre) {
-    porId("profile-name").focus();
-    return;
-  }
-  perfil = { nombre, actividad: porId("profile-work").value.trim() };
-  let mensaje = "Perfil guardado en este navegador.";
-  try {
-    localStorage.setItem(clavePerfil, JSON.stringify(perfil));
-  } catch {
-    mensaje = "El navegador bloqueó el guardado. Tu perfil está disponible durante esta sesión.";
-  }
-  reflejarPerfil();
-  porId("profile-feedback").textContent = mensaje;
-});
+export function iniciarPerfil(auth, usuario) {
+  const claveLocal = `empreciar-perfil-v1:${usuario.id}`;
+  const claveOmitido = `${claveLocal}:omitido`;
+  const claveRemota = "perfil_empreciar";
+  const remoto = usuario.user_metadata?.[claveRemota] ?? {};
+  const formulario = porId("profile-form");
+  const nombre = porId("profile-name");
+  const otra = porId("profile-other");
+  const otraSeccion = porId("profile-other-group");
+  const opciones = [...formulario.querySelectorAll('[name="profile-activity"]')];
+  const opcionOtra = opciones.find(opcion => opcion.value === "Otra actividad");
+  const omitir = porId("profile-skip");
+  const borrar = porId("profile-clear");
+  const estado = porId("profile-feedback");
+  const botones = [...formulario.querySelectorAll("button")];
 
-porId("profile-clear").addEventListener("click", () => {
-  perfil = {};
+  let anterior = {};
+  let omitidoLocal = false;
   try {
-    localStorage.removeItem(clavePerfil);
-    porId("profile-feedback").textContent = "Se borró el perfil de este navegador.";
+    anterior = JSON.parse(localStorage.getItem(claveLocal)) ?? {};
+    omitidoLocal = localStorage.getItem(claveOmitido) === "1";
   } catch {
-    porId("profile-feedback").textContent = "Se borró el perfil de la sesión. El navegador bloqueó el acceso al perfil guardado.";
+    // El perfil guardado en la cuenta sigue disponible.
   }
-  reflejarPerfil();
-});
+
+  let pendiente = !remoto.presentado && !omitidoLocal;
+  const actividades = Array.isArray(remoto.actividades)
+    ? remoto.actividades
+    : (anterior.actividad ? ["Otra actividad"] : []);
+  nombre.value = remoto.nombre ?? anterior.nombre ?? "";
+  otra.value = remoto.otra_actividad ?? anterior.actividad ?? "";
+  for (const opcion of opciones) opcion.checked = actividades.includes(opcion.value);
+
+  function actualizarOtra() {
+    otraSeccion.hidden = !opcionOtra.checked;
+  }
+
+  function actualizarAcciones() {
+    omitir.hidden = !pendiente;
+    borrar.hidden = pendiente;
+  }
+
+  function terminarPresentacion() {
+    const estabaPendiente = pendiente;
+    pendiente = false;
+    actualizarAcciones();
+    if (estabaPendiente && enPagina === "perfil") location.hash = "inicio";
+  }
+
+  async function guardarPerfil(datos, mensaje, { omision = false, limpiar = false } = {}) {
+    if (botones.some(boton => boton.disabled)) return;
+    botones.forEach(boton => { boton.disabled = true; });
+    estado.textContent = "Guardando…";
+    try {
+      const { error } = await auth.updateUser({ data: {
+        [claveRemota]: { ...datos, presentado: true }
+      } });
+      if (error) throw error;
+      if (!omision) {
+        try {
+          localStorage.removeItem(claveLocal);
+        } catch {
+          // La copia en la cuenta tiene prioridad sobre la copia anterior.
+        }
+      }
+    } catch {
+      if (omision) {
+        try {
+          localStorage.setItem(claveOmitido, "1");
+        } catch {
+          // Aunque el navegador no guarde la preferencia, se puede continuar.
+        }
+        estado.textContent = "";
+        terminarPresentacion();
+      } else {
+        estado.textContent = "No pudimos guardar el perfil. Volvé a intentarlo.";
+      }
+      return;
+    } finally {
+      botones.forEach(boton => { boton.disabled = false; });
+    }
+
+    if (limpiar) {
+      nombre.value = "";
+      otra.value = "";
+      opciones.forEach(opcion => { opcion.checked = false; });
+      actualizarOtra();
+    }
+    estado.textContent = mensaje;
+    terminarPresentacion();
+  }
+
+  opcionOtra.addEventListener("change", actualizarOtra);
+  formulario.addEventListener("submit", evento => {
+    evento.preventDefault();
+    guardarPerfil({
+      nombre: nombre.value.trim(),
+      actividades: opciones.filter(opcion => opcion.checked).map(opcion => opcion.value),
+      otra_actividad: opcionOtra.checked ? otra.value.trim() : ""
+    }, "Perfil guardado.");
+  });
+  omitir.addEventListener("click", () => guardarPerfil({}, "", { omision: true }));
+  borrar.addEventListener("click", () => guardarPerfil({
+    nombre: "", actividades: [], otra_actividad: ""
+  }, "Perfil borrado.", { limpiar: true }));
+
+  actualizarOtra();
+  actualizarAcciones();
+  if (pendiente) {
+    history.replaceState(history.state, "", "#perfil");
+    leerPagina(false);
+  }
+  return pendiente;
+}
+
 const formularioOpiniones = porId("feedback-form");
 formularioOpiniones.addEventListener("input", () => { porId("feedback-draft").hidden = true; });
 formularioOpiniones.addEventListener("submit", evento => {
@@ -907,5 +979,4 @@ porId("reset").addEventListener("click", () => {
 });
 mostrarVideo("welcome-video", videoBienvenida, "h1");
 mostrar(0, false);
-reflejarPerfil();
 leerPagina(false);

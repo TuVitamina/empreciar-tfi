@@ -37,6 +37,26 @@ En la prueba con emprendedoras, registrá la versión y el resultado por tarea. 
 ## Identidad, perfil y recursos
 
 - La portada retoma el menú lateral, los indicadores de avance y las tarjetas de la maqueta Base44. Montserrat se carga desde Google Fonts cuando hay conexión. El naranja principal se define en `style.css`.
-- El perfil local guarda un nombre o alias y una actividad creativa en el navegador, por cuenta. El progreso y los datos del ejercicio corresponden a la sesión abierta.
+- El perfil opcional guarda el nombre o alias y las actividades elegidas en `auth.users.raw_user_meta_data`, bajo `perfil_empreciar`. Es editable desde Mi perfil. El progreso y los datos del ejercicio corresponden a la sesión abierta.
 - La biblioteca abre tres destinos directos de TuVitamina®: el newsletter, la categoría de descargables y la ficha del libro. Las preguntas frecuentes se consultan dentro de la app.
 - Inicio tiene un espacio para el video de bienvenida. Cada módulo muestra su espacio de video antes de la actividad. Para activar el reproductor, completar la propiedad `video` en `videoBienvenida` o en la entrada correspondiente de `tutoriales` en `app.js` con las URLs `insertar` (reproductor para incrustar) y `enlace` (página del video). El reproductor externo se carga cuando la usuaria elige «Ver video».
+
+
+## Consulta de actividades del piloto
+
+En el editor SQL de Supabase, esta consulta cuenta cuentas por actividad, sin mostrar sus datos de identificación. Una cuenta puede aparecer en varias filas.
+
+```sql
+select actividad, count(distinct u.id) as cuentas
+from auth.users as u
+cross join lateral jsonb_array_elements_text(
+  case
+    when jsonb_typeof(u.raw_user_meta_data->'perfil_empreciar'->'actividades') = 'array'
+      then u.raw_user_meta_data->'perfil_empreciar'->'actividades'
+    else '[]'::jsonb
+  end
+) as perfil(actividad)
+where u.last_sign_in_at is not null
+group by actividad
+order by cuentas desc, actividad;
+```

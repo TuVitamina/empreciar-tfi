@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=menu-icon-2">
+<link rel="stylesheet" href="style.css?v=perfil-2">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js"></script>
+<script defer src="auth.js?v=perfil-2"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -96,12 +96,33 @@
     </div>
   </section>
   <section id="profile-page" class="page" aria-labelledby="profile-title" hidden>
-    <header class="page-heading"><h1 id="profile-title" tabindex="-1">Mi perfil</h1><p>Guardá tu nombre o alias y tu actividad creativa.</p></header>
-    <form id="profile-form" class="panel profile-form">
-      <label for="profile-name">¿Cómo querés que te llamemos?</label><input id="profile-name" maxlength="60" required>
-      <label for="profile-work">Actividad creativa (opcional)</label><input id="profile-work" maxlength="100" placeholder="Por ejemplo, cerámica o encuadernación">
-      <p id="profile-privacy">El perfil se guarda en este navegador. Para la prueba podés usar un alias.</p>
-      <div class="actions"><button type="submit">Guardar perfil</button><button type="button" id="profile-clear" class="secondary">Borrar perfil</button></div>
+    <header class="page-heading"><h1 id="profile-title" tabindex="-1">Mi perfil</h1></header>
+    <form id="profile-form" class="panel profile-form" aria-describedby="profile-privacy">
+      <p id="profile-privacy">Esta información es opcional y nos ayuda a conocer quiénes usan EMPRECIAR® para mejorar la herramienta.</p>
+      <label for="profile-name">Nombre o alias (opcional)</label>
+      <input id="profile-name" maxlength="60">
+      <fieldset id="profile-activities">
+        <legend>¿En qué actividades creativas trabajás? (opcional)</legend>
+        <p>Podés marcar más de una.</p>
+        <label><input type="checkbox" name="profile-activity" value="Artes visuales (incluye ilustración y fotografía)"> Artes visuales (incluye ilustración y fotografía)</label>
+        <label><input type="checkbox" name="profile-activity" value="Artesanías y oficios creativos"> Artesanías y oficios creativos</label>
+        <label><input type="checkbox" name="profile-activity" value="Artes escénicas"> Artes escénicas</label>
+        <label><input type="checkbox" name="profile-activity" value="Audiovisual y cine"> Audiovisual y cine</label>
+        <label><input type="checkbox" name="profile-activity" value="Diseño"> Diseño</label>
+        <label><input type="checkbox" name="profile-activity" value="Editorial y literatura"> Editorial y literatura</label>
+        <label><input type="checkbox" name="profile-activity" value="Gestión y producción cultural"> Gestión y producción cultural</label>
+        <label><input type="checkbox" name="profile-activity" value="Música"> Música</label>
+        <label><input type="checkbox" name="profile-activity" value="Otra actividad"> Otra actividad</label>
+      </fieldset>
+      <div id="profile-other-group" hidden>
+        <label for="profile-other">¿Qué otra actividad realizás?</label>
+        <input id="profile-other" maxlength="100">
+      </div>
+      <div class="actions">
+        <button type="submit">Guardar perfil</button>
+        <button type="button" id="profile-skip" class="secondary" hidden>Omitir por ahora</button>
+        <button type="button" id="profile-clear" class="secondary">Borrar perfil</button>
+      </div>
       <p id="profile-feedback" role="status"></p>
     </form>
   </section>
@@ -114,7 +135,7 @@
         <details><summary>¿Cómo practico con datos ficticios?</summary><p>Entrá al Módulo 1 y elegí <strong>Cargar ejemplo</strong>. Se completan los datos de un cuadernillo encuadernado a mano para que puedas recorrer los cuatro módulos.</p></details>
         <details><summary>¿Cómo actualizo mis datos si cambian mis costos?</summary><p>Volvé al módulo desde el menú o con <strong>Atrás</strong> y actualizá los datos durante la sesión. Los resultados se recalculan a partir de los cambios. Revisá tus costos cada tres meses o cuando cambie un importe importante.</p></details>
         <details><summary>¿Puedo exportar mis cálculos?</summary><p>Sí. Al completar el cuarto módulo, elegí <strong>Ver mi recorrido</strong> y luego <strong>Descargar mi recorrido</strong>. En la vista de impresión del navegador, elegí <strong>Guardar como PDF</strong>. El PDF incluye el resumen con tus totales, tarifas y fichas de productos y servicios.</p></details>
-        <details><summary>¿Qué se guarda?</summary><p>Tu perfil se guarda en este navegador. Los importes, las notas y el progreso del ejercicio se reinician al cerrar o recargar la app.</p></details>
+        <details><summary>¿Qué se guarda?</summary><p>Si completás el perfil, el nombre o alias y las actividades se guardan asociados a tu cuenta. Podés editarlos o borrarlos desde Mi perfil. Los importes, las notas y el progreso del ejercicio se reinician al cerrar o recargar la app.</p></details>
       </section>
       <section class="panel"><h2>Cómo interpretar los cálculos</h2>
         <details><summary>¿Dónde registro un gasto anual?</summary><p>Cargá el importe total en el módulo que corresponda y elegí <strong>anual</strong>. La app lo divide por 12 para calcular cuánto representa por mes.</p></details>

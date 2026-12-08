@@ -169,6 +169,15 @@ details summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 .faq-grid details[open] summary::after { transform: rotate(-135deg); }
 details p { font-size: .9rem; }
 .profile-form { max-width: 37rem; }
+#profile-activities { border: 0; padding: 0; margin: .95rem 0 0; }
+#profile-activities legend { padding: 0; font-weight: 700; }
+#profile-activities p { margin: .3rem 0 .55rem; }
+#profile-activities label {
+  display: flex; align-items: baseline; gap: .55rem;
+  margin: .45rem 0; font-weight: 400;
+}
+#profile-activities input { width: auto; flex: none; accent-color: var(--accent); }
+#profile-other-group { margin-top: .9rem; }
 .profile-form label:not(:first-child) { margin-top: .9rem; }
 .profile-form .actions { margin-top: .95rem; justify-content: flex-start; flex-wrap: wrap; }
 .profile-form #profile-privacy, .privacy-note { font-size: .81rem; }
