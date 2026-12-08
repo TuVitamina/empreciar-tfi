@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=otra-actividad">
+<link rel="stylesheet" href="style.css?v=casillas-y-campo">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
 <script defer src="auth.js?v=otra-actividad-al-final"></script>
@@ -124,8 +124,8 @@
         <label><input type="checkbox" name="profile-activity" value="Videojuegos y experiencias interactivas"> Videojuegos y experiencias interactivas</label>
         <label><input type="checkbox" name="profile-activity" value="Otra actividad"> Otra actividad o proyecto</label>
         <div id="profile-other-group">
-          <label for="profile-other">Especificá tu actividad o proyecto (opcional)</label>
-          <input id="profile-other" maxlength="100">
+          <label class="sr-only" for="profile-other">Especifica tu actividad o proyecto</label>
+          <input id="profile-other" maxlength="100" placeholder="Especifica tu actividad o proyecto">
         </div>
       </fieldset>
       <div class="actions">
