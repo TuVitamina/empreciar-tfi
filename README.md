@@ -44,7 +44,7 @@ En la prueba con emprendedoras, registrá la versión y el resultado por tarea. 
 
 ## Consulta de actividades del piloto
 
-En el editor SQL de Supabase, esta consulta cuenta cuentas por actividad, sin mostrar sus datos de identificación. Una cuenta puede aparecer en varias filas.
+En el editor SQL de Supabase, esta consulta cuenta cuentas por actividad, sin mostrar sus datos de identificación. Una cuenta puede aparecer en varias filas. Las respuestas de la lista anterior conservan su categoría original hasta que la titular del perfil las actualice.
 
 ```sql
 select actividad, count(distinct u.id) as cuentas

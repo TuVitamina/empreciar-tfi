@@ -260,7 +260,8 @@ export function iniciarPerfil(auth, usuario) {
   const nombre = porId("profile-name");
   const otra = porId("profile-other");
   const otraSeccion = porId("profile-other-group");
-  const opciones = [...formulario.querySelectorAll('[name="profile-activity"]')];
+  const actividadesCampo = porId("profile-activities");
+  const opciones = [...actividadesCampo.querySelectorAll('[name="profile-activity"]')];
   const opcionOtra = opciones.find(opcion => opcion.value === "Otra actividad");
   const omitir = porId("profile-skip");
   const borrar = porId("profile-clear");
@@ -278,8 +279,19 @@ export function iniciarPerfil(auth, usuario) {
 
   let pendiente = !remoto.presentado && !omitidoLocal;
   const actividades = Array.isArray(remoto.actividades)
-    ? remoto.actividades
+    ? [...new Set(remoto.actividades.filter(actividad => typeof actividad === "string" && actividad.trim()))]
     : (anterior.actividad ? ["Otra actividad"] : []);
+  for (const actividad of actividades) {
+    if (opciones.some(opcion => opcion.value === actividad)) continue;
+    const opcion = document.createElement("input");
+    opcion.type = "checkbox";
+    opcion.name = "profile-activity";
+    opcion.value = actividad;
+    const etiqueta = document.createElement("label");
+    etiqueta.append(opcion, ` ${actividad} (selección anterior)`);
+    actividadesCampo.insertBefore(etiqueta, opcionOtra.closest("label"));
+    opciones.push(opcion);
+  }
   nombre.value = remoto.nombre ?? anterior.nombre ?? "";
   otra.value = remoto.otra_actividad ?? anterior.actividad ?? "";
   for (const opcion of opciones) opcion.checked = actividades.includes(opcion.value);
