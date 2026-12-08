@@ -64,3 +64,20 @@ where u.last_sign_in_at is not null
 group by 1
 order by cuentas desc, actividad_creativa;
 ```
+
+## Consulta de devoluciones del piloto
+
+Cada cuenta guarda su última calificación y su comentario opcional en `devolucion_empreciar`, en la misma fila que `perfil_empreciar`. Las usuarias pueden actualizar la devolución desde la aplicación. En el editor SQL de Supabase, esta consulta permite leerla junto con el perfil opcional.
+
+```sql
+select
+  raw_user_meta_data->'perfil_empreciar'->>'nombre' as nombre_o_alias,
+  raw_user_meta_data->'perfil_empreciar'->'actividades' as actividades,
+  raw_user_meta_data->'perfil_empreciar'->>'otra_actividad' as otra_actividad,
+  raw_user_meta_data->'devolucion_empreciar'->>'calificacion' as calificacion,
+  raw_user_meta_data->'devolucion_empreciar'->>'comentario' as comentario,
+  raw_user_meta_data->'devolucion_empreciar'->>'actualizada_en' as actualizada_en
+from auth.users
+where raw_user_meta_data->'devolucion_empreciar'->>'calificacion' is not null
+order by actualizada_en desc;
+```

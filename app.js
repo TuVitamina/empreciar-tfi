@@ -390,25 +390,54 @@ export function iniciarPerfil(auth, usuario) {
   return pendiente;
 }
 
-const formularioOpiniones = porId("feedback-form");
-formularioOpiniones.addEventListener("input", () => { porId("feedback-draft").hidden = true; });
-formularioOpiniones.addEventListener("submit", evento => {
-  evento.preventDefault();
-  const calificacion = porId("feedback-rating").value;
-  const comentario = porId("feedback-comment").value.trim();
-  const destino = "jimena.caballero@gmail.com";
-  const asunto = `Prueba de empreciar® · ${calificacion}/5`;
-  const mensaje = [`Calificación de utilidad: ${calificacion}/5`, comentario].filter(Boolean).join("\r\n\r\n");
-  const gmail = new URL("https://mail.google.com/mail/");
-  gmail.search = new URLSearchParams({ view: "cm", fs: "1", to: destino, su: asunto, body: mensaje }).toString();
-  porId("feedback-gmail").href = gmail.href;
-  porId("feedback-mail").href = `mailto:${destino}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje)}`;
-  porId("feedback-recipient").textContent = destino;
-  porId("feedback-subject").textContent = asunto;
-  porId("feedback-body").value = mensaje;
-  porId("feedback-draft").hidden = false;
-  porId("feedback-draft-title").focus();
-});
+export function iniciarOpiniones(auth, usuario) {
+  const clave = "devolucion_empreciar";
+  const guardada = usuario.user_metadata?.[clave];
+  const formulario = porId("feedback-form");
+  const calificacion = porId("feedback-rating");
+  const comentario = porId("feedback-comment");
+  const boton = formulario.querySelector('button[type="submit"]');
+  const estado = porId("feedback-status");
+  const opciones = new Set(["1", "2", "3", "4", "5"]);
+  const valorGuardado = String(guardada?.calificacion ?? "");
+
+  if (opciones.has(valorGuardado)) {
+    calificacion.value = valorGuardado;
+    comentario.value = typeof guardada.comentario === "string" ? guardada.comentario : "";
+    boton.textContent = "Actualizar devolución";
+  }
+
+  formulario.addEventListener("input", () => { estado.textContent = ""; });
+  formulario.addEventListener("submit", async evento => {
+    evento.preventDefault();
+    if (boton.disabled) return;
+    if (!opciones.has(calificacion.value)) {
+      estado.textContent = "Elegí una calificación para guardar tu devolución.";
+      calificacion.focus();
+      return;
+    }
+
+    const devolucion = {
+      calificacion: Number(calificacion.value),
+      comentario: comentario.value.trim().slice(0, 500),
+      actualizada_en: new Date().toISOString()
+    };
+    const controles = [boton, calificacion, comentario];
+    controles.forEach(control => { control.disabled = true; });
+    estado.textContent = "Guardando…";
+    try {
+      const { error } = await auth.updateUser({ data: { [clave]: devolucion } });
+      if (error) throw error;
+      boton.textContent = "Actualizar devolución";
+      estado.textContent = "Devolución guardada.";
+    } catch {
+      estado.textContent = "No pudimos guardar la devolución. Volvé a intentarlo.";
+    } finally {
+      controles.forEach(control => { control.disabled = false; });
+    }
+  });
+}
+
 window.addEventListener("hashchange", () => leerPagina());
 
 const botonMenu = porId("sidebar-toggle");

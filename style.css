@@ -202,8 +202,7 @@ details p { font-size: .9rem; }
 .profile-form #profile-privacy, .privacy-note { font-size: .81rem; }
 .feedback-form { max-width: 37rem; }
 .feedback-form label:not(:first-child), .feedback-form button { margin-top: .9rem; }
-#feedback-draft { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-#feedback-draft .actions { justify-content: flex-start; flex-wrap: wrap; margin-top: .65rem; }
+#feedback-status:empty { display: none; }
 .site-footer {
   display: grid; gap: .35rem; text-align: center;
   padding: 1.2rem 0 1.7rem; border-top: 1px solid var(--line); font-size: .82rem;

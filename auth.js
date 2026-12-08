@@ -91,9 +91,10 @@
       salir.disabled = false;
     });
 
-    const { iniciarPerfil } = await import("./app.js?v=otra-actividad-al-final");
+    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=devoluciones-perfil");
     if (!aplicacion.dataset.userId) return;
     const presentaPerfil = iniciarPerfil(cliente.auth, user);
+    iniciarOpiniones(cliente.auth, user);
     barra.hidden = false;
     aplicacion.hidden = false;
     pantalla.hidden = true;

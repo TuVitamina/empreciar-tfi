@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=casillas-y-campo">
+<link rel="stylesheet" href="style.css?v=devoluciones-perfil">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=otra-actividad-al-final"></script>
+<script defer src="auth.js?v=devoluciones-perfil"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -98,7 +98,7 @@
   <section id="profile-page" class="page" aria-labelledby="profile-title" hidden>
     <header class="page-heading"><h1 id="profile-title" tabindex="-1">Mi perfil</h1></header>
     <form id="profile-form" class="panel profile-form" aria-describedby="profile-privacy">
-      <p id="profile-privacy">Esta información es opcional y nos ayuda a conocer quiénes usan EMPRECIAR® para mejorar la herramienta.</p>
+      <p id="profile-privacy">Esta información es opcional y nos ayuda a conocer quiénes usan empreciar® para mejorar la herramienta.</p>
       <label for="profile-name">Nombre o alias (opcional)</label>
       <input id="profile-name" maxlength="60">
       <fieldset id="profile-activities">
@@ -145,7 +145,7 @@
         <details><summary>¿Cómo practico con datos ficticios?</summary><p>Entrá al Módulo 1 y elegí <strong>Cargar ejemplo</strong>. Se completan los datos de un cuadernillo encuadernado a mano para que puedas recorrer los cuatro módulos.</p></details>
         <details><summary>¿Cómo actualizo mis datos si cambian mis costos?</summary><p>Volvé al módulo desde el menú o con <strong>Atrás</strong> y actualizá los datos durante la sesión. Los resultados se recalculan a partir de los cambios. Revisá tus costos cada tres meses o cuando cambie un importe importante.</p></details>
         <details><summary>¿Puedo exportar mis cálculos?</summary><p>Sí. Al completar el cuarto módulo, elegí <strong>Ver mi recorrido</strong> y luego <strong>Descargar mi recorrido</strong>. En la vista de impresión del navegador, elegí <strong>Guardar como PDF</strong>. El PDF incluye el resumen con tus totales, tarifas y fichas de productos y servicios.</p></details>
-        <details><summary>¿Qué se guarda?</summary><p>Si completás el perfil, el nombre o alias y las actividades se guardan asociados a tu cuenta. Podés editarlos o borrarlos desde Mi perfil. Los importes, las notas y el progreso del ejercicio se reinician al cerrar o recargar la app.</p></details>
+        <details><summary>¿Qué se guarda?</summary><p>Si completás el perfil, el nombre o alias y las actividades se guardan asociados a tu cuenta. Podés editarlos o borrarlos desde Mi perfil. Si enviás una devolución, la calificación y el comentario también quedan asociados a tu cuenta. Los importes, las notas y el progreso del ejercicio se reinician al cerrar o recargar la app.</p></details>
       </section>
       <section class="panel"><h2>Cómo interpretar los cálculos</h2>
         <details><summary>¿Dónde registro un gasto anual?</summary><p>Cargá el importe total en el módulo que corresponda y elegí <strong>anual</strong>. La app lo divide por 12 para calcular cuánto representa por mes.</p></details>
@@ -157,7 +157,7 @@
   </section>
   <section id="feedback-page" class="page" aria-labelledby="feedback-title" hidden>
     <header class="page-heading"><h1 id="feedback-title" tabindex="-1">Calificar y enviar comentarios</h1><p>Tu devolución nos ayuda a mejorar esta versión de prueba de empreciar®.</p></header>
-    <form id="feedback-form" class="panel feedback-form">
+    <form id="feedback-form" class="panel feedback-form" aria-describedby="feedback-privacy">
       <label for="feedback-rating">¿Qué tan útil te resultó la app?</label>
       <select id="feedback-rating" required>
         <option value="">Elegí una calificación</option>
@@ -169,19 +169,9 @@
       </select>
       <label for="feedback-comment">¿Qué te sirvió o qué mejorarías? (opcional)</label>
       <textarea id="feedback-comment" maxlength="500" rows="4" placeholder="Ejemplo: En el módulo de costos operativos me costó encontrar el total."></textarea>
-      <button type="submit">Preparar mensaje</button>
-      <section id="feedback-draft" aria-labelledby="feedback-draft-title" hidden>
-        <h2 id="feedback-draft-title" tabindex="-1">Tu mensaje está listo</h2>
-        <p>Abrilo en Gmail o en tu aplicación de correo. Revisá el mensaje y elegí «Enviar» allí.</p>
-        <div class="actions">
-          <a id="feedback-gmail" class="button-link" target="_blank" rel="noopener noreferrer">Abrir en Gmail</a>
-          <a id="feedback-mail" class="button-link">Abrir otra app de correo</a>
-        </div>
-        <p>También podés copiar el mensaje y enviarlo a la dirección indicada.</p>
-        <dl><div><dt>Para</dt><dd id="feedback-recipient"></dd></div><div><dt>Asunto</dt><dd id="feedback-subject"></dd></div></dl>
-        <label for="feedback-body">Mensaje para copiar</label>
-        <textarea id="feedback-body" rows="4" readonly></textarea>
-      </section>
+      <p id="feedback-privacy" class="privacy-note">La calificación y el comentario se guardan asociados a tu cuenta.</p>
+      <button type="submit">Guardar devolución</button>
+      <p id="feedback-status" role="status"></p>
     </form>
   </section>
   <div id="course-page" class="page" hidden>
