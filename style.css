@@ -350,13 +350,14 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 .oferta-precio { border-top: 1px solid var(--line); margin-top: auto; padding-top: .6rem; font-size: .84rem; }
 .oferta-precio strong:last-child { color: var(--ink); font-size: 1.2rem; }
 .acciones-oferta button { min-height: 2rem; font-size: .78rem; }
-#oferta-dialog {
+.dialog-panel {
   width: min(100% - 2rem, 32rem); max-height: calc(100dvh - 2rem); padding: clamp(1rem, 4vw, 1.55rem);
   color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .9rem;
 }
-#oferta-dialog::backdrop { background: #211a15a6; }
+.dialog-panel::backdrop { background: #211a15a6; }
 #oferta-form .fields { gap: .65rem; }
-#oferta-form .actions { margin-top: 1rem; }
+.dialog-panel .actions { margin-top: 1rem; }
+#example-dialog .actions { flex-wrap: wrap; }
 .oferta-estimacion { padding: .8rem; background: #fff4e2; color: var(--on-soft-orange); border: 1px solid #efd3ab; border-radius: .6rem; }
 .oferta-estimacion output { font-size: 1.55rem; }
 .oferta-estimacion p, .oferta-estimacion dl, #oferta-error { font-size: .83rem; }

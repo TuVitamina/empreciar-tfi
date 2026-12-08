@@ -1006,8 +1006,13 @@ porId("download-summary").addEventListener("click", () => {
   }, { once: true });
   window.print();
 });
+const dialogoEjemplo = porId("example-dialog");
 porId("example").addEventListener("click", () => {
-  if (!confirm("¿Querés cargar el caso de práctica y reemplazar el recorrido actual?")) return;
+  dialogoEjemplo.returnValue = "";
+  dialogoEjemplo.showModal();
+});
+dialogoEjemplo.addEventListener("close", () => {
+  if (dialogoEjemplo.returnValue !== "cargar") return;
   datos = caso();
   enCasoDePractica = true;
   filtroOferta = "Producto";
