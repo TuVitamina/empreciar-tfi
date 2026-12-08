@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=dialogo-salida">
+<link rel="stylesheet" href="style.css?v=dialogo-catalogo">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=dialogo-salida"></script>
+<script defer src="auth.js?v=dialogo-catalogo"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -287,6 +287,16 @@
         <div class="actions">
           <button type="submit" value="cancelar" class="secondary" autofocus>Cancelar</button>
           <button type="submit" value="salir">Cerrar sesión</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="delete-offer-dialog" class="dialog-panel" aria-labelledby="delete-offer-title" aria-describedby="delete-offer-description">
+      <form method="dialog">
+        <h2 id="delete-offer-title">Eliminar del catálogo</h2>
+        <p id="delete-offer-description"></p>
+        <div class="actions">
+          <button type="submit" value="cancelar" class="secondary" autofocus>Cancelar</button>
+          <button type="submit" value="eliminar">Eliminar</button>
         </div>
       </form>
     </dialog>

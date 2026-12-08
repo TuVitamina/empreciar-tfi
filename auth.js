@@ -97,7 +97,7 @@
       salir.disabled = false;
     });
 
-    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=dialogo-reinicio");
+    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=dialogo-catalogo");
     if (!aplicacion.dataset.userId) return;
     const presentaPerfil = iniciarPerfil(cliente.auth, user);
     iniciarOpiniones(cliente.auth, user);

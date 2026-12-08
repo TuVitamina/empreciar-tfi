@@ -772,6 +772,21 @@ function guardarOferta(evento) {
   porId("notice").textContent = `${oferta.nombre} quedó guardado en el catálogo.`;
 }
 
+const dialogoEliminarOferta = porId("delete-offer-dialog");
+let ofertaPorEliminar = null;
+
+dialogoEliminarOferta.addEventListener("close", () => {
+  const oferta = ofertaPorEliminar;
+  ofertaPorEliminar = null;
+  if (dialogoEliminarOferta.returnValue !== "eliminar" || !oferta) return;
+  const indice = datos.ofertas.indexOf(oferta);
+  if (indice === -1) return;
+  datos.ofertas.splice(indice, 1);
+  actualizar();
+  porId("crear-oferta").focus();
+  porId("notice").textContent = `${oferta.nombre} se eliminó del catálogo.`;
+});
+
 function mostrarTarjetas(elemento, resultados, editable = false) {
   elemento.replaceChildren(...resultados.ofertas.flatMap((oferta, indice) => {
     if (editable && oferta.tipo !== filtroOferta) return [];
@@ -795,12 +810,12 @@ function mostrarTarjetas(elemento, resultados, editable = false) {
       const eliminar = nodo("button", "Eliminar", "secondary");
       eliminar.type = "button";
       eliminar.setAttribute("aria-label", `Eliminar ${oferta.nombre}`);
+      eliminar.setAttribute("aria-haspopup", "dialog");
       eliminar.addEventListener("click", () => {
-        if (!confirm(`¿Querés eliminar «${oferta.nombre}» del catálogo?`)) return;
-        datos.ofertas.splice(indice, 1);
-        actualizar();
-        porId("crear-oferta").focus();
-        porId("notice").textContent = `${oferta.nombre} se eliminó del catálogo.`;
+        ofertaPorEliminar = datos.ofertas[indice];
+        porId("delete-offer-description").textContent = `Si confirmás, «${oferta.nombre}» se eliminará del catálogo.`;
+        dialogoEliminarOferta.returnValue = "";
+        dialogoEliminarOferta.showModal();
       });
       controles.append(editar, eliminar);
       tarjeta.append(controles);
