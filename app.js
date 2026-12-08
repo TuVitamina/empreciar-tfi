@@ -297,15 +297,10 @@ export function iniciarPerfil(auth, usuario) {
     opcion.value = actividad;
     const etiqueta = document.createElement("label");
     etiqueta.append(opcion, ` ${actividad} (selección anterior)`);
-    const indice = opciones.findIndex(item =>
+    const indice = opciones.findIndex(item => item === opcionOtra ||
       item.value.localeCompare(actividad, "es", { sensitivity: "base" }) > 0);
-    if (indice === -1) {
-      actividadesCampo.append(etiqueta);
-      opciones.push(opcion);
-    } else {
-      actividadesCampo.insertBefore(etiqueta, opciones[indice].closest("label"));
-      opciones.splice(indice, 0, opcion);
-    }
+    actividadesCampo.insertBefore(etiqueta, opciones[indice].closest("label"));
+    opciones.splice(indice, 0, opcion);
   }
   nombre.value = remoto.nombre ?? anterior.nombre ?? "";
   otra.value = remoto.otra_actividad ?? anterior.actividad ?? "";

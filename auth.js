@@ -91,7 +91,7 @@
       salir.disabled = false;
     });
 
-    const { iniciarPerfil } = await import("./app.js?v=otra-actividad");
+    const { iniciarPerfil } = await import("./app.js?v=otra-actividad-al-final");
     if (!aplicacion.dataset.userId) return;
     const presentaPerfil = iniciarPerfil(cliente.auth, user);
     barra.hidden = false;
