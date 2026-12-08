@@ -259,7 +259,6 @@ export function iniciarPerfil(auth, usuario) {
   const formulario = porId("profile-form");
   const nombre = porId("profile-name");
   const otra = porId("profile-other");
-  const otraSeccion = porId("profile-other-group");
   const actividadesCampo = porId("profile-activities");
   const opciones = [...actividadesCampo.querySelectorAll('[name="profile-activity"]')];
   const opcionOtra = opciones.find(opcion => opcion.value === "Otra actividad");
@@ -312,10 +311,6 @@ export function iniciarPerfil(auth, usuario) {
   otra.value = remoto.otra_actividad ?? anterior.actividad ?? "";
   for (const opcion of opciones) opcion.checked = actividades.includes(opcion.value);
 
-  function actualizarOtra() {
-    otraSeccion.hidden = !opcionOtra.checked;
-  }
-
   function actualizarAcciones() {
     omitir.hidden = !pendiente;
     borrar.hidden = pendiente;
@@ -366,13 +361,17 @@ export function iniciarPerfil(auth, usuario) {
       nombre.value = "";
       otra.value = "";
       opciones.forEach(opcion => { opcion.checked = false; });
-      actualizarOtra();
     }
     estado.textContent = mensaje;
     terminarPresentacion();
   }
 
-  opcionOtra.addEventListener("change", actualizarOtra);
+  otra.addEventListener("input", () => {
+    if (otra.value.trim()) opcionOtra.checked = true;
+  });
+  opcionOtra.addEventListener("change", () => {
+    if (!opcionOtra.checked) otra.value = "";
+  });
   formulario.addEventListener("submit", evento => {
     evento.preventDefault();
     const seleccionadas = opciones.filter(opcion => opcion.checked).map(opcion => opcion.value);
@@ -388,7 +387,6 @@ export function iniciarPerfil(auth, usuario) {
     nombre: "", actividades: [], otra_actividad: ""
   }, "Perfil borrado.", { limpiar: true }));
 
-  actualizarOtra();
   actualizarAcciones();
   if (pendiente) {
     history.replaceState(history.state, "", "#perfil");

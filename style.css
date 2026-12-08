@@ -176,7 +176,7 @@ details p { font-size: .9rem; }
 #profile-activities { min-inline-size: 0; border: 0; padding: 0; margin: .95rem 0 0; }
 #profile-activities legend { padding: 0; font-weight: 700; }
 #profile-activities p { margin: .3rem 0 .55rem; }
-#profile-activities label {
+#profile-activities > label {
   display: grid; grid-template-columns: 1em minmax(0, 1fr);
   align-items: start; column-gap: .55rem;
   margin: .45rem 0; font-weight: 400; line-height: 1.5;
@@ -185,7 +185,7 @@ details p { font-size: .9rem; }
   inline-size: 1em; block-size: 1em; min-height: 0;
   margin: .25em 0 0; padding: 0; accent-color: var(--accent);
 }
-#profile-other-group { margin-top: .9rem; }
+#profile-other-group { margin: 0 0 .75rem calc(1em + .55rem); }
 .profile-form label:not(:first-child) { margin-top: .9rem; }
 .profile-form .actions { margin-top: .95rem; justify-content: flex-start; flex-wrap: wrap; }
 .profile-form #profile-privacy, .privacy-note { font-size: .81rem; }
