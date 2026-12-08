@@ -278,6 +278,9 @@ export function iniciarPerfil(auth, usuario) {
 
   let pendiente = !remoto.presentado && !omitidoLocal;
   const equivalencias = new Map([
+    ["Cine, video y animación", "Cine, video, animación, producción audiovisual y filmmaker"],
+    ["Producción audiovisual y filmmaker", "Cine, video, animación, producción audiovisual y filmmaker"],
+    ["Audiovisual y cine", "Cine, video, animación, producción audiovisual y filmmaker"],
     ["Artes visuales e ilustración", "Artes visuales, ilustración y fotografía"],
     ["Fotografía", "Artes visuales, ilustración y fotografía"],
     ["Artes visuales (incluye ilustración y fotografía)", "Artes visuales, ilustración y fotografía"],

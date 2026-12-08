@@ -44,12 +44,13 @@ En la prueba con emprendedoras, registrá la versión y el resultado por tarea. 
 
 ## Consulta de actividades del piloto
 
-En el editor SQL de Supabase, esta consulta cuenta cuentas por actividad, sin mostrar sus datos de identificación. Una cuenta puede aparecer en varias filas. Las selecciones anteriores de fotografía y artes visuales se cuentan bajo «Artes visuales, ilustración y fotografía». Las de gastronomía se cuentan bajo «Gastronomía».
+En el editor SQL de Supabase, esta consulta cuenta cuentas por actividad, sin mostrar sus datos de identificación. Una cuenta puede aparecer en varias filas. Las selecciones anteriores de fotografía y artes visuales se cuentan bajo «Artes visuales, ilustración y fotografía». Las de gastronomía se cuentan bajo «Gastronomía». Las selecciones anteriores de cine y producción audiovisual se agrupan bajo la opción audiovisual unificada.
 
 ```sql
 select case
     when actividad in ('Artes visuales e ilustración', 'Fotografía', 'Artes visuales (incluye ilustración y fotografía)') then 'Artes visuales, ilustración y fotografía'
     when actividad in ('Gastronomía de identidad, proyectos culinarios y pastelería artesanal') then 'Gastronomía'
+    when actividad in ('Cine, video y animación', 'Producción audiovisual y filmmaker', 'Audiovisual y cine') then 'Cine, video, animación, producción audiovisual y filmmaker'
     else actividad
   end as actividad_creativa, count(distinct u.id) as cuentas
 from auth.users as u
