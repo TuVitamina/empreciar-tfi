@@ -189,9 +189,11 @@ details p { font-size: .9rem; }
 .feedback-form label:not(:first-child), .feedback-form button { margin-top: .9rem; }
 #feedback-draft { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 #feedback-draft .actions { justify-content: flex-start; flex-wrap: wrap; margin-top: .65rem; }
-.site-footer, .footer-links { display: flex; flex-wrap: wrap; gap: .65rem 1.15rem; }
-.site-footer { align-items: start; padding: 1.2rem 0 1.7rem; border-top: 1px solid var(--line); font-size: .82rem; }
-.footer-copyright { margin-inline-start: auto; text-align: right; }
+.site-footer {
+  display: grid; gap: .35rem; text-align: center;
+  padding: 1.2rem 0 1.7rem; border-top: 1px solid var(--line); font-size: .82rem;
+}
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.15rem; }
 .site-footer a { color: var(--ink); font-weight: 700; text-decoration: none; }
 .site-footer a:hover { color: var(--accent); }
 @media (max-width: 1050px) {
