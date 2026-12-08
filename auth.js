@@ -1,0 +1,104 @@
+"use strict";
+
+(async function iniciarAcceso() {
+  const pantalla = document.getElementById("sign-in-page");
+  const entrar = document.getElementById("sign-in-google");
+  const reintentar = document.getElementById("sign-in-retry");
+  const estado = document.getElementById("sign-in-status");
+  const barra = document.getElementById("app-sidebar");
+  const aplicacion = document.getElementById("app-main");
+  const salir = document.getElementById("sign-out");
+  const estadoSalida = document.getElementById("sign-out-status");
+  const destino = new URL("./", location.href);
+  const errorConexion = "No pudimos comprobar el acceso. Revisá tu conexión e intentá de nuevo.";
+
+  reintentar.addEventListener("click", () => location.reload());
+
+  function mostrarError(mensaje) {
+    estado.textContent = mensaje;
+    entrar.hidden = true;
+    reintentar.hidden = false;
+  }
+
+  try {
+    const cliente = window.supabase.createClient(
+      "https://zusmkzwijdtamjwvjisa.supabase.co",
+      "sb_publishable_scP9cF8c4o8BlmpJ3FKKVA_RqsbsN1I",
+      { auth: { flowType: "pkce" } }
+    );
+
+    const llegada = new URL(location.href);
+    const errorGoogle = llegada.searchParams.has("error") ||
+      new URLSearchParams(llegada.hash.slice(1)).has("error");
+    const vuelveDeGoogle = llegada.searchParams.has("code") || errorGoogle;
+    const { data: { session }, error } = await cliente.auth.getSession();
+
+    if (vuelveDeGoogle && (!session || errorGoogle)) {
+      history.replaceState(history.state, "", destino);
+      estado.textContent = "No pudimos iniciar sesión con Google. Volvé a intentarlo.";
+    } else if (error) {
+      mostrarError(errorConexion);
+      return;
+    } else {
+      estado.textContent = "";
+    }
+
+    entrar.disabled = false;
+    entrar.addEventListener("click", async () => {
+      entrar.disabled = true;
+      estado.textContent = "Abriendo Google…";
+      try {
+        const { error: errorIngreso } = await cliente.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: destino.href }
+        });
+        if (!errorIngreso) return;
+      } catch {
+        // El botón queda disponible para un nuevo intento.
+      }
+      estado.textContent = "No pudimos abrir el acceso con Google. Volvé a intentarlo.";
+      entrar.disabled = false;
+    });
+
+    if (!session || errorGoogle) return;
+
+    const { data: { user }, error: errorUsuario } = await cliente.auth.getUser();
+    if (errorUsuario || !user) {
+      estado.textContent = "No pudimos comprobar tu sesión. Volvé a ingresar con Google.";
+      return;
+    }
+
+    aplicacion.dataset.userId = user.id;
+    cliente.auth.onAuthStateChange((evento, siguiente) => {
+      if (evento === "SIGNED_OUT" || (siguiente?.user && siguiente.user.id !== user.id)) {
+        delete aplicacion.dataset.userId;
+        barra.hidden = true;
+        aplicacion.hidden = true;
+        location.replace(destino);
+      }
+    });
+
+    salir.addEventListener("click", async () => {
+      if (!window.confirm("¿Querés cerrar sesión? Se borrarán los datos del ejercicio actual.")) return;
+      salir.disabled = true;
+      try {
+        const { error: errorSalida } = await cliente.auth.signOut({ scope: "local" });
+        if (!errorSalida) return;
+      } catch {
+        // La usuaria puede intentar cerrar sesión de nuevo.
+      }
+      estadoSalida.textContent = "No pudimos cerrar la sesión. Volvé a intentarlo.";
+      salir.disabled = false;
+    });
+
+    await import("./app.js");
+    if (!aplicacion.dataset.userId) return;
+    barra.hidden = false;
+    aplicacion.hidden = false;
+    pantalla.hidden = true;
+
+    if (vuelveDeGoogle) document.getElementById("home-title").focus();
+  } catch {
+    mostrarError(errorConexion);
+  }
+})();
