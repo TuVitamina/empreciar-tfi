@@ -9,10 +9,25 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 <script defer src="calculos.js"></script>
-<script defer src="app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
+<script defer src="auth.js"></script>
 </head>
 <body>
-<aside class="sidebar" aria-label="Navegación de empreciar">
+<main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
+  <section class="panel sign-in-panel">
+    <header class="brand">
+      <p class="brand-wordmark"><span class="brand-em">em</span>preciar<sup>®</sup></p>
+      <p class="brand-caption">Calculadora creativa para la sostenibilidad.</p>
+    </header>
+    <h1 id="sign-in-title">Ingresá a empreciar®</h1>
+    <p>Usamos tu correo para identificar tu cuenta. Los datos de tus cálculos quedan en esta sesión del navegador.</p>
+    <button type="button" id="sign-in-google" disabled>Continuar con Google</button>
+    <button type="button" id="sign-in-retry" class="secondary" hidden>Reintentar</button>
+    <p id="sign-in-status" role="status">Comprobando el acceso…</p>
+    <noscript><p>Activá JavaScript para iniciar sesión.</p></noscript>
+  </section>
+</main>
+<aside id="app-sidebar" class="sidebar" aria-label="Navegación de empreciar" hidden>
   <button type="button" class="sidebar-toggle secondary" id="sidebar-toggle" aria-label="Cerrar menú" aria-expanded="true" aria-controls="sidebar-panel">
     <span id="sidebar-arrow" aria-hidden="true"></span><span>Menú</span>
   </button>
@@ -27,13 +42,15 @@
       <a href="#soporte" data-page="soporte">Preguntas frecuentes</a>
       <a href="#opiniones" data-page="opiniones">Calificar y enviar comentarios</a>
     </nav>
+    <button type="button" id="sign-out" class="secondary">Cerrar sesión</button>
+    <p id="sign-out-status" role="status"></p>
     <a class="sidebar-logo" href="https://tuvitamina.work/" target="_blank" rel="noopener noreferrer">
       <img id="sidebar-logo-image" src="%C3%ADconos%20marca%20h-40.png" alt="TuVitamina®">
       <strong id="sidebar-logo-fallback" hidden>TuVitamina®</strong>
     </a>
   </div>
 </aside>
-<main class="wrap">
+<main id="app-main" class="wrap" hidden>
   <div class="app-heading">
     <header class="brand">
       <p id="home-title" class="brand-wordmark" tabindex="-1"><span class="brand-em">em</span>preciar<sup>®</sup></p>
