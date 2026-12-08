@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=menu-icon-2">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
 <script defer src="auth.js"></script>
@@ -29,7 +29,9 @@
 </main>
 <aside id="app-sidebar" class="sidebar" aria-label="Navegación de empreciar" hidden>
   <button type="button" class="sidebar-toggle secondary" id="sidebar-toggle" aria-label="Cerrar menú" aria-expanded="true" aria-controls="sidebar-panel">
-    <span class="menu-icon" aria-hidden="true"></span>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path d="M3 5h14 M3 10h14 M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
   </button>
   <div class="sidebar-panel" id="sidebar-panel">
     <nav aria-label="Recorrido y recursos">

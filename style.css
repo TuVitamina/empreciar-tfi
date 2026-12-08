@@ -238,15 +238,10 @@ details p { font-size: .9rem; }
 .sidebar-panel { display: flex; flex: 1; flex-direction: column; min-height: min-content; }
 .sidebar-toggle {
   display: grid; place-items: center; align-self: flex-end;
-  min-width: 44px; min-height: 44px; padding: .42rem .58rem;
+  width: 44px; height: 44px; min-height: 44px; flex: 0 0 44px;
+  padding: 0;
 }
 .sidebar-toggle:hover { background: #fff1dc; color: var(--on-soft-orange); }
-.menu-icon {
-  display: grid; align-items: center;
-  width: 1.125rem; height: .875rem;
-  border-block: 2px solid currentColor;
-}
-.menu-icon::before { content: ""; border-top: 2px solid currentColor; }
 .sidebar-logo { display: block; margin-top: auto; padding: 1.15rem .6rem .4rem; text-align: center; }
 .sidebar-logo img { display: block; width: min(100%, 8.25rem); height: 1.45rem; object-fit: cover; object-position: center; margin-inline: auto; }
 .sidebar-logo strong { font-size: .95rem; }
