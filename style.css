@@ -161,7 +161,7 @@ button:disabled { background: #f3eee8; color: var(--ink); opacity: 1; }
 details summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 .faq-grid summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; list-style: none; }
 .faq-grid summary::-webkit-details-marker { display: none; }
-.faq-grid summary::after, #sidebar-arrow {
+.faq-grid summary::after {
   width: .45rem; height: .45rem; flex: none;
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
 }
@@ -237,19 +237,23 @@ details p { font-size: .9rem; }
 .sidebar { display: flex; flex-direction: column; gap: .9rem; padding-top: 1rem; }
 .sidebar-panel { display: flex; flex: 1; flex-direction: column; min-height: min-content; }
 .sidebar-toggle {
-  display: flex; align-items: center; justify-content: flex-start; gap: .42rem;
-  min-height: 2.45rem; padding: .42rem .58rem; align-self: flex-end;
-  font-size: .74rem; white-space: nowrap;
+  display: grid; place-items: center; align-self: flex-end;
+  min-width: 44px; min-height: 44px; padding: .42rem .58rem;
 }
 .sidebar-toggle:hover { background: #fff1dc; color: var(--on-soft-orange); }
-#sidebar-arrow { transform: rotate(135deg); }
+.menu-icon {
+  display: grid; align-items: center;
+  width: 1.125rem; height: .875rem;
+  border-block: 2px solid currentColor;
+}
+.menu-icon::before { content: ""; border-top: 2px solid currentColor; }
 .sidebar-logo { display: block; margin-top: auto; padding: 1.15rem .6rem .4rem; text-align: center; }
 .sidebar-logo img { display: block; width: min(100%, 8.25rem); height: 1.45rem; object-fit: cover; object-position: center; margin-inline: auto; }
 .sidebar-logo strong { font-size: .95rem; }
 @media (min-width: 761px) {
   .sidebar-collapsed { --sidebar: 7.65rem; }
   .sidebar-collapsed .sidebar { padding-inline: .6rem; }
-  .sidebar-collapsed .sidebar-toggle { align-self: stretch; justify-content: center; }
+  .sidebar-collapsed .sidebar-toggle { align-self: center; }
 }
 @media (max-width: 760px) {
   .sidebar { gap: .6rem; }
@@ -259,7 +263,6 @@ details p { font-size: .9rem; }
   .sidebar-toggle { align-self: flex-start; }
 }
 
-.sidebar-toggle[aria-expanded="false"] #sidebar-arrow { order: 1; transform: rotate(-45deg); }
 cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 
 .sumar-gasto { align-self: end; }
