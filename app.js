@@ -278,10 +278,19 @@ export function iniciarPerfil(auth, usuario) {
   }
 
   let pendiente = !remoto.presentado && !omitidoLocal;
+  const equivalencias = new Map([
+    ["Artes visuales e ilustración", "Artes visuales, ilustración y fotografía"],
+    ["Fotografía", "Artes visuales, ilustración y fotografía"],
+    ["Artes visuales (incluye ilustración y fotografía)", "Artes visuales, ilustración y fotografía"],
+    ["Gastronomía de identidad, proyectos culinarios y pastelería artesanal", "Gastronomía"]
+  ]);
   const actividades = Array.isArray(remoto.actividades)
-    ? [...new Set(remoto.actividades.filter(actividad => typeof actividad === "string" && actividad.trim()))]
+    ? [...new Set(remoto.actividades.filter(actividad => typeof actividad === "string" && actividad.trim())
+      .map(actividad => equivalencias.get(actividad) ?? actividad))]
     : (anterior.actividad ? ["Otra actividad"] : []);
+  let teniaDisenoGeneral = actividades.includes("Diseño");
   for (const actividad of actividades) {
+    if (actividad === "Diseño") continue;
     if (opciones.some(opcion => opcion.value === actividad)) continue;
     const opcion = document.createElement("input");
     opcion.type = "checkbox";
@@ -289,8 +298,15 @@ export function iniciarPerfil(auth, usuario) {
     opcion.value = actividad;
     const etiqueta = document.createElement("label");
     etiqueta.append(opcion, ` ${actividad} (selección anterior)`);
-    actividadesCampo.insertBefore(etiqueta, opcionOtra.closest("label"));
-    opciones.push(opcion);
+    const indice = opciones.findIndex(item =>
+      item.value.localeCompare(actividad, "es", { sensitivity: "base" }) > 0);
+    if (indice === -1) {
+      actividadesCampo.append(etiqueta);
+      opciones.push(opcion);
+    } else {
+      actividadesCampo.insertBefore(etiqueta, opciones[indice].closest("label"));
+      opciones.splice(indice, 0, opcion);
+    }
   }
   nombre.value = remoto.nombre ?? anterior.nombre ?? "";
   otra.value = remoto.otra_actividad ?? anterior.actividad ?? "";
@@ -346,6 +362,7 @@ export function iniciarPerfil(auth, usuario) {
     }
 
     if (limpiar) {
+      teniaDisenoGeneral = false;
       nombre.value = "";
       otra.value = "";
       opciones.forEach(opcion => { opcion.checked = false; });
@@ -358,9 +375,11 @@ export function iniciarPerfil(auth, usuario) {
   opcionOtra.addEventListener("change", actualizarOtra);
   formulario.addEventListener("submit", evento => {
     evento.preventDefault();
+    const seleccionadas = opciones.filter(opcion => opcion.checked).map(opcion => opcion.value);
+    if (teniaDisenoGeneral) seleccionadas.push("Diseño");
     guardarPerfil({
       nombre: nombre.value.trim(),
-      actividades: opciones.filter(opcion => opcion.checked).map(opcion => opcion.value),
+      actividades: seleccionadas,
       otra_actividad: opcionOtra.checked ? otra.value.trim() : ""
     }, "Perfil guardado.");
   });

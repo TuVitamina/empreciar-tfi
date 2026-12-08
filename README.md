@@ -44,10 +44,14 @@ En la prueba con emprendedoras, registrá la versión y el resultado por tarea. 
 
 ## Consulta de actividades del piloto
 
-En el editor SQL de Supabase, esta consulta cuenta cuentas por actividad, sin mostrar sus datos de identificación. Una cuenta puede aparecer en varias filas. Las respuestas de la lista anterior conservan su categoría original hasta que la titular del perfil las actualice.
+En el editor SQL de Supabase, esta consulta cuenta cuentas por actividad, sin mostrar sus datos de identificación. Una cuenta puede aparecer en varias filas. Las selecciones anteriores de fotografía y artes visuales se cuentan bajo «Artes visuales, ilustración y fotografía». Las de gastronomía se cuentan bajo «Gastronomía».
 
 ```sql
-select actividad, count(distinct u.id) as cuentas
+select case
+    when actividad in ('Artes visuales e ilustración', 'Fotografía', 'Artes visuales (incluye ilustración y fotografía)') then 'Artes visuales, ilustración y fotografía'
+    when actividad in ('Gastronomía de identidad, proyectos culinarios y pastelería artesanal') then 'Gastronomía'
+    else actividad
+  end as actividad_creativa, count(distinct u.id) as cuentas
 from auth.users as u
 cross join lateral jsonb_array_elements_text(
   case
@@ -57,6 +61,6 @@ cross join lateral jsonb_array_elements_text(
   end
 ) as perfil(actividad)
 where u.last_sign_in_at is not null
-group by actividad
-order by cuentas desc, actividad;
+group by 1
+order by cuentas desc, actividad_creativa;
 ```
