@@ -146,10 +146,10 @@ progress { accent-color: #0096a7; width: min(42%, 19rem); height: 1.05rem; }
 .resource-card { display: grid; gap: .3rem; padding: 1rem; color: var(--on-brand); text-decoration: none; }
 .resource-card:hover, .button-link:hover { text-decoration: underline; }
 .resource-card span { font-size: .83rem; }
-.resource-library { background: var(--accent); }
+.resource-library { background: #0096a7; }
 .resource-profile { background: #ea7fa8; }
-.resource-help { background: #b9bd0c; }
-.resource-feedback { background: #0096a7; }
+.resource-help { background: #fab700; }
+.resource-feedback { background: #b9bd0c; }
 button, .button-link { background: var(--accent); color: var(--on-brand); font-weight: 700; }
 .button-link { min-height: 2.65rem; padding: .55rem .85rem; border-radius: .5rem; display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-size: .85rem; }
 button.secondary { background: #fff; color: var(--ink); }
