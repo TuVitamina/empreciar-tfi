@@ -357,7 +357,7 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 .dialog-panel::backdrop { background: #211a15a6; }
 #oferta-form .fields { gap: .65rem; }
 .dialog-panel .actions { margin-top: 1rem; }
-#example-dialog .actions { flex-wrap: wrap; }
+#example-dialog .actions, #reset-dialog .actions { flex-wrap: wrap; }
 .oferta-estimacion { padding: .8rem; background: #fff4e2; color: var(--on-soft-orange); border: 1px solid #efd3ab; border-radius: .6rem; }
 .oferta-estimacion output { font-size: 1.55rem; }
 .oferta-estimacion p, .oferta-estimacion dl, #oferta-error { font-size: .83rem; }

@@ -1023,8 +1023,13 @@ dialogoEjemplo.addEventListener("close", () => {
   mostrar(0);
   porId("notice").textContent = "Caso de práctica cargado.";
 });
+const dialogoReinicio = porId("reset-dialog");
 porId("reset").addEventListener("click", () => {
-  if (!confirm("¿Querés borrar los datos de este recorrido?")) return;
+  dialogoReinicio.returnValue = "";
+  dialogoReinicio.showModal();
+});
+dialogoReinicio.addEventListener("close", () => {
+  if (dialogoReinicio.returnValue !== "reiniciar") return;
   datos = inicial();
   enCasoDePractica = false;
   filtroOferta = "Producto";

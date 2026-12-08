@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=dialogo-ejemplo">
+<link rel="stylesheet" href="style.css?v=dialogo-reinicio">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=dialogo-ejemplo"></script>
+<script defer src="auth.js?v=dialogo-reinicio"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -58,7 +58,7 @@
       <p id="home-title" class="brand-wordmark" tabindex="-1"><span class="brand-em">em</span>preciar<sup>®</sup></p>
       <p class="brand-caption">Calculadora creativa para la sostenibilidad.</p>
     </header>
-    <div class="tools" id="course-tools" hidden><button type="button" id="example" class="secondary" aria-haspopup="dialog">Cargar ejemplo</button><button type="button" id="reset" class="secondary">Empezar de nuevo</button></div>
+    <div class="tools" id="course-tools" hidden><button type="button" id="example" class="secondary" aria-haspopup="dialog">Cargar ejemplo</button><button type="button" id="reset" class="secondary" aria-haspopup="dialog">Empezar de nuevo</button></div>
   </div>
   <section id="home-page" class="page" aria-labelledby="home-title">
     <section id="welcome-video" class="video-card"></section>
@@ -267,6 +267,16 @@
         <div class="actions">
           <button type="submit" value="cancelar" class="secondary" autofocus>Cancelar</button>
           <button type="submit" value="cargar">Cargar ejemplo</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="reset-dialog" class="dialog-panel" aria-labelledby="reset-dialog-title" aria-describedby="reset-dialog-description">
+      <form method="dialog">
+        <h2 id="reset-dialog-title">Empezar de nuevo</h2>
+        <p id="reset-dialog-description">Se van a borrar los datos y el avance de este recorrido. ¿Querés empezar de nuevo?</p>
+        <div class="actions">
+          <button type="submit" value="cancelar" class="secondary" autofocus>Cancelar</button>
+          <button type="submit" value="reiniciar">Empezar de nuevo</button>
         </div>
       </form>
     </dialog>
