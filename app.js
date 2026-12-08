@@ -152,13 +152,14 @@ const tutoriales = [
   }
 ];
 
+const clavePerfil = `empreciar-perfil-v1:${porId("app-main").dataset.userId}`;
 let perfil = leerPerfil();
 let enPagina = "inicio";
 const aprobados = new Set();
 
 function leerPerfil() {
   try {
-    return JSON.parse(localStorage.getItem("empreciar-perfil-v1")) ?? {};
+    return JSON.parse(localStorage.getItem(clavePerfil)) ?? {};
   } catch {
     return {};
   }
@@ -275,7 +276,7 @@ porId("profile-form").addEventListener("submit", evento => {
   perfil = { nombre, actividad: porId("profile-work").value.trim() };
   let mensaje = "Perfil guardado en este navegador.";
   try {
-    localStorage.setItem("empreciar-perfil-v1", JSON.stringify(perfil));
+    localStorage.setItem(clavePerfil, JSON.stringify(perfil));
   } catch {
     mensaje = "El navegador bloqueó el guardado. Tu perfil está disponible durante esta sesión.";
   }
@@ -286,7 +287,7 @@ porId("profile-form").addEventListener("submit", evento => {
 porId("profile-clear").addEventListener("click", () => {
   perfil = {};
   try {
-    localStorage.removeItem("empreciar-perfil-v1");
+    localStorage.removeItem(clavePerfil);
     porId("profile-feedback").textContent = "Se borró el perfil de este navegador.";
   } catch {
     porId("profile-feedback").textContent = "Se borró el perfil de la sesión. El navegador bloqueó el acceso al perfil guardado.";
