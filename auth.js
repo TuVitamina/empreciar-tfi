@@ -8,6 +8,7 @@
   const barra = document.getElementById("app-sidebar");
   const aplicacion = document.getElementById("app-main");
   const salir = document.getElementById("sign-out");
+  const dialogoSalida = document.getElementById("sign-out-dialog");
   const estadoSalida = document.getElementById("sign-out-status");
   const destino = new URL("./", location.href);
   const errorConexion = "No pudimos comprobar el acceso. Revisá tu conexión e intentá de nuevo.";
@@ -78,8 +79,13 @@
       }
     });
 
-    salir.addEventListener("click", async () => {
-      if (!window.confirm("¿Querés cerrar sesión? Se borrarán los datos del ejercicio actual.")) return;
+    salir.addEventListener("click", () => {
+      dialogoSalida.returnValue = "";
+      dialogoSalida.showModal();
+    });
+    dialogoSalida.addEventListener("close", async () => {
+      if (dialogoSalida.returnValue !== "salir" || salir.disabled) return;
+      estadoSalida.textContent = "";
       salir.disabled = true;
       try {
         const { error: errorSalida } = await cliente.auth.signOut({ scope: "local" });

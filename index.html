@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=dialogo-reinicio">
+<link rel="stylesheet" href="style.css?v=dialogo-salida">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=dialogo-reinicio"></script>
+<script defer src="auth.js?v=dialogo-salida"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -44,7 +44,7 @@
       <a href="#soporte" data-page="soporte">Preguntas frecuentes</a>
       <a href="#opiniones" data-page="opiniones">Calificar y enviar comentarios</a>
     </nav>
-    <button type="button" id="sign-out" class="secondary">Cerrar sesión</button>
+    <button type="button" id="sign-out" class="secondary" aria-haspopup="dialog">Cerrar sesión</button>
     <p id="sign-out-status" role="status"></p>
     <a class="sidebar-logo" href="https://tuvitamina.work/" target="_blank" rel="noopener noreferrer">
       <img id="sidebar-logo-image" src="%C3%ADconos%20marca%20h-40.png" alt="TuVitamina®">
@@ -277,6 +277,16 @@
         <div class="actions">
           <button type="submit" value="cancelar" class="secondary" autofocus>Cancelar</button>
           <button type="submit" value="reiniciar">Empezar de nuevo</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="sign-out-dialog" class="dialog-panel" aria-labelledby="sign-out-dialog-title" aria-describedby="sign-out-dialog-description">
+      <form method="dialog">
+        <h2 id="sign-out-dialog-title">Cerrar sesión</h2>
+        <p id="sign-out-dialog-description">Al cerrar sesión, se borrarán los datos del ejercicio actual. ¿Querés cerrar sesión?</p>
+        <div class="actions">
+          <button type="submit" value="cancelar" class="secondary" autofocus>Cancelar</button>
+          <button type="submit" value="salir">Cerrar sesión</button>
         </div>
       </form>
     </dialog>
