@@ -1,6 +1,6 @@
 # empreciar® · Prototipo web para el TFI
 
-Abrí `index.html` en un navegador con los demás archivos en la misma carpeta. El recorrido funciona sin conexión. Los datos de cada ejercicio viven en la página y se reinician al recargar o cerrar. **Cargar ejemplo** completa un ejemplo ficticio.
+Abrí el sitio publicado o serví esta carpeta con un servidor HTTP local. La entrada requiere conexión para iniciar sesión con Google mediante Supabase Auth. Los datos de cada ejercicio viven en la página y se reinician al recargar o cerrar. **Cargar ejemplo** completa un ejemplo ficticio.
 
 ## Recorrido de aprendizaje
 
@@ -37,6 +37,6 @@ En la prueba con emprendedoras, registrá la versión y el resultado por tarea. 
 ## Identidad, perfil y recursos
 
 - La portada retoma el menú lateral, los indicadores de avance y las tarjetas de la maqueta Base44. Montserrat se carga desde Google Fonts cuando hay conexión. El naranja principal se define en `style.css`.
-- El perfil local guarda un nombre o alias y una actividad creativa en el navegador. El progreso y los datos del ejercicio corresponden a la sesión abierta.
+- El perfil local guarda un nombre o alias y una actividad creativa en el navegador, por cuenta. El progreso y los datos del ejercicio corresponden a la sesión abierta.
 - La biblioteca abre tres destinos directos de TuVitamina®: el newsletter, la categoría de descargables y la ficha del libro. Las preguntas frecuentes se consultan dentro de la app.
 - Inicio tiene un espacio para el video de bienvenida. Cada módulo muestra su espacio de video antes de la actividad. Para activar el reproductor, completar la propiedad `video` en `videoBienvenida` o en la entrada correspondiente de `tutoriales` en `app.js` con las URLs `insertar` (reproductor para incrustar) y `enlace` (página del video). El reproductor externo se carga cuando la usuaria elige «Ver video».
