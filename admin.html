@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administración · empreciar®</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  .admin { max-width: 76rem; margin-inline: auto; padding: clamp(1rem, 4vw, 3rem); }
+  .admin [hidden] { display: none; }
+  .admin .brand { margin: 0 0 1.5rem; }
+  .admin h1 { margin: 0 0 0.75rem; }
+  .admin h2 { margin-top: 0; font-size: 1.2rem; }
+  .admin .admin-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-block: 1rem; }
+  .admin .admin-tools p { margin: 0; }
+  .admin .admin-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.8rem; margin-block: 1rem; }
+  .admin .admin-metrics .panel, .admin .admin-section { padding: clamp(0.85rem, 2.5vw, 1.5rem); }
+  .admin .admin-metrics dt { font-weight: 600; }
+  .admin .admin-metrics dd { margin: 0.4rem 0 0; font-weight: 700; font-size: 1.6rem; }
+  .admin .admin-section { margin-block: 1rem; }
+  .admin .admin-sectors { padding: 0; list-style: none; }
+  .admin .admin-sectors li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid #e4ded5; overflow-wrap: anywhere; }
+  .admin .admin-scroll { overflow: auto; }
+  .admin table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+  .admin th, .admin td { border-bottom: 1px solid #e4ded5; text-align: start; padding: 0.7rem; vertical-align: top; overflow-wrap: anywhere; }
+  .admin td { min-width: 8rem; max-width: 24rem; white-space: pre-line; }
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
+<script defer src="admin.js"></script>
+</head>
+<body>
+<main class="admin">
+  <header class="brand">
+    <p class="brand-wordmark"><span class="brand-em">em</span>preciar<sup>®</sup></p>
+    <p class="brand-caption">Calculadora creativa para la sostenibilidad.</p>
+  </header>
+  <h1>Panel de administración</h1>
+  <p id="admin-status" role="status">Comprobando acceso…</p>
+  <div class="admin-tools">
+    <a href="./" id="admin-sign-in" target="_blank" rel="noopener" hidden>Ingresar con Google en empreciar®</a>
+    <button id="admin-reload" class="secondary" type="button" hidden>Actualizar</button>
+  </div>
+  <div id="admin-content" hidden>
+    <dl class="admin-metrics">
+      <div class="panel"><dt>Cuentas registradas</dt><dd id="admin-users"></dd></div>
+      <div class="panel"><dt>Cuentas con ingreso en los últimos 7 días</dt><dd id="admin-active"></dd></div>
+      <div class="panel"><dt>Perfiles con datos</dt><dd id="admin-profiles"></dd></div>
+      <div class="panel"><dt>Devoluciones</dt><dd id="admin-feedback"></dd></div>
+      <div class="panel"><dt>Calificación promedio</dt><dd id="admin-rating"></dd></div>
+    </dl>
+    <section class="panel admin-section" aria-labelledby="admin-sectors-title">
+      <h2 id="admin-sectors-title">Actividades creativas declaradas</h2>
+      <p>Cada persona puede seleccionar más de una actividad.</p>
+      <ul id="admin-sectors" class="admin-sectors"></ul>
+    </section>
+    <section class="panel admin-section" aria-labelledby="admin-accounts-title">
+      <h2 id="admin-accounts-title">Cuentas, perfiles y devoluciones</h2>
+      <div class="admin-scroll" tabindex="0" role="region" aria-label="Tabla de cuentas">
+        <table>
+          <thead><tr>
+            <th scope="col">Cuenta</th><th scope="col">Nombre o alias</th><th scope="col">Actividades</th>
+            <th scope="col">Alta</th><th scope="col">Último ingreso</th><th scope="col">Devolución</th>
+          </tr></thead>
+          <tbody id="admin-accounts"></tbody>
+        </table>
+      </div>
+      <div class="admin-tools">
+        <button id="admin-prev" class="secondary" type="button">Anterior</button>
+        <p id="admin-page" aria-live="polite"></p>
+        <button id="admin-next" class="secondary" type="button">Siguiente</button>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
