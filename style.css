@@ -113,8 +113,10 @@ body { min-height: 100vh; }
 .app-heading { align-items: center; padding-top: clamp(1.5rem, 5vw, 3.8rem); margin-bottom: 1.65rem; }
 .app-heading:has(.tools[hidden]) { grid-template-columns: 1fr; }
 .app-heading:has(.tools:not([hidden])) { margin-bottom: 1rem; }
-#course-tools .secondary:hover, #sign-out:hover { color: var(--accent); }
-#course-tools .secondary:is(:active, [aria-pressed="true"]) { background: #fff1dc; color: var(--on-soft-orange); }
+#course-tools .secondary:hover, #sign-out:hover,
+.dialog-panel .actions button.secondary:hover { color: var(--accent); }
+#course-tools .secondary:is(:active, [aria-pressed="true"]),
+.dialog-panel .actions button.secondary:active { background: #fff1dc; color: var(--on-soft-orange); }
 .page { padding-bottom: 1.5rem; min-height: 45vh; }
 .page-heading { background: transparent; color: var(--ink); margin-bottom: 1.65rem; }
 .page-heading h1, .video-card h1 { font-family: inherit; letter-spacing: normal; }
