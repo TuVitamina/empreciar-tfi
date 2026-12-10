@@ -15,8 +15,8 @@
   .admin h2 { margin-top: 0; font-size: 1.2rem; }
   .admin .admin-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-block: 1rem; }
   .admin .admin-tools p { margin: 0; }
-  .admin .admin-pagination .secondary:not(:disabled):is(:hover, :focus-visible) { color: var(--accent); }
-  .admin .admin-pagination .secondary:not(:disabled):active { background: #fff1dc; color: var(--on-soft-orange); }
+  .admin .admin-tools .secondary:is(:hover, :focus-visible) { color: var(--accent); }
+  .admin .admin-tools .secondary:not(:disabled):active { background: #fff1dc; color: var(--on-soft-orange); }
   .admin .admin-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.8rem; margin-block: 1rem; }
   .admin .admin-metrics .panel, .admin .admin-section { padding: clamp(0.85rem, 2.5vw, 1.5rem); }
   .admin .admin-metrics .panel { display: block; }
@@ -69,7 +69,7 @@
           <tbody id="admin-accounts"></tbody>
         </table>
       </div>
-      <div class="admin-tools admin-pagination">
+      <div class="admin-tools">
         <button id="admin-prev" class="secondary" type="button" disabled>Anterior</button>
         <p id="admin-page" aria-live="polite"></p>
         <button id="admin-next" class="secondary" type="button" disabled>Siguiente</button>
