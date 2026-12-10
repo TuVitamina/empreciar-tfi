@@ -148,7 +148,7 @@ progress { accent-color: #0096a7; width: min(42%, 19rem); height: 1.05rem; }
   background-color: var(--resource-hover-bg);
   color: #333;
 }
-.button-link:hover { text-decoration: underline; }
+.button-link:not(.secondary):hover { text-decoration: underline; }
 .resource-card span { font-size: .83rem; }
 .resource-library { background: #0096a7; --resource-hover-bg: #8dcacd; }
 .resource-profile { background: #ea7fa8; --resource-hover-bg: #efc0ce; }
@@ -157,7 +157,10 @@ progress { accent-color: #0096a7; width: min(42%, 19rem); height: 1.05rem; }
 .resource-feedback { background: #b9bd0c; --resource-hover-bg: #dbda8c; }
 button, .button-link { background: var(--accent); color: var(--on-brand); font-weight: 700; }
 .button-link { min-height: 2.65rem; padding: .55rem .85rem; border-radius: .5rem; display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-size: .85rem; }
-button.secondary { background: #fff; color: var(--ink); }
+button.secondary, .button-link.secondary { background: #fff; color: var(--ink); }
+.button-link.secondary { border: 1px solid var(--line); }
+.button-link.secondary:is(:hover, :focus-visible) { color: var(--accent); }
+.page-heading .button-link.secondary { margin-top: .65rem; }
 button:disabled { background: #f3eee8; color: var(--ink); opacity: 1; }
 .module-button:disabled { color: #64696c; }
 .library-card h2, .faq-grid h2 { font-size: 1.15rem; }
