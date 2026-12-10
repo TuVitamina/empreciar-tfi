@@ -148,7 +148,7 @@ progress { accent-color: #0096a7; width: min(42%, 19rem); height: 1.05rem; }
   background-color: var(--resource-hover-bg);
   color: #333;
 }
-.button-link:not(.secondary):hover { text-decoration: underline; }
+
 .resource-card span { font-size: .83rem; }
 .resource-library { background: #0096a7; --resource-hover-bg: #8dcacd; }
 .resource-profile { background: #ea7fa8; --resource-hover-bg: #efc0ce; }
@@ -160,6 +160,7 @@ button, .button-link { background: var(--accent); color: var(--on-brand); font-w
 button.secondary, .button-link.secondary { background: #fff; color: var(--ink); }
 .button-link.secondary { border: 1px solid var(--line); }
 .button-link.secondary:is(:hover, :focus-visible) { color: var(--accent); }
+.library-card .button-link:is(:hover, :focus-visible) { background: #fff1dc; color: var(--on-soft-orange); }
 .page-heading .button-link.secondary { margin-top: .65rem; }
 button:disabled { background: #f3eee8; color: var(--ink); opacity: 1; }
 .module-button:disabled { color: #64696c; }
