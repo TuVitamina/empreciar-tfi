@@ -202,10 +202,10 @@ details p { font-size: .9rem; }
 #profile-other-group { margin: 0 0 .75rem calc(1em + .55rem); }
 #profile-other:focus::placeholder { opacity: 0; }
 .profile-form label:not(:first-child) { margin-top: .9rem; }
-.profile-form .actions { margin-top: .95rem; justify-content: flex-start; flex-wrap: wrap; }
+.profile-form .actions, .feedback-form .actions { margin-top: .95rem; justify-content: flex-start; flex-wrap: wrap; }
 .profile-form #profile-privacy, .privacy-note { font-size: .81rem; }
 .feedback-form { max-width: 37rem; }
-.feedback-form label:not(:first-child), .feedback-form button { margin-top: .9rem; }
+.feedback-form label:not(:first-child) { margin-top: .9rem; }
 #feedback-status:empty { display: none; }
 .site-footer {
   display: grid; gap: .35rem; text-align: center;

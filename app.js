@@ -402,7 +402,6 @@ export function iniciarOpiniones(auth, usuario) {
   if (opciones.has(valorGuardado)) {
     calificacion.value = valorGuardado;
     comentario.value = typeof guardada.comentario === "string" ? guardada.comentario : "";
-    boton.textContent = "Actualizar devolución";
   }
 
   formulario.addEventListener("input", () => { estado.textContent = ""; });
@@ -410,7 +409,7 @@ export function iniciarOpiniones(auth, usuario) {
     evento.preventDefault();
     if (boton.disabled) return;
     if (!opciones.has(calificacion.value)) {
-      estado.textContent = "Elegí una calificación para guardar tu devolución.";
+      estado.textContent = "Elegí una calificación para enviar tu devolución.";
       calificacion.focus();
       return;
     }
@@ -426,10 +425,9 @@ export function iniciarOpiniones(auth, usuario) {
     try {
       const { error } = await auth.updateUser({ data: { [clave]: devolucion } });
       if (error) throw error;
-      boton.textContent = "Actualizar devolución";
-      estado.textContent = "Devolución guardada.";
+      estado.textContent = "Devolución enviada.";
     } catch {
-      estado.textContent = "No pudimos guardar la devolución. Volvé a intentarlo.";
+      estado.textContent = "No pudimos enviar la devolución. Volvé a intentarlo.";
     } finally {
       controles.forEach(control => { control.disabled = false; });
     }

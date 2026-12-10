@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=volver-a-inicio">
+<link rel="stylesheet" href="style.css?v=enviar-devolucion">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=perfil-en-inicio"></script>
+<script defer src="auth.js?v=enviar-devolucion"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -171,7 +171,10 @@
       <label for="feedback-comment">¿Qué te sirvió o qué mejorarías? (opcional)</label>
       <textarea id="feedback-comment" maxlength="500" rows="4" placeholder="Ejemplo: En el módulo de costos operativos me costó encontrar el total."></textarea>
       <p id="feedback-privacy" class="privacy-note">La calificación y el comentario se guardan asociados a tu cuenta.</p>
-      <button type="submit">Guardar devolución</button>
+      <div class="actions">
+        <button type="submit">Enviar</button>
+        <a class="button-link secondary" href="#inicio">Volver</a>
+      </div>
       <p id="feedback-status" role="status"></p>
     </form>
   </section>

@@ -97,7 +97,7 @@
       salir.disabled = false;
     });
 
-    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=perfil-en-inicio");
+    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=enviar-devolucion");
     if (!aplicacion.dataset.userId) return;
     iniciarPerfil(cliente.auth, user);
     iniciarOpiniones(cliente.auth, user);
