@@ -160,7 +160,12 @@ button, .button-link { background: var(--accent); color: var(--on-brand); font-w
 button.secondary, .button-link.secondary { background: #fff; color: var(--ink); }
 .button-link.secondary { border: 1px solid var(--line); }
 .button-link.secondary:is(:hover, :focus-visible) { color: var(--accent); }
-.library-card .button-link:is(:hover, :focus-visible) { background: #fff1dc; color: var(--on-soft-orange); }
+button:enabled:not(.secondary, nav button):is(:hover, :focus-visible),
+.button-link:not(.secondary):is(:hover, :focus-visible),
+.filtros-ofertas button[aria-pressed="true"]:enabled:is(:hover, :focus-visible) {
+  background: #fff1dc;
+  color: var(--on-soft-orange);
+}
 .page-heading .button-link.secondary { margin-top: .65rem; }
 button:disabled { background: #f3eee8; color: var(--ink); opacity: 1; }
 .module-button:disabled { color: #64696c; }
