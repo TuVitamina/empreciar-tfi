@@ -60,7 +60,7 @@ footer { padding-block: 1rem 2rem; font-size: .9rem; }
 h3 { margin: 0; font-size: 1.06rem; }
 .lesson h3:not(:first-child) { margin-top: .85rem; }
 .lesson p, .reflection p { margin-top: .3rem; }
-.reflection { margin-block: .8rem 1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.reflection { margin-block: .8rem 1rem; padding: .8rem 1rem; border-radius: .5rem; }
 .registro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; min-width: 0; border: 1px solid var(--line); border-radius: .5rem; padding: .85rem; }
 .registro legend { padding-inline: .35rem; font-weight: 700; }
 .registro button { justify-self: start; grid-column: 1 / -1; }
@@ -230,6 +230,11 @@ details p { font-size: .9rem; }
 @media (max-width: 520px) {
   .module-grid, .resource-grid, .faq-grid { grid-template-columns: 1fr; }
 }
+.video-card, .reflection {
+  background: #fffaf2;
+  color: #64696c;
+  border: 1px solid #f1d7b7;
+}
 .video-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(12rem, .78fr);
@@ -237,9 +242,6 @@ details p { font-size: .9rem; }
   gap: 1.2rem;
   margin-block: 0 1.3rem;
   padding: 1.1rem;
-  background: #fffaf2;
-  color: #64696c;
-  border: 1px solid #f1d7b7;
   border-radius: .85rem;
 }
 .video-card h2, .video-card h3 { margin: 0; }
