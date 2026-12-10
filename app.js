@@ -154,6 +154,13 @@ const tutoriales = [
 
 let enPagina = "inicio";
 const aprobados = new Set();
+const frasesProgreso = [
+  "Empezá por poner en números cuánto necesitás para sostener tu vida.",
+  "Ya sabés cuánto necesitás para vivir. Ahora identificá lo que cuesta sostener tu emprendimiento.",
+  "Ya identificaste tus costos. Calculá cuánto necesitás facturar por hora.",
+  "Ya tenés una tarifa por hora. Usala para calcular el precio base de lo que hacés.",
+  "Ya tenés una base financiera para decidir qué cobrar por tu trabajo."
+];
 
 function mostrarPagina(nombre, enfocar = true) {
   if (enPagina === "inicio" && nombre !== "inicio" && porId("welcome-video").querySelector("iframe")) {
@@ -890,7 +897,11 @@ function actualizar() {
   });
   const progreso = [...aprobados].filter(indice => maximo < 0 || indice < maximo).length;
   porId("course-progress").value = progreso;
-  porId("progress-text").textContent = `${progreso} de ${pasos.length} módulos completados`;
+  const porcentaje = `${Math.round(progreso / pasos.length * 100)} %`;
+  if (porId("progress-text").textContent !== porcentaje) {
+    porId("progress-text").textContent = porcentaje;
+  }
+  porId("progress-message").textContent = frasesProgreso[progreso];
   porId("value").hidden = actual === 3;
   porId("value").textContent = importe(r[paso.clave] ?? null);
   const grupo = paso.filas;

@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=cancelar-dialogos">
+<link rel="stylesheet" href="style.css?v=avance-modulos">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=enviar-devolucion"></script>
+<script defer src="auth.js?v=avance-modulos"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -63,8 +63,12 @@
     <section id="welcome-video" class="video-card"></section>
     <a class="resource-card resource-profile home-profile-link" href="#perfil"><strong>Mi perfil</strong></a>
     <div class="progress-panel">
-      <div><h2>Tu progreso</h2><p id="progress-text" aria-live="polite"></p></div>
-      <progress id="course-progress" max="4" value="0" aria-label="Módulos completados"></progress>
+      <div class="progress-heading">
+        <h2 id="progress-title">Tu progreso</h2>
+        <p id="progress-text" aria-live="polite">0 %</p>
+      </div>
+      <progress id="course-progress" max="4" value="0" aria-labelledby="progress-title"></progress>
+      <p id="progress-message">Empezá por poner en números cuánto necesitás para sostener tu vida.</p>
     </div>
     <h2 id="modules-title">Módulos de aprendizaje</h2>
     <div id="module-cards" class="module-grid" aria-labelledby="modules-title"></div>
