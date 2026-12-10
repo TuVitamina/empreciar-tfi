@@ -97,16 +97,15 @@
       salir.disabled = false;
     });
 
-    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=actividades-audiovisuales");
+    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=perfil-en-inicio");
     if (!aplicacion.dataset.userId) return;
-    const presentaPerfil = iniciarPerfil(cliente.auth, user);
+    iniciarPerfil(cliente.auth, user);
     iniciarOpiniones(cliente.auth, user);
     barra.hidden = false;
     aplicacion.hidden = false;
     pantalla.hidden = true;
 
-    if (presentaPerfil) document.getElementById("profile-title").focus();
-    else if (vuelveDeGoogle) document.getElementById("home-title").focus();
+    if (vuelveDeGoogle) document.getElementById("home-title").focus();
   } catch {
     mostrarError(errorConexion);
   }

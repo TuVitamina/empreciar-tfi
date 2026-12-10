@@ -152,6 +152,7 @@ progress { accent-color: #0096a7; width: min(42%, 19rem); height: 1.05rem; }
 .resource-card span { font-size: .83rem; }
 .resource-library { background: #0096a7; --resource-hover-bg: #8dcacd; }
 .resource-profile { background: #ea7fa8; --resource-hover-bg: #efc0ce; }
+.home-profile-link { display: inline-flex; align-items: center; min-height: 2.65rem; margin-bottom: 1.3rem; padding: .55rem .85rem; }
 .resource-help { background: #fab700; --resource-hover-bg: #f6d787; }
 .resource-feedback { background: #b9bd0c; --resource-hover-bg: #dbda8c; }
 button, .button-link { background: var(--accent); color: var(--on-brand); font-weight: 700; }

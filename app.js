@@ -386,11 +386,6 @@ export function iniciarPerfil(auth, usuario) {
   }, "Perfil borrado.", { limpiar: true }));
 
   actualizarAcciones();
-  if (pendiente) {
-    history.replaceState(history.state, "", "#perfil");
-    leerPagina(false);
-  }
-  return pendiente;
 }
 
 export function iniciarOpiniones(auth, usuario) {
