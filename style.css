@@ -116,6 +116,7 @@ body { min-height: 100vh; }
 .app-heading:has(.tools:not([hidden])) { margin-bottom: 1rem; }
 #course-tools .secondary:hover, [data-sign-out-status]:hover,
 .module-actions button.secondary:enabled:is(:hover, :focus-visible),
+.filtros-ofertas button[aria-pressed="false"]:enabled:is(:hover, :focus-visible),
 .dialog-panel .actions button.secondary:hover { color: var(--accent); }
 #course-tools .secondary:is(:active, [aria-pressed="true"]),
 .module-actions button.secondary:enabled:active,
@@ -421,7 +422,9 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 .module-actions button::after, .module-actions button > span { grid-area: 1 / 1; }
 /* El texto de referencia reserva el ancho de «Ver mi recorrido» en todos los módulos. */
 .module-actions button::after { content: "Ver mi recorrido"; visibility: hidden; }
-.filtros-ofertas, .acciones-oferta { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+.filtros-ofertas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-top: .8rem; }
+.filtros-ofertas button { min-inline-size: 0; overflow-wrap: anywhere; }
+.acciones-oferta { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
 .filtros-ofertas button[aria-pressed="true"] { background: var(--accent); color: var(--on-brand); border-color: #d49b60; }
 #catalogo-vacio { font-size: .87rem; }
 #catalogo-tarjetas, #summary-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
