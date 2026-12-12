@@ -35,7 +35,7 @@
   .admin td { min-width: 8rem; max-width: 24rem; white-space: pre-line; }
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="admin.js?v=detalle-indicadores"></script>
+<script defer src="admin.js?v=descargar-csv"></script>
 </head>
 <body>
 <main class="admin">
@@ -89,6 +89,8 @@
         <button id="admin-prev" class="secondary" type="button" disabled>Anterior</button>
         <p id="admin-page" aria-live="polite"></p>
         <button id="admin-next" class="secondary" type="button" disabled>Siguiente</button>
+        <button id="admin-export" class="secondary" type="button" disabled>Descargar CSV</button>
+        <p id="admin-export-status" role="status"></p>
       </div>
     </section>
   </div>

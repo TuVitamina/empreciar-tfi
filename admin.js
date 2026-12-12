@@ -7,6 +7,8 @@ const ingresar = porId("admin-sign-in");
 const actualizar = porId("admin-reload");
 const anterior = porId("admin-prev");
 const siguiente = porId("admin-next");
+const descargar = porId("admin-export");
+const estadoDescarga = porId("admin-export-status");
 const cuentas = porId("admin-accounts");
 const sectores = porId("admin-sectors");
 const tituloDetalle = porId("admin-accounts-title");
@@ -122,11 +124,45 @@ function mostrarDatos(datos, personas, total, detalle, calificaciones) {
 
 function ocultarDatos() {
   contenido.hidden = true;
+  descargar.disabled = true;
+  estadoDescarga.textContent = "";
   cuentas.replaceChildren();
   sectores.replaceChildren();
   distribucion.replaceChildren();
   contenido.querySelectorAll(".metric-value").forEach(indicador => { indicador.textContent = ""; });
   porId("admin-page").textContent = "";
+}
+
+function celdaCSV(valor) {
+  let texto = String(valor ?? "");
+  // Evita que valores escritos por las usuarias se interpreten como fórmulas.
+  if (typeof valor === "string" && /^(?:\s*[=+@-]|[\t\r\n])/.test(texto)) texto = "'" + texto;
+  return '"' + texto.replaceAll('"', '""') + '"';
+}
+
+function crearCSV(detalle, personas) {
+  const campos = {
+    correo: ["Cuenta", persona => persona.correo],
+    nombre: ["Nombre o alias", persona => persona.nombre],
+    actividades: ["Actividades", persona => [...persona.actividades, persona.otra_actividad].filter(Boolean).join(" | ")],
+    alta: ["Alta", persona => persona.alta && fecha.format(new Date(persona.alta))],
+    ingreso: ["Último ingreso", persona => persona.ultimo_ingreso && fecha.format(new Date(persona.ultimo_ingreso))],
+    calificacion: ["Calificación (sobre 5)", persona => persona.calificacion],
+    comentario: ["Comentario", persona => persona.comentario]
+  };
+  const camposPorDetalle = {
+    cuentas: ["correo", "nombre", "actividades", "alta", "ingreso", "calificacion", "comentario"],
+    actividad: ["correo", "nombre", "ingreso"],
+    perfiles: ["correo", "nombre", "actividades"],
+    devoluciones: ["correo", "nombre", "calificacion", "comentario"],
+    calificacion: ["correo", "nombre", "calificacion"]
+  };
+  const columnas = camposPorDetalle[detalle].map(campo => campos[campo]);
+  const filas = [
+    columnas.map(([titulo]) => celdaCSV(titulo)).join(";"),
+    ...personas.map(persona => columnas.map(([, obtener]) => celdaCSV(obtener(persona))).join(";"))
+  ];
+  return "\ufeff" + filas.join("\r\n") + "\r\n";
 }
 
 function iniciarPanel() {
@@ -143,6 +179,8 @@ function iniciarPanel() {
   let secuencia = 0;
   let usuarioActual = null;
   let paginaFiltrada = null;
+  let descargando = false;
+  let totalActual = 0;
 
   cliente.auth.onAuthStateChange((evento, sesion) => {
     const usuarioSiguiente = sesion?.user.id ?? null;
@@ -165,10 +203,71 @@ function iniciarPanel() {
     return data;
   }
 
+  async function consultarListado(detalle, vigente) {
+    const datos = await consultarPagina(0);
+    if (!vigente()) return null;
+    const incluye = detalles[detalle].incluye;
+    const personas = incluye ? datos.personas.filter(incluye) : [...datos.personas];
+    // Los ingresos más recientes vienen primero. Usamos el total de 7 días que devuelve Supabase.
+    const esperado = {
+      cuentas: datos.cuentas,
+      actividad: datos.ingresaron_7_dias,
+      perfiles: datos.perfiles,
+      devoluciones: datos.devoluciones,
+      calificacion: datos.devoluciones
+    }[detalle];
+    for (let inicio = porPagina; personas.length < esperado && inicio < datos.cuentas; inicio += porPagina) {
+      const pagina = await consultarPagina(inicio);
+      if (!vigente()) return null;
+      if (!pagina.personas.length) break;
+      personas.push(...(incluye ? pagina.personas.filter(incluye) : pagina.personas));
+    }
+    return { detalle, datos, personas: personas.slice(0, esperado) };
+  }
+
+  function actualizarDescarga() {
+    descargar.disabled = descargando || actualizar.disabled || contenido.hidden || !totalActual;
+  }
+
+  async function descargarListado() {
+    if (descargar.disabled) return;
+    const solicitud = secuencia;
+    const detalle = detalleActual;
+    const vigente = () => solicitud === secuencia;
+    descargando = true;
+    actualizarDescarga();
+    estadoDescarga.textContent = "Preparando el CSV…";
+    try {
+      const listado = await consultarListado(detalle, vigente);
+      if (!vigente()) return;
+      if (!listado.personas.length) {
+        estadoDescarga.textContent = "Esta vista ya no tiene registros para descargar.";
+        return;
+      }
+      const archivo = new Blob([crearCSV(detalle, listado.personas)], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(archivo);
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = `empreciar-${detalle}.csv`;
+      document.body.append(enlace);
+      enlace.click();
+      enlace.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      estadoDescarga.textContent = `Registros incluidos en el CSV: ${numero.format(listado.personas.length)}.`;
+    } catch {
+      if (vigente()) estadoDescarga.textContent = "No pudimos preparar el CSV. Volvé a intentarlo.";
+    } finally {
+      descargando = false;
+      actualizarDescarga();
+    }
+  }
+
   async function cargar(indice = 0, detalle = detalleActual, { enfocar = false, refrescar = false } = {}) {
     const solicitud = ++secuencia;
     actualizar.hidden = false;
     actualizar.disabled = true;
+    actualizarDescarga();
+    estadoDescarga.textContent = "";
     anterior.disabled = true;
     siguiente.disabled = true;
     ingresar.hidden = true;
@@ -196,20 +295,9 @@ function iniciarPanel() {
         total = datos.cuentas;
       } else {
         if (paginaFiltrada?.detalle !== detalle) {
-          datos = await consultarPagina(0);
+          const listado = await consultarListado(detalle, () => solicitud === secuencia);
           if (solicitud !== secuencia) return;
-          // Supabase ordena por último ingreso. Las primeras filas corresponden al total de los últimos 7 días.
-          const incluye = detalles[detalle].incluye;
-          const filtradas = incluye ? datos.personas.filter(incluye) : [...datos.personas];
-          const esperado = detalle === "actividad" ? datos.ingresaron_7_dias
-            : detalle === "perfiles" ? datos.perfiles : datos.devoluciones;
-          for (let inicio = porPagina; filtradas.length < esperado && inicio < datos.cuentas; inicio += porPagina) {
-            const pagina = await consultarPagina(inicio);
-            if (solicitud !== secuencia) return;
-            if (!pagina.personas.length) break;
-            filtradas.push(...(incluye ? pagina.personas.filter(incluye) : pagina.personas));
-          }
-          paginaFiltrada = { detalle, datos, personas: incluye ? filtradas : filtradas.slice(0, esperado) };
+          paginaFiltrada = listado;
         }
         datos = paginaFiltrada.datos;
         calificaciones = paginaFiltrada.personas;
@@ -224,6 +312,7 @@ function iniciarPanel() {
 
       desplazamiento = indice;
       detalleActual = detalle;
+      totalActual = total;
       mostrarDatos(datos, personas, total, detalle, calificaciones);
       contenido.hidden = false;
       if (enfocar) tituloDetalle.focus();
@@ -241,7 +330,10 @@ function iniciarPanel() {
         estado.textContent = "No pudimos consultar el panel. Volvé a intentarlo.";
       }
     } finally {
-      if (solicitud === secuencia) actualizar.disabled = false;
+      if (solicitud === secuencia) {
+        actualizar.disabled = false;
+        actualizarDescarga();
+      }
     }
   }
 
@@ -249,6 +341,7 @@ function iniciarPanel() {
     tarjeta.addEventListener("click", () => cargar(0, tarjeta.dataset.detail, { enfocar: true, refrescar: true }));
   });
   actualizar.addEventListener("click", () => cargar(0, detalleActual, { refrescar: true }));
+  descargar.addEventListener("click", descargarListado);
   anterior.addEventListener("click", () => cargar(desplazamiento - porPagina));
   siguiente.addEventListener("click", () => cargar(desplazamiento + porPagina));
   window.addEventListener("focus", () => {
