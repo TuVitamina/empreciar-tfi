@@ -17,11 +17,14 @@
   .admin .admin-tools p { margin: 0; }
   .admin .admin-tools .secondary:is(:hover, :focus-visible) { color: var(--accent); }
   .admin .admin-tools .secondary:not(:disabled):active { background: #fff1dc; color: var(--on-soft-orange); }
-  .admin .admin-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.8rem; margin-block: 1rem; }
+  .admin .admin-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); grid-auto-rows: 1fr; gap: 0.8rem; margin-block: 1rem; }
   .admin .admin-metrics .panel, .admin .admin-section { padding: clamp(0.85rem, 2.5vw, 1.5rem); }
-  .admin .admin-metrics .panel { display: block; }
-  .admin .admin-metrics dt { font-weight: 600; }
-  .admin .admin-metrics dd { margin: 0.4rem 0 0; font-weight: 700; font-size: 1.6rem; }
+  .admin .admin-metric { --resource-hover-bg: #fff1dc; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 0.4rem; text-align: start; background: var(--paper); }
+  .admin .admin-metric:is(:hover, :focus-visible, [aria-pressed="true"]) { background: var(--resource-hover-bg); color: var(--on-soft-orange); }
+  .admin .admin-metric .metric-label { font-size: 0.95rem; font-weight: 600; }
+  .admin .admin-metric .metric-value { text-align: end; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .admin .admin-ratings { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
+  .admin .admin-ratings li { padding: 0.4rem 0.7rem; border: 1px solid var(--line); border-radius: 0.5rem; }
   .admin .admin-section { margin-block: 1rem; }
   .admin .admin-sectors { padding: 0; list-style: none; }
   .admin .admin-sectors li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid #e4ded5; overflow-wrap: anywhere; }
@@ -31,7 +34,7 @@
   .admin td { min-width: 8rem; max-width: 24rem; white-space: pre-line; }
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="admin.js"></script>
+<script defer src="admin.js?v=detalle-indicadores"></script>
 </head>
 <body>
 <main class="admin">
@@ -46,25 +49,37 @@
     <button id="admin-reload" class="secondary" type="button" hidden>Actualizar</button>
   </div>
   <div id="admin-content" hidden>
-    <dl class="admin-metrics">
-      <div class="panel"><dt>Cuentas registradas</dt><dd id="admin-users"></dd></div>
-      <div class="panel"><dt>Cuentas con ingreso en los últimos 7 días</dt><dd id="admin-active"></dd></div>
-      <div class="panel"><dt>Perfiles con datos</dt><dd id="admin-profiles"></dd></div>
-      <div class="panel"><dt>Devoluciones</dt><dd id="admin-feedback"></dd></div>
-      <div class="panel"><dt>Calificación promedio</dt><dd id="admin-rating"></dd></div>
-    </dl>
+    <div class="admin-metrics" role="group" aria-label="Indicadores del panel">
+      <button type="button" class="panel resource-card admin-metric secondary" data-detail="cuentas" aria-controls="admin-details" aria-pressed="false">
+        <span class="metric-label">Cuentas registradas</span><span class="metric-value" id="admin-users"></span>
+      </button>
+      <button type="button" class="panel resource-card admin-metric secondary" data-detail="actividad" aria-controls="admin-details" aria-pressed="false">
+        <span class="metric-label">Cuentas con ingreso en los últimos 7 días</span><span class="metric-value" id="admin-active"></span>
+      </button>
+      <button type="button" class="panel resource-card admin-metric secondary" data-detail="perfiles" aria-controls="admin-details" aria-pressed="false">
+        <span class="metric-label">Perfiles con datos</span><span class="metric-value" id="admin-profiles"></span>
+      </button>
+      <button type="button" class="panel resource-card admin-metric secondary" data-detail="devoluciones" aria-controls="admin-details" aria-pressed="false">
+        <span class="metric-label">Devoluciones</span><span class="metric-value" id="admin-feedback"></span>
+      </button>
+      <button type="button" class="panel resource-card admin-metric secondary" data-detail="calificacion" aria-controls="admin-details" aria-pressed="false">
+        <span class="metric-label">Calificación promedio</span><span class="metric-value" id="admin-rating"></span>
+      </button>
+    </div>
     <section class="panel admin-section" aria-labelledby="admin-sectors-title">
       <h2 id="admin-sectors-title">Actividades creativas declaradas</h2>
       <p>Cada persona puede seleccionar más de una actividad.</p>
       <ul id="admin-sectors" class="admin-sectors"></ul>
     </section>
-    <section class="panel admin-section" aria-labelledby="admin-accounts-title">
-      <h2 id="admin-accounts-title">Cuentas, perfiles y devoluciones</h2>
-      <div class="admin-scroll" tabindex="0" role="region" aria-label="Tabla de cuentas">
+    <section id="admin-details" class="panel admin-section" aria-labelledby="admin-accounts-title">
+      <h2 id="admin-accounts-title" tabindex="-1">Cuentas registradas</h2>
+      <ul id="admin-ratings" class="admin-ratings" aria-label="Distribución de calificaciones" hidden></ul>
+      <div class="admin-scroll" tabindex="0" role="region" aria-labelledby="admin-accounts-title">
         <table>
           <thead><tr>
             <th scope="col">Cuenta</th><th scope="col">Nombre o alias</th><th scope="col">Actividades</th>
             <th scope="col">Alta</th><th scope="col">Último ingreso</th><th scope="col">Devolución</th>
+            <th scope="col" hidden>Calificación</th>
           </tr></thead>
           <tbody id="admin-accounts"></tbody>
         </table>
