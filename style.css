@@ -225,8 +225,9 @@ details p { font-size: .9rem; }
 .account-panel h2 { color: var(--ink); font-size: 1.15rem; }
 .account-identity p:first-child { font-size: .85rem; }
 #account-email { color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
-.account-actions { display: grid; justify-items: start; gap: .55rem; }
+.account-actions { display: grid; justify-items: start; gap: .55rem; margin-top: .65rem; }
 .account-actions button { font-size: .85rem; }
+.account-actions button:is(:hover, :focus-visible) { color: var(--accent); }
 #account-sign-out-status { font-size: .82rem; }
 #account-sign-out-status:empty { display: none; }
 @media (max-width: 950px) {

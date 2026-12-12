@@ -378,6 +378,7 @@ export function iniciarPerfil(auth, usuario) {
     terminarPresentacion();
   }
 
+  porId("account-edit-profile").addEventListener("click", () => nombre.focus());
   otra.addEventListener("input", () => {
     if (otra.value.trim()) opcionOtra.checked = true;
   });
