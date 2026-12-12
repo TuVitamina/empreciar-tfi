@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
 <link rel="stylesheet" href="style.css?v=identidad-pdf">
-<script defer src="calculos.js"></script>
+<script defer src="calculos.js?v=costos-directos"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=imprimir-recorrido"></script>
+<script defer src="auth.js?v=costos-directos"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -217,8 +217,8 @@
         <details><summary>¿Qué son las horas facturables?</summary><p>Son las horas atribuibles al trabajo que cobrás como parte de un producto o servicio. El tiempo de gestión general y difusión también se sostiene con lo que ingresás por esas horas facturables.</p></details>
         <details><summary>¿Qué cubre la tarifa mínima por hora?</summary><p>Cubre tu costo de vida y los costos operativos que registraste. La app suma esos costos mensuales y divide el total por tus horas facturables del mes. El margen se calcula aparte.</p></details>
         <details><summary>¿Un margen del 30 % equivale a sumar 30 %?</summary><p>El Kit calcula el 30 % sobre la tarifa con margen. Para obtenerla, divide la tarifa mínima por 0,70. Con una tarifa mínima de $6.000, la tarifa con margen es $8.571,43.</p></details>
-        <details><summary>¿Cómo calculo los materiales por unidad?</summary><p>Sumá el costo de los materiales directos que usás en una unidad. Si con $30.000 de materiales hacés 10 unidades iguales, cargá $3.000 por unidad en el Módulo 4.</p></details>
-        <details><summary>¿El precio base financiero es el precio de venta?</summary><p>Es la referencia que obtenés con tu tarifa y los materiales directos por unidad. Para decidir el precio de venta también podés evaluar el público, el canal y las condiciones de comercialización.</p></details>
+        <details><summary>¿Qué cargo como costo directo de una unidad o encargo?</summary><p>Sumá los gastos propios de esa unidad o encargo, como materiales, un traslado o una licencia contratada específicamente para ese trabajo. Una suscripción habitual o cualquier gasto ya cargado en Costos operativos se cubre con la tarifa por hora. Si gastás $30.000 en materiales para 10 unidades iguales, cargá $3.000 por unidad. Si no hay gastos adicionales, dejá el campo vacío.</p></details>
+        <details><summary>¿El precio base financiero es el precio de venta?</summary><p>Es la referencia que obtenés con tu tarifa y los costos directos de la unidad o el encargo. Para decidir el precio de venta también podés evaluar el público, el canal y las condiciones de comercialización.</p></details>
       </section>
     </div>
   </section>
@@ -384,7 +384,7 @@
         <section class="oferta-estimacion" aria-labelledby="oferta-preview-title">
           <h3 id="oferta-preview-title">Precio base financiero</h3>
           <output id="oferta-preview" aria-labelledby="oferta-preview-title">—</output>
-          <p>Horas de trabajo × tarifa por hora con margen del Módulo 3 + materiales directos.</p>
+          <p>Horas de trabajo × tarifa por hora con margen del Módulo 3 + costos directos.</p>
           <dl id="oferta-preview-detalle"></dl>
         </section>
         <p id="oferta-error" role="alert" hidden></p>

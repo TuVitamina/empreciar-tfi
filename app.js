@@ -33,7 +33,7 @@ const pasos = [
     objetivo: "Identificar cuánto cuesta sostener tu actividad creativa y distinguir sus costos fijos de los variables.",
     conceptos: "Los costos fijos se pagan aunque ese mes no vendas, como el alquiler del taller. Los variables cambian con el volumen de trabajo, como comisiones, envíos o insumos.",
     actividad: "Clasificá cada gasto operativo por tipo, elegí o escribí una categoría y anotá su importe. Marcá los pagos anuales para prorratearlos y presioná «Sumar a la cuenta».",
-    reflexion: "¿Qué costos crecen cuando producís más? Revisá si ya cubriste tu remuneración en el módulo anterior o si algún material se cargará por unidad en el módulo 4. Contá cada importe una sola vez.",
+    reflexion: "¿Qué costos crecen cuando producís más? Revisá si ya cubriste tu remuneración en el módulo anterior o si vas a cargar algún gasto específico por unidad o encargo en el módulo 4. Contá cada importe una sola vez.",
     resultado: "Costo operativo mensual", clave: "operativos", filas: "operativos"
   },
   {
@@ -46,10 +46,10 @@ const pasos = [
   },
   {
     titulo: "Precio base financiero",
-    objetivo: "Construir un precio base financiero para cada producto o servicio a partir del valor de tu tiempo y sus materiales directos.",
-    conceptos: "La fórmula del Kit multiplica las horas de la pieza o el encargo por la tarifa con margen del módulo 3 y suma los materiales directos. Este resultado es el punto de partida para decisiones de precio que también tendrán en cuenta el público y el mercado.",
-    actividad: "Abrí «Crear producto o servicio» y revisá el cálculo antes de guardar la ficha. Si comprás insumos en cantidad, cargá el costo de la parte que usás en cada unidad o encargo.",
-    reflexion: "¿Qué cambiaría si una pieza te llevara más tiempo del que estimaste? Revisá que los materiales por unidad no estén incluidos también en tu tarifa.",
+    objetivo: "Construir un precio base financiero para cada producto o servicio a partir del valor de tu tiempo y los costos específicos de cada unidad o encargo.",
+    conceptos: "La fórmula del Kit multiplica las horas de la pieza o el encargo por la tarifa con margen del módulo 3 y suma los costos directos que todavía no cubre esa tarifa. Este resultado es el punto de partida para decisiones de precio que también tendrán en cuenta el público y el mercado.",
+    actividad: "Abrí «Crear producto o servicio» y revisá el cálculo antes de guardar la ficha. Si tenés un costo directo compartido por varias unidades iguales, dividilo por la cantidad de unidades.",
+    reflexion: "¿Qué cambiaría si una pieza te llevara más tiempo del que estimaste? Revisá si los costos directos que sumaste ya están cubiertos por tu tarifa.",
     resultado: "Precio base financiero por oferta", filas: "ofertas"
   }
 ];
@@ -160,7 +160,7 @@ const tutoriales = [
   },
   {
     titulo: "Cómo obtener tu precio base financiero",
-    descripcion: "Entendé cómo se combinan tu tiempo y tus materiales. Mirá cómo cargar un producto o servicio e interpretar su ficha antes de definir el precio de venta.",
+    descripcion: "Entendé cómo se combinan el valor de tu tiempo y los costos directos. Mirá cómo cargar un producto o servicio e interpretar su ficha antes de definir el precio de venta.",
     video: null
   }
 ];
@@ -773,7 +773,7 @@ function datosDeOferta(resultados, oferta) {
     ["Tarifa por hora con margen", importe(resultados.tarifaMargen)],
     ["Margen incluido en la tarifa", `${cantidad.format(leerNumero(datos.margen) ?? 0)} %`],
     ["Valor del tiempo", importe(oferta.trabajo)],
-    ["Materiales directos", importe(oferta.materiales)]
+    ["Costos directos", importe(oferta.materiales)]
   ];
 }
 
@@ -804,9 +804,11 @@ function abrirFichaOferta(indice = null, origen = "crear-oferta") {
   const nombre = campo("nombre", "Nombre", { requerido: true, ejemplo: "Ejemplo: Cuadernillo encuadernado a mano" });
   campo("descripcion", "Descripción (opcional)", { multilinea: true });
   campo("horas", "Horas de trabajo por unidad o encargo", { numero: true, requerido: true });
-  campo("materiales", "Materiales directos por unidad o encargo", {
-    numero: true, requerido: true, ejemplo: "Ingresá 0 si no usás materiales"
-  });
+  const costosDirectos = campo("materiales", "Costos directos por unidad o encargo (opcional)", { numero: true });
+  const ayuda = nodo("small", "Sumá solo los gastos propios de esa unidad o encargo, como materiales, viáticos o una licencia puntual. Si ya cargaste un gasto en Costos operativos, queda cubierto por tu tarifa. Si no hay gastos adicionales, dejá el campo vacío.");
+  ayuda.id = "oferta-costos-directos-ayuda";
+  costosDirectos.setAttribute("aria-describedby", ayuda.id);
+  costosDirectos.parentElement.append(ayuda);
   porId("oferta-dialog-title").textContent = indice === null ? "Crear producto o servicio" : "Editar producto o servicio";
   porId("oferta-confirmar").textContent = indice === null ? "Crear" : "Guardar cambios";
   mostrarVistaOferta();
@@ -829,8 +831,11 @@ function guardarOferta(evento) {
   };
   if (!nombre) return invalido(["nombre", "Escribí el nombre del producto o servicio."]);
   if (leerNumero(borradorOferta.horas) === null) return invalido(["horas", "Ingresá las horas de trabajo por unidad o encargo."]);
-  if (leerNumero(borradorOferta.materiales) === null) return invalido(["materiales", "Ingresá el costo de materiales. Si no hay, ingresá 0."]);
-  if (calcular(datos).tarifaMargen === null) {
+  const { tarifaMargen } = calcular(datos);
+  if (calcularOferta(borradorOferta, tarifaMargen).materiales === null) {
+    return invalido(["materiales", "Ingresá un importe válido o dejá el campo vacío."]);
+  }
+  if (tarifaMargen === null) {
     error.textContent = "Completá la tarifa por hora con margen del Módulo 3 para guardar el precio base.";
     error.hidden = false;
     return;

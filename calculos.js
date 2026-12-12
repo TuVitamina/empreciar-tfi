@@ -38,7 +38,7 @@ function agruparCostos(registros, atributo) {
 
 function calcularOferta(oferta, tarifaMargen) {
   const horas = leerNumero(oferta.horas);
-  const materiales = leerNumero(oferta.materiales);
+  const materiales = leerNumero(String(oferta.materiales ?? "").trim() || "0");
   const trabajo = tarifaMargen !== null && horas !== null ? tarifaMargen * horas : null;
   const precio = trabajo !== null && materiales !== null ? trabajo + materiales : null;
   return { ...oferta, trabajo, materiales, precio };
