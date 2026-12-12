@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <title>empreciar® · Precio base</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=imprimir-recorrido">
+<link rel="stylesheet" href="style.css?v=identidad-pdf">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
 <script defer src="auth.js?v=imprimir-recorrido"></script>
@@ -321,6 +322,13 @@
     </aside>
   </div>
   <section id="summary" class="panel" aria-labelledby="summary-title" hidden>
+    <div class="print-branding" hidden>
+      <div class="brand">
+        <p class="brand-wordmark"><span class="brand-em">em</span>preciar<sup>®</sup></p>
+        <p class="brand-caption">Calculadora creativa para la sostenibilidad.</p>
+      </div>
+      <img src="%C3%ADconos%20marca%20h-40.png" alt="TuVitamina®">
+    </div>
     <h2 id="summary-title" tabindex="-1">Tu recorrido completo</h2>
     <p>Período del recorrido <time id="summary-date"></time> · Moneda <span id="summary-currency"></span></p>
     <dl id="summary-values"></dl><div id="summary-cards" class="cards"></div>
