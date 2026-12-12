@@ -424,7 +424,9 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 .module-actions button::after { content: "Ver mi recorrido"; visibility: hidden; }
 .filtros-ofertas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-top: .8rem; }
 .filtros-ofertas button { min-inline-size: 0; overflow-wrap: anywhere; }
-.acciones-oferta { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+.acciones-oferta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-top: .8rem; }
+.acciones-oferta button { inline-size: min(100%, 6.5rem); overflow-wrap: anywhere; }
+.acciones-oferta button:last-child { justify-self: end; }
 .filtros-ofertas button[aria-pressed="true"] { background: var(--accent); color: var(--on-brand); border-color: #d49b60; }
 #catalogo-vacio { font-size: .87rem; }
 #catalogo-tarjetas, #summary-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
