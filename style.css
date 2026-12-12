@@ -229,7 +229,14 @@ details p { font-size: .9rem; }
 .account-actions button { font-size: .85rem; }
 .account-actions button:is(:hover, :focus-visible) { color: var(--accent); }
 #account-sign-out-status { font-size: .82rem; }
-#account-sign-out-status:empty { display: none; }
+#account-sign-out-status:empty, #account-settings-status:empty { display: none; }
+.account-management { width: 100%; }
+.account-settings { display: grid; gap: .85rem; margin: .75rem 0 .55rem; }
+.account-settings > button { justify-self: start; }
+.account-settings p { font-size: .82rem; }
+.account-period { min-width: 0; display: grid; gap: .4rem; border: 0; padding: 0; }
+.account-period legend { font-weight: 700; }
+.account-period-fields { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(5rem, 1fr); gap: .55rem; }
 @media (max-width: 950px) {
   .profile-layout { grid-template-columns: minmax(0, 1fr); }
 }
@@ -445,6 +452,8 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
   .imprimir-recorrido > main.wrap > :not(#course-page),
   .imprimir-recorrido #course-page > :not(#summary),
   .imprimir-recorrido #summary button { display: none !important; }
+  .imprimir-recorrido #course-page,
+  .imprimir-recorrido #summary { display: block !important; }
   .imprimir-recorrido > main.wrap { width: 100%; margin: 0; }
   .imprimir-recorrido #course-page { padding: 0; min-height: 0; }
   .imprimir-recorrido #summary h2 { break-after: avoid; }

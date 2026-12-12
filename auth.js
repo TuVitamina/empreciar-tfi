@@ -104,7 +104,7 @@
       botonesSalida.forEach(boton => { boton.disabled = false; });
     });
 
-    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=gestionar-cuenta");
+    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=preferencias-recorrido");
     if (!aplicacion.dataset.userId) return;
     iniciarPerfil(cliente.auth, user);
     iniciarOpiniones(cliente.auth, user);

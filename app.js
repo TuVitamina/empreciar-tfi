@@ -75,11 +75,24 @@ const caso = () => ({
 });
 
 const porId = id => document.getElementById(id);
-const moneda = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS" });
+const hoy = new Date();
+let preferencias = { moneda: "ARS", mes: hoy.getMonth() + 1, anio: hoy.getFullYear() };
+const formateadores = new Map();
 const cantidad = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
-const importe = valor => valor === null ? "—" : moneda.format(valor);
+const nombreMes = new Intl.DateTimeFormat("es-AR", { month: "long", timeZone: "UTC" });
+const monedaActiva = () => enCasoDePractica ? "ARS" : preferencias.moneda;
 let datos = inicial();
 let enCasoDePractica = false;
+let resumenGenerado = false;
+
+function importe(valor) {
+  if (valor === null) return "—";
+  const moneda = monedaActiva();
+  if (!formateadores.has(moneda)) {
+    formateadores.set(moneda, new Intl.NumberFormat("es-AR", { style: "currency", currency: moneda }));
+  }
+  return formateadores.get(moneda).format(valor);
+}
 const gastos = {
   vida: {
     nombre: "Gasto personal", titulo: "Distribución de tu costo de vida",
@@ -265,7 +278,57 @@ function mostrarVideo(seccion, contenido, nivel) {
   contenedor.replaceChildren(texto, espacio);
 }
 
+function iniciarPreferencias(auth, usuario) {
+  const clave = "preferencias_empreciar";
+  const guardadas = usuario.user_metadata?.[clave];
+  const formulario = porId("account-settings");
+  const moneda = porId("account-currency");
+  const mes = porId("account-month");
+  const anio = porId("account-year");
+  const estado = porId("account-settings-status");
+  const boton = formulario.querySelector("button");
+  const monedas = new Set([...moneda.options].map(opcion => opcion.value));
+
+  if (monedas.has(guardadas?.moneda)) preferencias.moneda = guardadas.moneda;
+  if (Number.isInteger(guardadas?.mes) && guardadas.mes >= 1 && guardadas.mes <= 12) {
+    preferencias.mes = guardadas.mes;
+  }
+  if (Number.isInteger(guardadas?.anio) && guardadas.anio >= 1900 && guardadas.anio <= 9999) {
+    preferencias.anio = guardadas.anio;
+  }
+  for (let indice = 0; indice < 12; indice++) {
+    const opcion = nodo("option", nombreMes.format(new Date(Date.UTC(2000, indice, 1))));
+    opcion.value = String(indice + 1);
+    mes.append(opcion);
+  }
+  moneda.value = preferencias.moneda;
+  mes.value = String(preferencias.mes);
+  anio.value = String(preferencias.anio);
+  mostrar(actual, false);
+
+  formulario.addEventListener("input", () => { estado.textContent = ""; });
+  formulario.addEventListener("submit", async evento => {
+    evento.preventDefault();
+    if (boton.disabled) return;
+    const nuevas = { moneda: moneda.value, mes: Number(mes.value), anio: anio.valueAsNumber };
+    boton.disabled = true;
+    estado.textContent = "Guardando…";
+    try {
+      const { error } = await auth.updateUser({ data: { [clave]: nuevas } });
+      if (error) throw error;
+      preferencias = nuevas;
+      actualizar();
+      estado.textContent = "Preferencias guardadas.";
+    } catch {
+      estado.textContent = "No pudimos guardar las preferencias. Volvé a intentarlo.";
+    } finally {
+      boton.disabled = false;
+    }
+  });
+}
+
 export function iniciarPerfil(auth, usuario) {
+  iniciarPreferencias(auth, usuario);
   const claveLocal = `empreciar-perfil-v1:${usuario.id}`;
   const claveOmitido = `${claveLocal}:omitido`;
   const claveRemota = "perfil_empreciar";
@@ -557,7 +620,7 @@ function mostrarFormularioGastos(host, grupo) {
   });
   campo("descripcion", "Descripción");
   campo("fecha", "Fecha (opcional)", { tipo: "date" });
-  const monto = campo("importe", "Importe ($)", { numero: true, requerido: true });
+  const monto = campo("importe", "Importe", { numero: true, requerido: true });
   campo("frecuencia", "Frecuencia del importe", { valores: config.frecuencias });
   const sumar = nodo("button", "Sumar a la cuenta", "sumar-gasto");
   sumar.type = "button";
@@ -678,7 +741,7 @@ function mostrarDistribucion() {
   const aviso = porId("cost-chart-empty");
   imagen.hidden = positivos.length === 0;
   aviso.hidden = positivos.length > 0;
-  aviso.textContent = segmentos.length ? "La cuenta suma $0. El gráfico aparece cuando sumás un importe mayor que cero." : "Sumá un gasto a la cuenta para ver cómo se distribuyen tus costos.";
+  aviso.textContent = segmentos.length ? `La cuenta suma ${importe(0)}. El gráfico aparece cuando sumás un importe mayor que cero.` : "Sumá un gasto a la cuenta para ver cómo se distribuyen tus costos.";
   let inicio = 0;
   const capas = [];
   const filas = segmentos.map((segmento, indice) => {
@@ -742,7 +805,7 @@ function abrirFichaOferta(indice = null, origen = "crear-oferta") {
   const nombre = campo("nombre", "Nombre", { requerido: true, ejemplo: "Ejemplo: Cuadernillo encuadernado a mano" });
   campo("descripcion", "Descripción (opcional)", { multilinea: true });
   campo("horas", "Horas de trabajo por unidad o encargo", { numero: true, requerido: true });
-  campo("materiales", "Materiales directos por unidad o encargo ($)", {
+  campo("materiales", "Materiales directos por unidad o encargo", {
     numero: true, requerido: true, ejemplo: "Ingresá 0 si no usás materiales"
   });
   porId("oferta-dialog-title").textContent = indice === null ? "Crear producto o servicio" : "Editar producto o servicio";
@@ -1007,27 +1070,37 @@ porId("step-form").addEventListener("submit", evento => {
     mostrar(actual + 1);
     return;
   }
-  const hoy = new Date();
-  const fecha = porId("summary-date");
-  fecha.dateTime = [hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate()]
-    .map(valor => String(valor).padStart(2, "0")).join("-");
-  fecha.textContent = hoy.toLocaleDateString("es-AR", { dateStyle: "long" });
-  llenarLista(porId("summary-values"), [
-    ["Costo de vida mensual", importe(r.vida)], ["Costos operativos mensuales", importe(r.operativos)],
-    ["Tarifa mínima por hora", importe(r.tarifa)], ["Tarifa por hora con margen", importe(r.tarifaMargen)]
-  ]);
-  mostrarTarjetas(porId("summary-cards"), r);
+  resumenGenerado = true;
+  mostrarResumen(r);
   porId("workspace").hidden = true;
   porId("summary").hidden = false;
   actualizar();
   porId("summary-title").focus();
 });
 
+function mostrarResumen(r) {
+  const { mes, anio } = preferencias;
+  const fecha = porId("summary-date");
+  fecha.dateTime = `${anio}-${String(mes).padStart(2, "0")}`;
+  fecha.textContent = `${nombreMes.format(new Date(Date.UTC(anio, mes - 1, 1)))} de ${anio}`;
+  porId("summary-currency").textContent = monedaActiva();
+  llenarLista(porId("summary-values"), [
+    ["Costo de vida mensual", importe(r.vida)], ["Costos operativos mensuales", importe(r.operativos)],
+    ["Tarifa mínima por hora", importe(r.tarifa)], ["Tarifa por hora con margen", importe(r.tarifaMargen)]
+  ]);
+  mostrarTarjetas(porId("summary-cards"), r);
+}
+
 porId("back").addEventListener("click", () => mostrar(actual - 1));
 porId("review").addEventListener("click", () => mostrar(actual));
-porId("download-summary").addEventListener("click", () => {
+function imprimirRecorrido() {
+  if (!resumenGenerado || pasos.some((_, indice) => !aprobados.has(indice) || primerError(indice))) {
+    porId("print-dialog").showModal();
+    return;
+  }
+  mostrarResumen(calcular(datos));
   const titulo = document.title;
-  const periodo = porId("summary-date").dateTime.slice(0, 7);
+  const periodo = porId("summary-date").dateTime;
   document.title = `empreciar-mi-recorrido-${periodo}`;
   document.body.classList.add("imprimir-recorrido");
   window.addEventListener("afterprint", () => {
@@ -1035,7 +1108,10 @@ porId("download-summary").addEventListener("click", () => {
     document.title = titulo;
   }, { once: true });
   window.print();
-});
+}
+porId("download-summary").addEventListener("click", imprimirRecorrido);
+porId("account-print").addEventListener("click", imprimirRecorrido);
+
 const dialogoEjemplo = porId("example-dialog");
 porId("example").addEventListener("click", () => {
   dialogoEjemplo.returnValue = "";
@@ -1049,6 +1125,7 @@ dialogoEjemplo.addEventListener("close", () => {
   ediciones.vida = nuevaEdicion("vida");
   ediciones.operativos = nuevaEdicion("operativos");
   aprobados.clear();
+  resumenGenerado = false;
   completos = pasos.length;
   mostrar(0);
   porId("notice").textContent = "Caso de práctica cargado.";
@@ -1066,6 +1143,7 @@ dialogoReinicio.addEventListener("close", () => {
   ediciones.vida = nuevaEdicion("vida");
   ediciones.operativos = nuevaEdicion("operativos");
   aprobados.clear();
+  resumenGenerado = false;
   completos = 0;
   mostrar(0);
   porId("notice").textContent = "Se borraron los datos del recorrido.";

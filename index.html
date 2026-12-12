@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=gestionar-cuenta">
+<link rel="stylesheet" href="style.css?v=preferencias-recorrido">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=gestionar-cuenta"></script>
+<script defer src="auth.js?v=preferencias-recorrido"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -157,10 +157,44 @@
         <div class="account-actions">
           <details class="account-management">
             <summary class="button-link secondary">Administrar mi cuenta</summary>
-            <div class="account-actions">
-              <button type="button" class="secondary" id="account-edit-profile">Editar datos del perfil</button>
-            </div>
+            <form class="account-settings" id="account-settings">
+              <div class="field">
+                <label for="account-currency">Moneda</label>
+                <select id="account-currency" aria-describedby="account-currency-help">
+                  <option value="ARS">Peso argentino (ARS)</option>
+                  <option value="USD">Dólar estadounidense (USD)</option>
+                  <option value="EUR">Euro (EUR)</option>
+                  <option value="BOB">Boliviano (BOB)</option>
+                  <option value="BRL">Real brasileño (BRL)</option>
+                  <option value="CLP">Peso chileno (CLP)</option>
+                  <option value="COP">Peso colombiano (COP)</option>
+                  <option value="MXN">Peso mexicano (MXN)</option>
+                  <option value="PEN">Sol peruano (PEN)</option>
+                  <option value="PYG">Guaraní paraguayo (PYG)</option>
+                  <option value="UYU">Peso uruguayo (UYU)</option>
+                </select>
+                <p id="account-currency-help">Al cambiar la moneda, los importes conservan su valor numérico. El caso de práctica usa pesos argentinos.</p>
+              </div>
+              <fieldset class="account-period" aria-describedby="account-period-help">
+                <legend>Período del recorrido</legend>
+                <div class="account-period-fields">
+                  <div class="field">
+                    <label for="account-month">Mes</label>
+                    <select id="account-month" required></select>
+                  </div>
+                  <div class="field">
+                    <label for="account-year">Año</label>
+                    <input id="account-year" type="number" min="1900" max="9999" step="1" inputmode="numeric" required>
+                  </div>
+                </div>
+                <p id="account-period-help">El mes y el año aparecen en el resumen y en la impresión.</p>
+              </fieldset>
+              <button type="submit">Guardar preferencias</button>
+              <p id="account-settings-status" role="status"></p>
+            </form>
+            <button type="button" class="secondary" id="account-print" aria-haspopup="dialog">Imprimir recorrido</button>
           </details>
+          <button type="button" class="secondary" id="account-edit-profile">Editar datos del perfil</button>
           <a class="button-link secondary" href="#soporte/datos-guardados">Qué datos se guardan</a>
           <button type="button" class="secondary" data-sign-out-status="account-sign-out-status" aria-haspopup="dialog">Cerrar sesión</button>
         </div>
@@ -176,8 +210,8 @@
         <details><summary>¿La versión gratuita tiene límites?</summary><p>Esta versión de prueba incluye cuatro módulos gratuitos: Costo de vida, Costos operativos, Tarifa mínima por hora y Precio base financiero. Podés completar los cuatro con tus datos o con el caso de ejemplo.</p></details>
         <details><summary>¿Cómo practico con datos ficticios?</summary><p>Entrá al Módulo 1 y elegí <strong>Cargar ejemplo</strong>. Se completan los datos de un cuadernillo encuadernado a mano para que puedas recorrer los cuatro módulos.</p></details>
         <details><summary>¿Cómo actualizo mis datos si cambian mis costos?</summary><p>Volvé al módulo desde el menú o con <strong>Atrás</strong> y actualizá los datos durante la sesión. Los resultados se recalculan a partir de los cambios. Revisá tus costos cada tres meses o cuando cambie un importe importante.</p></details>
-        <details><summary>¿Puedo exportar mis cálculos?</summary><p>Sí. Al completar el cuarto módulo, elegí <strong>Ver mi recorrido</strong> y luego <strong>Descargar mi recorrido</strong>. En la vista de impresión del navegador, elegí <strong>Guardar como PDF</strong>. El PDF incluye el resumen con tus totales, tarifas y fichas de productos y servicios.</p></details>
-        <details id="faq-datos-guardados"><summary>¿Qué se guarda?</summary><p>Si completás el perfil, el nombre o alias y las actividades se guardan asociados a tu cuenta. Podés editarlos o borrarlos desde Tu perfil. Si enviás una devolución, la calificación y el comentario también quedan asociados a tu cuenta. Los importes, las notas y el progreso del ejercicio se reinician al cerrar o recargar la app.</p></details>
+        <details><summary>¿Puedo exportar mis cálculos?</summary><p>Sí. Al completar el cuarto módulo, elegí <strong>Ver mi recorrido</strong> y luego <strong>Descargar mi recorrido</strong>. También podés usar <strong>Imprimir recorrido</strong> desde Tu perfil, en Administrar mi cuenta. En la vista de impresión del navegador, elegí <strong>Guardar como PDF</strong>. El PDF incluye el resumen con tus totales, tarifas y fichas de productos y servicios.</p></details>
+        <details id="faq-datos-guardados"><summary>¿Qué se guarda?</summary><p>Si completás el perfil, el nombre o alias y las actividades se guardan asociados a tu cuenta. Podés editarlos o borrarlos desde Tu perfil. La moneda y el período que guardes en Administrar mi cuenta también quedan asociados a tu cuenta. Si enviás una devolución, la calificación y el comentario también quedan asociados a tu cuenta. Los importes, las notas y el progreso del ejercicio se reinician al cerrar o recargar la app.</p></details>
       </section>
       <section class="panel"><h2>Cómo interpretar los cálculos</h2>
         <details><summary>¿Dónde registro un gasto anual?</summary><p>Cargá el importe total en el módulo que corresponda y elegí <strong>anual</strong>. La app lo divide por 12 para calcular cuánto representa por mes.</p></details>
@@ -290,13 +324,22 @@
   </div>
   <section id="summary" class="panel" aria-labelledby="summary-title" hidden>
     <h2 id="summary-title" tabindex="-1">Tu recorrido completo</h2>
-    <p>Fecha del recorrido <time id="summary-date"></time></p>
+    <p>Período del recorrido <time id="summary-date"></time> · Moneda <span id="summary-currency"></span></p>
     <dl id="summary-values"></dl><div id="summary-cards" class="cards"></div>
     <p>Si tuvieras menos horas facturables al mes y los mismos costos, ¿qué cambiaría en tu precio base y por qué?</p>
     <p>Revisá este recorrido periódicamente y cuando cambien tus costos, tus horas facturables o tus precios. Así podés verificar si tus precios siguen cubriendo lo que necesitás para sostener tu negocio creativo.</p>
     <button type="button" id="review" class="secondary">Revisar mis datos</button>
     <button type="button" id="download-summary">Descargar mi recorrido</button>
   </section>
+    <dialog id="print-dialog" class="dialog-panel" aria-labelledby="print-dialog-title" aria-describedby="print-dialog-description">
+      <form method="dialog">
+        <h2 id="print-dialog-title">Completá tu recorrido</h2>
+        <p id="print-dialog-description">Completá los módulos del 1 al 4 y elegí «Ver mi recorrido» para poder imprimirlo.</p>
+        <div class="actions">
+          <button type="submit" class="secondary" autofocus>Entendido</button>
+        </div>
+      </form>
+    </dialog>
     <dialog id="example-dialog" class="dialog-panel" aria-labelledby="example-dialog-title" aria-describedby="example-dialog-description">
       <form method="dialog">
         <h2 id="example-dialog-title">Cargar caso de práctica</h2>
