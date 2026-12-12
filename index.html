@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=acciones-tu-cuenta">
+<link rel="stylesheet" href="style.css?v=imprimir-recorrido">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=acciones-tu-cuenta"></script>
+<script defer src="auth.js?v=imprimir-recorrido"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -193,7 +193,6 @@
               <p id="account-settings-status" role="status"></p>
             </form>
           </details>
-          <a class="button-link secondary" href="#soporte/datos-guardados">Qué datos se guardan</a>
           <button type="button" class="secondary" id="account-print" aria-haspopup="dialog">Imprimir recorrido</button>
           <button type="button" class="secondary" data-sign-out-status="account-sign-out-status" aria-haspopup="dialog">Cerrar sesión</button>
         </div>
@@ -330,15 +329,6 @@
     <button type="button" id="review" class="secondary">Revisar mis datos</button>
     <button type="button" id="download-summary">Descargar mi recorrido</button>
   </section>
-    <dialog id="print-dialog" class="dialog-panel" aria-labelledby="print-dialog-title" aria-describedby="print-dialog-description">
-      <form method="dialog">
-        <h2 id="print-dialog-title">Completá tu recorrido</h2>
-        <p id="print-dialog-description">Completá los módulos del 1 al 4 y elegí «Ver mi recorrido» para poder imprimirlo.</p>
-        <div class="actions">
-          <button type="submit" class="secondary" autofocus>Entendido</button>
-        </div>
-      </form>
-    </dialog>
     <dialog id="example-dialog" class="dialog-panel" aria-labelledby="example-dialog-title" aria-describedby="example-dialog-description">
       <form method="dialog">
         <h2 id="example-dialog-title">Cargar caso de práctica</h2>
@@ -398,6 +388,16 @@
     </dialog>
     <p class="privacy-note">Importes en pesos argentinos. Usá cifras ficticias para la prueba. Los datos del ejercicio se borran al recargar o cerrar.</p>
   </div>
+  <dialog id="print-dialog" class="dialog-panel" aria-labelledby="print-dialog-title" aria-describedby="print-dialog-description">
+    <form method="dialog">
+      <h2 id="print-dialog-title">Imprimir recorrido</h2>
+      <p id="print-dialog-description">Iniciá tu recorrido en el Módulo 1, Costo de vida. Cuando completes los cuatro módulos y elijas «Ver mi recorrido», vas a poder imprimirlo.</p>
+      <div class="actions">
+        <button type="submit" class="secondary" value="cancelar" autofocus>Cancelar</button>
+        <button type="submit" value="comenzar">Ir al Módulo 1</button>
+      </div>
+    </form>
+  </dialog>
   <footer class="site-footer">
     <div class="footer-links"><a href="https://tuvitamina.work/" target="_blank" rel="noopener noreferrer">Web</a><a href="https://www.instagram.com/tuvitamina/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://ar.linkedin.com/in/jimena-caballero-di" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
     <div class="footer-copyright">Jimena Caballero® | TuVitamina®<br>© 2026 | Todos los derechos reservados</div>

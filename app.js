@@ -1070,12 +1070,16 @@ porId("step-form").addEventListener("submit", evento => {
     return;
   }
   resumenGenerado = true;
+  presentarResumen(r);
+});
+
+function presentarResumen(r) {
   mostrarResumen(r);
   porId("workspace").hidden = true;
   porId("summary").hidden = false;
   actualizar();
   porId("summary-title").focus();
-});
+}
 
 function mostrarResumen(r) {
   const { mes, anio } = preferencias;
@@ -1092,12 +1096,27 @@ function mostrarResumen(r) {
 
 porId("back").addEventListener("click", () => mostrar(actual - 1));
 porId("review").addEventListener("click", () => mostrar(actual));
+const dialogoImpresion = porId("print-dialog");
+dialogoImpresion.addEventListener("close", () => {
+  if (dialogoImpresion.returnValue === "comenzar") abrirModulo(0);
+});
+
 function imprimirRecorrido() {
   if (!resumenGenerado || pasos.some((_, indice) => !aprobados.has(indice) || primerError(indice))) {
-    porId("print-dialog").showModal();
+    dialogoImpresion.returnValue = "";
+    dialogoImpresion.showModal();
     return;
   }
-  mostrarResumen(calcular(datos));
+
+  const resultados = calcular(datos);
+  if (enPagina !== "modulos") {
+    history.pushState(null, "", "#modulos");
+    mostrarPagina("modulos", false);
+    presentarResumen(resultados);
+  } else {
+    mostrarResumen(resultados);
+  }
+
   const titulo = document.title;
   const periodo = porId("summary-date").dateTime;
   document.title = `empreciar-mi-recorrido-${periodo}`;
