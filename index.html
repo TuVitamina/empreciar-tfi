@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=identidad-pdf">
+<link rel="stylesheet" href="style.css?v=fichas-producto-servicio">
 <script defer src="calculos.js?v=costos-directos"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=margen-por-hora"></script>
+<script defer src="auth.js?v=fichas-producto-servicio"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -270,7 +270,10 @@
       </section>
       <h3>Actividad</h3><p id="activity"></p>
       <form id="step-form" novalidate>
-        <button type="button" id="crear-oferta" aria-haspopup="dialog" hidden>Crear producto o servicio</button>
+        <div id="crear-ofertas" role="group" aria-label="Crear fichas" hidden>
+          <button type="button" id="crear-producto" aria-haspopup="dialog">Crear producto</button>
+          <button type="button" id="crear-servicio" aria-haspopup="dialog">Crear servicio</button>
+        </div>
         <div id="fields" class="fields"></div>
         <section id="tarifa-referencias" class="tarifa-referencias" aria-labelledby="tarifa-referencias-title" hidden>
           <h3 id="tarifa-referencias-title">Referencias para usar tu tarifa</h3>
@@ -379,7 +382,7 @@
     </dialog>
     <dialog id="oferta-dialog" class="dialog-panel" aria-labelledby="oferta-dialog-title">
       <form id="oferta-form" novalidate>
-        <h2 id="oferta-dialog-title">Crear producto o servicio</h2>
+        <h2 id="oferta-dialog-title"></h2>
         <div id="oferta-campos" class="fields"></div>
         <section class="oferta-estimacion" aria-labelledby="oferta-preview-title">
           <h3 id="oferta-preview-title">Precio base financiero</h3>

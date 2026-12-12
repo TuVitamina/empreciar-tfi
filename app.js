@@ -48,7 +48,7 @@ const pasos = [
     titulo: "Precio base financiero",
     objetivo: "Construir un precio base financiero para cada producto o servicio a partir del valor de tu tiempo y los costos específicos de cada unidad o encargo.",
     conceptos: "Multiplicá las horas de la pieza o el encargo por la tarifa por hora con margen del Módulo 3 y sumá los costos directos que todavía no cubre esa tarifa. Así obtenés el precio base financiero. El margen de ganancia sobre el precio base del producto o servicio se trabaja en módulos posteriores.",
-    actividad: "Abrí «Crear producto o servicio» y revisá el cálculo antes de guardar la ficha. Si tenés un costo directo compartido por varias unidades iguales, dividilo por la cantidad de unidades.",
+    actividad: "Elegí «Crear producto» o «Crear servicio» y revisá el cálculo antes de guardar la ficha. Si un costo de producción corresponde a varias unidades iguales, dividilo por la cantidad de unidades.",
     reflexion: "¿Qué cambiaría si una pieza te llevara más tiempo del que estimaste? Revisá si los costos directos que sumaste ya están cubiertos por tu tarifa.",
     resultado: "Precio base financiero por oferta", filas: "ofertas"
   }
@@ -118,7 +118,26 @@ let completos = 0;
 let filtroOferta = "Producto";
 let borradorOferta = null;
 let indiceOferta = null;
-let focoCatalogo = "crear-oferta";
+let focoCatalogo = "crear-producto";
+
+const fichasOferta = {
+  Producto: {
+    boton: "crear-producto",
+    nombreEjemplo: "Ejemplo: Cuadernillo encuadernado a mano",
+    descripcionEjemplo: "Ejemplo: Cuadernillo A5 de 48 páginas con tapa de cartón",
+    horas: "Horas de trabajo por unidad",
+    costos: "Materiales y otros costos directos por unidad",
+    ayuda: "Sumá lo que usás para una sola unidad, como papel, insumos o embalaje individual."
+  },
+  Servicio: {
+    boton: "crear-servicio",
+    nombreEjemplo: "Ejemplo: Sesión de fotografía de producto",
+    descripcionEjemplo: "Ejemplo: Una sesión de dos horas y entrega de diez fotos editadas",
+    horas: "Horas de trabajo por encargo",
+    costos: "Gastos específicos del servicio",
+    ayuda: "Sumá solo los gastos propios de este encargo, como un traslado, el alquiler de un equipo o una licencia puntual."
+  }
+};
 
 const paginas = {
   inicio: ["home-page", "home-title"],
@@ -773,7 +792,7 @@ function datosDeOferta(resultados, oferta) {
     ["Tarifa por hora con margen", importe(resultados.tarifaMargen)],
     ["Margen incluido en la tarifa por hora", `${cantidad.format(leerNumero(datos.margen) ?? 0)} %`],
     ["Valor del tiempo", importe(oferta.trabajo)],
-    ["Costos directos", importe(oferta.materiales)]
+    [fichasOferta[oferta.tipo].costos, importe(oferta.materiales)]
   ];
 }
 
@@ -785,32 +804,34 @@ function mostrarVistaOferta() {
   porId("oferta-preview").textContent = importe(oferta.precio);
   llenarLista(porId("oferta-preview-detalle"), [
     ["Tarifa con margen del Módulo 3", importe(resultados.tarifaMargen)],
-    ["Valor del tiempo", importe(oferta.trabajo)]
+    ["Valor del tiempo", importe(oferta.trabajo)],
+    [fichasOferta[oferta.tipo].costos, importe(oferta.materiales)]
   ]);
 }
 
-function abrirFichaOferta(indice = null, origen = "crear-oferta") {
+function abrirFichaOferta(tipo, indice = null) {
+  const ficha = fichasOferta[tipo];
   indiceOferta = indice;
-  focoCatalogo = origen;
+  focoCatalogo = indice === null ? ficha.boton : `editar-oferta-${indice}`;
   borradorOferta = indice === null
-    ? { tipo: filtroOferta, nombre: "", descripcion: "", horas: "", materiales: "" }
+    ? { tipo, nombre: "", descripcion: "", horas: "", materiales: "" }
     : { ...datos.ofertas[indice] };
   const campos = porId("oferta-campos");
   campos.replaceChildren();
   const campo = (clave, etiqueta, opciones) => crearCampo(campos, borradorOferta, clave, etiqueta, {
     ...opciones, soloBorrador: true, alCambiar: mostrarVistaOferta
   });
-  campo("tipo", "Tipo", { valores: ["Producto", "Servicio"] });
-  const nombre = campo("nombre", "Nombre", { requerido: true, ejemplo: "Ejemplo: Cuadernillo encuadernado a mano" });
-  campo("descripcion", "Descripción (opcional)", { multilinea: true });
-  campo("horas", "Horas de trabajo por unidad o encargo", { numero: true, requerido: true });
-  const costosDirectos = campo("materiales", "Costos directos por unidad o encargo (opcional)", { numero: true });
-  const ayuda = nodo("small", "Sumá solo los gastos propios de esa unidad o encargo, como materiales, viáticos o una licencia puntual. Si ya cargaste un gasto en Costos operativos, queda cubierto por tu tarifa. Si no hay gastos adicionales, dejá el campo vacío.");
+  const nombre = campo("nombre", "Nombre", { requerido: true, ejemplo: ficha.nombreEjemplo });
+  campo("descripcion", "Descripción (opcional)", { multilinea: true, ejemplo: ficha.descripcionEjemplo });
+  campo("horas", ficha.horas, { numero: true, requerido: true });
+  const costosDirectos = campo("materiales", `${ficha.costos} (opcional)`, { numero: true });
+  const ayuda = nodo("small", `${ficha.ayuda} Si el gasto ya está en Costos operativos, queda cubierto por tu tarifa. Si no tenés gastos adicionales, dejá el campo vacío.`);
   ayuda.id = "oferta-costos-directos-ayuda";
   costosDirectos.setAttribute("aria-describedby", ayuda.id);
   costosDirectos.parentElement.append(ayuda);
-  porId("oferta-dialog-title").textContent = indice === null ? "Crear producto o servicio" : "Editar producto o servicio";
-  porId("oferta-confirmar").textContent = indice === null ? "Crear" : "Guardar cambios";
+  const accion = `Crear ${tipo.toLowerCase()}`;
+  porId("oferta-dialog-title").textContent = indice === null ? accion : `Editar ${tipo.toLowerCase()}`;
+  porId("oferta-confirmar").textContent = indice === null ? accion : "Guardar cambios";
   mostrarVistaOferta();
   porId("oferta-dialog").showModal();
   nombre.focus();
@@ -829,8 +850,10 @@ function guardarOferta(evento) {
     campo.setAttribute("aria-invalid", "true");
     campo.focus();
   };
-  if (!nombre) return invalido(["nombre", "Escribí el nombre del producto o servicio."]);
-  if (leerNumero(borradorOferta.horas) === null) return invalido(["horas", "Ingresá las horas de trabajo por unidad o encargo."]);
+  const tipo = borradorOferta.tipo;
+  const ficha = fichasOferta[tipo];
+  if (!nombre) return invalido(["nombre", `Escribí el nombre del ${tipo.toLowerCase()}.`]);
+  if (leerNumero(borradorOferta.horas) === null) return invalido(["horas", `Ingresá las ${ficha.horas.toLowerCase()}.`]);
   const { tarifaMargen } = calcular(datos);
   if (calcularOferta(borradorOferta, tarifaMargen).materiales === null) {
     return invalido(["materiales", "Ingresá un importe válido o dejá el campo vacío."]);
@@ -843,7 +866,7 @@ function guardarOferta(evento) {
   const oferta = { ...borradorOferta, nombre, descripcion: borradorOferta.descripcion.trim() };
   if (indiceOferta === null) datos.ofertas.push(oferta);
   else datos.ofertas[indiceOferta] = oferta;
-  focoCatalogo = indiceOferta === null ? "crear-oferta" : `editar-oferta-${indiceOferta}`;
+  focoCatalogo = indiceOferta === null ? ficha.boton : `editar-oferta-${indiceOferta}`;
   filtroOferta = oferta.tipo;
   porId("oferta-dialog").close();
   actualizar();
@@ -861,7 +884,7 @@ dialogoEliminarOferta.addEventListener("close", () => {
   if (indice === -1) return;
   datos.ofertas.splice(indice, 1);
   actualizar();
-  porId("crear-oferta").focus();
+  porId(fichasOferta[oferta.tipo].boton).focus();
   porId("notice").textContent = `${oferta.nombre} se eliminó del catálogo.`;
 });
 
@@ -884,7 +907,7 @@ function mostrarTarjetas(elemento, resultados, editable = false) {
       editar.type = "button";
       editar.id = `editar-oferta-${indice}`;
       editar.setAttribute("aria-label", `Editar ${oferta.nombre}`);
-      editar.addEventListener("click", () => abrirFichaOferta(indice, editar.id));
+      editar.addEventListener("click", () => abrirFichaOferta(oferta.tipo, indice));
       const eliminar = nodo("button", "Eliminar", "secondary");
       eliminar.type = "button";
       eliminar.setAttribute("aria-label", `Eliminar ${oferta.nombre}`);
@@ -917,13 +940,15 @@ function mostrarCatalogo(resultados) {
   mostrarTarjetas(porId("catalogo-tarjetas"), resultados, true);
 }
 
-porId("crear-oferta").addEventListener("click", () => abrirFichaOferta());
+for (const [tipo, ficha] of Object.entries(fichasOferta)) {
+  porId(ficha.boton).addEventListener("click", () => abrirFichaOferta(tipo));
+}
 porId("oferta-form").addEventListener("submit", guardarOferta);
 porId("oferta-cancelar").addEventListener("click", () => porId("oferta-dialog").close());
 porId("oferta-dialog").addEventListener("close", () => {
   borradorOferta = null;
   indiceOferta = null;
-  (porId(focoCatalogo) ?? porId("crear-oferta")).focus();
+  (porId(focoCatalogo) ?? porId(fichasOferta[filtroOferta].boton)).focus();
 });
 porId("filtro-productos").addEventListener("click", () => {
   filtroOferta = "Producto";
@@ -940,7 +965,7 @@ function primerError(indice) {
     return datos[paso.filas].length ? null : ["campo-gasto-categoria", "Sumá al menos un gasto a la cuenta para continuar."];
   }
   if (paso.filas === "ofertas") {
-    return datos.ofertas.length ? null : ["crear-oferta", "Creá al menos un producto o servicio para ver tu recorrido completo."];
+    return datos.ofertas.length ? null : [fichasOferta[filtroOferta].boton, "Creá al menos un producto o servicio para ver tu recorrido completo."];
   } else {
     const horas = leerNumero(datos.horasDia);
     const dias = leerNumero(datos.dias);
@@ -1017,7 +1042,7 @@ function mostrar(indice, enfocar = true) {
   porId("result-title").textContent = paso.resultado;
   const verCatalogo = indice === 3;
   porId("module-result").hidden = verCatalogo;
-  porId("crear-oferta").hidden = !verCatalogo;
+  porId("crear-ofertas").hidden = !verCatalogo;
   porId("catalogo-ofertas").hidden = !verCatalogo;
   for (const id of ["tarifa-guia", "tarifa-referencias", "tarifa-con-margen"]) {
     porId(id).hidden = indice !== 2;
@@ -1064,7 +1089,7 @@ porId("step-form").addEventListener("submit", evento => {
     const [campo, mensaje] = invalido;
     porId("error").textContent = mensaje;
     porId("error").hidden = false;
-    if (campo !== "crear-oferta") porId(campo).setAttribute("aria-invalid", "true");
+    if (actual !== pasos.length - 1) porId(campo).setAttribute("aria-invalid", "true");
     porId(campo).focus();
     return;
   }

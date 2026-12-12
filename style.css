@@ -413,7 +413,7 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
   .tarifa-tarjetas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
 }
 
-#crear-oferta { margin-block: .8rem 1rem; }
+#crear-ofertas { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: .8rem 1rem; }
 .filtros-ofertas, .acciones-oferta { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
 .filtros-ofertas button[aria-pressed="true"] { background: var(--accent); color: var(--on-brand); border-color: #d49b60; }
 #catalogo-vacio { font-size: .87rem; }
