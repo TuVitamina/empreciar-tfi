@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=perfil-sin-animacion">
+<link rel="stylesheet" href="style.css?v=tu-cuenta">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=avance-modulos"></script>
+<script defer src="auth.js?v=tu-cuenta"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -43,7 +43,7 @@
       <a href="#soporte" data-page="soporte">Preguntas frecuentes</a>
       <a href="#opiniones" data-page="opiniones">Calificar y enviar comentarios</a>
     </nav>
-    <button type="button" id="sign-out" class="secondary" aria-haspopup="dialog">Cerrar sesión</button>
+    <button type="button" id="sign-out" class="secondary" data-sign-out-status="sign-out-status" aria-haspopup="dialog">Cerrar sesión</button>
     <p id="sign-out-status" role="status"></p>
     <a class="sidebar-logo" href="https://tuvitamina.work/" target="_blank" rel="noopener noreferrer">
       <img id="sidebar-logo-image" src="%C3%ADconos%20marca%20h-40.png" alt="TuVitamina®">
@@ -110,43 +110,58 @@
       <h1 id="profile-title" tabindex="-1">Tu perfil</h1>
       <a class="button-link secondary" href="#inicio">Volver a Inicio</a>
     </header>
-    <form id="profile-form" class="panel profile-form" aria-describedby="profile-privacy">
-      <p id="profile-privacy">Esta información es opcional y nos ayuda a conocer quiénes usan empreciar® para mejorar la herramienta.</p>
-      <label for="profile-name">Nombre o alias (opcional)</label>
-      <input id="profile-name" maxlength="60">
-      <fieldset id="profile-activities">
-        <legend>¿En qué actividades creativas trabajás? (opcional)</legend>
-        <p>Podés marcar más de una.</p>
-        <label><input type="checkbox" name="profile-activity" value="Arquitectura, interiores, escenografía y paisajismo"> Arquitectura, interiores, escenografía y paisajismo</label>
-        <label><input type="checkbox" name="profile-activity" value="Artes visuales, ilustración y fotografía"> Artes visuales, ilustración y fotografía</label>
-        <label><input type="checkbox" name="profile-activity" value="Artesanías y oficios creativos"> Artesanías y oficios creativos</label>
-        <label><input type="checkbox" name="profile-activity" value="Cerámica artística e industrial"> Cerámica artística e industrial</label>
-        <label><input type="checkbox" name="profile-activity" value="Cine, video, animación, producción audiovisual y filmmaker"> Cine, video, animación, producción audiovisual y filmmaker</label>
-        <label><input type="checkbox" name="profile-activity" value="Comunicación, publicidad y marketing"> Comunicación, publicidad y marketing</label>
-        <label><input type="checkbox" name="profile-activity" value="Creación de contenidos para redes y plataformas digitales"> Creación de contenidos para redes y plataformas digitales</label>
-        <label><input type="checkbox" name="profile-activity" value="Desarrollo digital, experiencia de usuario y productos digitales"> Desarrollo digital, experiencia de usuario y productos digitales</label>
-        <label><input type="checkbox" name="profile-activity" value="Diseño gráfico, industrial, objetos y productos no textiles"> Diseño gráfico, industrial, objetos y productos no textiles</label>
-        <label><input type="checkbox" name="profile-activity" value="Editorial y contenidos literarios"> Editorial y contenidos literarios</label>
-        <label><input type="checkbox" name="profile-activity" value="Gastronomía"> Gastronomía, proyectos culinarios y pastelería artesanal</label>
-        <label><input type="checkbox" name="profile-activity" value="Gestión cultural y servicios creativos"> Gestión cultural y servicios creativos</label>
-        <label><input type="checkbox" name="profile-activity" value="Indumentaria, calzado, textil, tejidos y accesorios"> Indumentaria, calzado, textil, tejidos y accesorios</label>
-        <label><input type="checkbox" name="profile-activity" value="Producción musical, composición y sonido"> Producción musical, composición y sonido</label>
-        <label><input type="checkbox" name="profile-activity" value="Teatro, danza, circo, clown y dramaturgia"> Teatro, danza, circo, clown y dramaturgia</label>
-        <label><input type="checkbox" name="profile-activity" value="Turismo cultural, circuitos creativos y patrimonio"> Turismo cultural, circuitos creativos y patrimonio</label>
-        <label><input type="checkbox" name="profile-activity" value="Videojuegos y experiencias interactivas"> Videojuegos y experiencias interactivas</label>
-        <label><input type="checkbox" name="profile-activity" value="Otra actividad"> Otra actividad o proyecto</label>
-        <div id="profile-other-group">
-          <label class="sr-only" for="profile-other">Especifica tu actividad o proyecto</label>
-          <input id="profile-other" maxlength="100" placeholder="Especifica tu actividad o proyecto">
+    <div class="profile-layout">
+      <form id="profile-form" class="panel profile-form" aria-describedby="profile-privacy">
+        <p id="profile-privacy">Esta información es opcional y nos ayuda a conocer quiénes usan empreciar® para mejorar la herramienta.</p>
+        <label for="profile-name">Nombre o alias (opcional)</label>
+        <input id="profile-name" maxlength="60">
+        <fieldset id="profile-activities">
+          <legend>¿En qué actividades creativas trabajás? (opcional)</legend>
+          <p>Podés marcar más de una.</p>
+          <label><input type="checkbox" name="profile-activity" value="Arquitectura, interiores, escenografía y paisajismo"> Arquitectura, interiores, escenografía y paisajismo</label>
+          <label><input type="checkbox" name="profile-activity" value="Artes visuales, ilustración y fotografía"> Artes visuales, ilustración y fotografía</label>
+          <label><input type="checkbox" name="profile-activity" value="Artesanías y oficios creativos"> Artesanías y oficios creativos</label>
+          <label><input type="checkbox" name="profile-activity" value="Cerámica artística e industrial"> Cerámica artística e industrial</label>
+          <label><input type="checkbox" name="profile-activity" value="Cine, video, animación, producción audiovisual y filmmaker"> Cine, video, animación, producción audiovisual y filmmaker</label>
+          <label><input type="checkbox" name="profile-activity" value="Comunicación, publicidad y marketing"> Comunicación, publicidad y marketing</label>
+          <label><input type="checkbox" name="profile-activity" value="Creación de contenidos para redes y plataformas digitales"> Creación de contenidos para redes y plataformas digitales</label>
+          <label><input type="checkbox" name="profile-activity" value="Desarrollo digital, experiencia de usuario y productos digitales"> Desarrollo digital, experiencia de usuario y productos digitales</label>
+          <label><input type="checkbox" name="profile-activity" value="Diseño gráfico, industrial, objetos y productos no textiles"> Diseño gráfico, industrial, objetos y productos no textiles</label>
+          <label><input type="checkbox" name="profile-activity" value="Editorial y contenidos literarios"> Editorial y contenidos literarios</label>
+          <label><input type="checkbox" name="profile-activity" value="Gastronomía"> Gastronomía, proyectos culinarios y pastelería artesanal</label>
+          <label><input type="checkbox" name="profile-activity" value="Gestión cultural y servicios creativos"> Gestión cultural y servicios creativos</label>
+          <label><input type="checkbox" name="profile-activity" value="Indumentaria, calzado, textil, tejidos y accesorios"> Indumentaria, calzado, textil, tejidos y accesorios</label>
+          <label><input type="checkbox" name="profile-activity" value="Producción musical, composición y sonido"> Producción musical, composición y sonido</label>
+          <label><input type="checkbox" name="profile-activity" value="Teatro, danza, circo, clown y dramaturgia"> Teatro, danza, circo, clown y dramaturgia</label>
+          <label><input type="checkbox" name="profile-activity" value="Turismo cultural, circuitos creativos y patrimonio"> Turismo cultural, circuitos creativos y patrimonio</label>
+          <label><input type="checkbox" name="profile-activity" value="Videojuegos y experiencias interactivas"> Videojuegos y experiencias interactivas</label>
+          <label><input type="checkbox" name="profile-activity" value="Otra actividad"> Otra actividad o proyecto</label>
+          <div id="profile-other-group">
+            <label class="sr-only" for="profile-other">Especifica tu actividad o proyecto</label>
+            <input id="profile-other" maxlength="100" placeholder="Especifica tu actividad o proyecto">
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button type="submit">Guardar perfil</button>
+          <button type="button" id="profile-skip" class="secondary" hidden>Omitir por ahora</button>
+          <button type="button" id="profile-clear" class="secondary">Borrar datos del perfil</button>
         </div>
-      </fieldset>
-      <div class="actions">
-        <button type="submit">Guardar perfil</button>
-        <button type="button" id="profile-skip" class="secondary" hidden>Omitir por ahora</button>
-        <button type="button" id="profile-clear" class="secondary">Borrar perfil</button>
-      </div>
-      <p id="profile-feedback" role="status"></p>
-    </form>
+        <p id="profile-feedback" role="status"></p>
+      </form>
+      <aside class="panel account-panel" aria-labelledby="account-title">
+        <h2 id="account-title">Tu cuenta</h2>
+        <div class="account-identity">
+          <p>Ingresaste con Google</p>
+          <p id="account-email"></p>
+        </div>
+        <div class="account-actions">
+          <a class="button-link secondary" href="https://myaccount.google.com/" target="_blank" rel="noopener noreferrer">Administrar mi cuenta de Google</a>
+          <a class="button-link secondary" href="#soporte/datos-guardados">Qué datos se guardan</a>
+          <button type="button" class="secondary" data-sign-out-status="account-sign-out-status" aria-haspopup="dialog">Cerrar sesión</button>
+        </div>
+        <p id="account-sign-out-status" role="status"></p>
+      </aside>
+    </div>
   </section>
   <section id="support-page" class="page" aria-labelledby="support-title" hidden>
     <header class="page-heading"><h1 id="support-title" tabindex="-1">Preguntas frecuentes</h1><p>Ayuda para completar el recorrido y entender los resultados.</p></header>
@@ -157,7 +172,7 @@
         <details><summary>¿Cómo practico con datos ficticios?</summary><p>Entrá al Módulo 1 y elegí <strong>Cargar ejemplo</strong>. Se completan los datos de un cuadernillo encuadernado a mano para que puedas recorrer los cuatro módulos.</p></details>
         <details><summary>¿Cómo actualizo mis datos si cambian mis costos?</summary><p>Volvé al módulo desde el menú o con <strong>Atrás</strong> y actualizá los datos durante la sesión. Los resultados se recalculan a partir de los cambios. Revisá tus costos cada tres meses o cuando cambie un importe importante.</p></details>
         <details><summary>¿Puedo exportar mis cálculos?</summary><p>Sí. Al completar el cuarto módulo, elegí <strong>Ver mi recorrido</strong> y luego <strong>Descargar mi recorrido</strong>. En la vista de impresión del navegador, elegí <strong>Guardar como PDF</strong>. El PDF incluye el resumen con tus totales, tarifas y fichas de productos y servicios.</p></details>
-        <details><summary>¿Qué se guarda?</summary><p>Si completás el perfil, el nombre o alias y las actividades se guardan asociados a tu cuenta. Podés editarlos o borrarlos desde Tu perfil. Si enviás una devolución, la calificación y el comentario también quedan asociados a tu cuenta. Los importes, las notas y el progreso del ejercicio se reinician al cerrar o recargar la app.</p></details>
+        <details id="faq-datos-guardados"><summary>¿Qué se guarda?</summary><p>Si completás el perfil, el nombre o alias y las actividades se guardan asociados a tu cuenta. Podés editarlos o borrarlos desde Tu perfil. Si enviás una devolución, la calificación y el comentario también quedan asociados a tu cuenta. Los importes, las notas y el progreso del ejercicio se reinician al cerrar o recargar la app.</p></details>
       </section>
       <section class="panel"><h2>Cómo interpretar los cálculos</h2>
         <details><summary>¿Dónde registro un gasto anual?</summary><p>Cargá el importe total en el módulo que corresponda y elegí <strong>anual</strong>. La app lo divide por 12 para calcular cuánto representa por mes.</p></details>

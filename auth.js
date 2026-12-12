@@ -7,9 +7,10 @@
   const estado = document.getElementById("sign-in-status");
   const barra = document.getElementById("app-sidebar");
   const aplicacion = document.getElementById("app-main");
-  const salir = document.getElementById("sign-out");
+  const botonesSalida = document.querySelectorAll("[data-sign-out-status]");
   const dialogoSalida = document.getElementById("sign-out-dialog");
-  const estadoSalida = document.getElementById("sign-out-status");
+  let estadoSalida;
+  let cerrandoSesion = false;
   const destino = new URL("./", location.href);
   const errorConexion = "No pudimos comprobar el acceso. Revisá tu conexión e intentá de nuevo.";
 
@@ -70,6 +71,7 @@
     }
 
     aplicacion.dataset.userId = user.id;
+    document.getElementById("account-email").textContent = user.email || "Correo no disponible";
     cliente.auth.onAuthStateChange((evento, siguiente) => {
       if (evento === "SIGNED_OUT" || (siguiente?.user && siguiente.user.id !== user.id)) {
         delete aplicacion.dataset.userId;
@@ -79,14 +81,18 @@
       }
     });
 
-    salir.addEventListener("click", () => {
-      dialogoSalida.returnValue = "";
-      dialogoSalida.showModal();
-    });
+    for (const boton of botonesSalida) {
+      boton.addEventListener("click", () => {
+        estadoSalida = document.getElementById(boton.dataset.signOutStatus);
+        estadoSalida.textContent = "";
+        dialogoSalida.returnValue = "";
+        dialogoSalida.showModal();
+      });
+    }
     dialogoSalida.addEventListener("close", async () => {
-      if (dialogoSalida.returnValue !== "salir" || salir.disabled) return;
-      estadoSalida.textContent = "";
-      salir.disabled = true;
+      if (dialogoSalida.returnValue !== "salir" || cerrandoSesion) return;
+      cerrandoSesion = true;
+      botonesSalida.forEach(boton => { boton.disabled = true; });
       try {
         const { error: errorSalida } = await cliente.auth.signOut({ scope: "local" });
         if (!errorSalida) return;
@@ -94,10 +100,11 @@
         // La usuaria puede intentar cerrar sesión de nuevo.
       }
       estadoSalida.textContent = "No pudimos cerrar la sesión. Volvé a intentarlo.";
-      salir.disabled = false;
+      cerrandoSesion = false;
+      botonesSalida.forEach(boton => { boton.disabled = false; });
     });
 
-    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=avance-modulos");
+    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=tu-cuenta");
     if (!aplicacion.dataset.userId) return;
     iniciarPerfil(cliente.auth, user);
     iniciarOpiniones(cliente.auth, user);

@@ -192,6 +192,13 @@ function abrirModulo(indice) {
 
 function leerPagina(enfocar = true) {
   const hash = location.hash.slice(1);
+  if (hash === "soporte/datos-guardados") {
+    const pregunta = porId("faq-datos-guardados");
+    pregunta.open = true;
+    mostrarPagina("soporte", false);
+    if (enfocar) pregunta.querySelector("summary").focus();
+    return;
+  }
   mostrarPagina(Object.hasOwn(paginas, hash) ? hash : "inicio", enfocar);
 }
 
@@ -390,7 +397,7 @@ export function iniciarPerfil(auth, usuario) {
   omitir.addEventListener("click", () => guardarPerfil({}, "", { omision: true }));
   borrar.addEventListener("click", () => guardarPerfil({
     nombre: "", actividades: [], otra_actividad: ""
-  }, "Perfil borrado.", { limpiar: true }));
+  }, "Datos del perfil borrados.", { limpiar: true }));
 
   actualizarAcciones();
 }
