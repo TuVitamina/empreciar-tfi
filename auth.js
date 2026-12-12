@@ -104,7 +104,7 @@
       botonesSalida.forEach(boton => { boton.disabled = false; });
     });
 
-    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=costos-directos");
+    const { iniciarPerfil, iniciarOpiniones } = await import("./app.js?v=margen-por-hora");
     if (!aplicacion.dataset.userId) return;
     iniciarPerfil(cliente.auth, user);
     iniciarOpiniones(cliente.auth, user);

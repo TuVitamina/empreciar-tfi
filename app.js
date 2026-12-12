@@ -40,14 +40,14 @@ const pasos = [
     titulo: "Tarifa mínima por hora",
     objetivo: "Calcular cuánto necesitás facturar por hora para cubrir tu costo de vida y los costos de tu emprendimiento.",
     conceptos: "Cada hora que cobrás cubre una parte de tus costos mensuales. Con el mismo total de costos, si podés facturar menos horas, tu tarifa mínima aumenta.",
-    actividad: "Estimá las horas facturables promedio por día y cuántos días trabajás al mes. Multiplicamos los dos valores. Después, probá un margen y observá qué cambia.",
+    actividad: "Estimá las horas facturables promedio por día y cuántos días trabajás al mes. Multiplicamos los dos valores. Después, probá un margen sobre la tarifa por hora y observá cómo cambia.",
     reflexion: "¿Cuántas horas del último encargo pudiste facturar? ¿Qué cambió en tu tarifa cuando probaste con esa cantidad de horas?",
     resultado: "Tarifa mínima por hora", clave: "tarifa"
   },
   {
     titulo: "Precio base financiero",
     objetivo: "Construir un precio base financiero para cada producto o servicio a partir del valor de tu tiempo y los costos específicos de cada unidad o encargo.",
-    conceptos: "La fórmula del Kit multiplica las horas de la pieza o el encargo por la tarifa con margen del módulo 3 y suma los costos directos que todavía no cubre esa tarifa. Este resultado es el punto de partida para decisiones de precio que también tendrán en cuenta el público y el mercado.",
+    conceptos: "Multiplicá las horas de la pieza o el encargo por la tarifa por hora con margen del Módulo 3 y sumá los costos directos que todavía no cubre esa tarifa. Así obtenés el precio base financiero. El margen de ganancia sobre el precio base del producto o servicio se trabaja en módulos posteriores.",
     actividad: "Abrí «Crear producto o servicio» y revisá el cálculo antes de guardar la ficha. Si tenés un costo directo compartido por varias unidades iguales, dividilo por la cantidad de unidades.",
     reflexion: "¿Qué cambiaría si una pieza te llevara más tiempo del que estimaste? Revisá si los costos directos que sumaste ya están cubiertos por tu tarifa.",
     resultado: "Precio base financiero por oferta", filas: "ofertas"
@@ -771,7 +771,7 @@ function datosDeOferta(resultados, oferta) {
   return [
     ["Horas de trabajo", horas === null ? "—" : `${cantidad.format(horas)} h`],
     ["Tarifa por hora con margen", importe(resultados.tarifaMargen)],
-    ["Margen incluido en la tarifa", `${cantidad.format(leerNumero(datos.margen) ?? 0)} %`],
+    ["Margen incluido en la tarifa por hora", `${cantidad.format(leerNumero(datos.margen) ?? 0)} %`],
     ["Valor del tiempo", importe(oferta.trabajo)],
     ["Costos directos", importe(oferta.materiales)]
   ];
@@ -1037,7 +1037,7 @@ function mostrar(indice, enfocar = true) {
   } else if (!verCatalogo) {
     crearCampo(campos, datos, "horasDia", "Horas facturables por día", { numero: true, requerido: true });
     crearCampo(campos, datos, "dias", "Días de trabajo al mes", { numero: true, requerido: true });
-    crearCampo(campos, datos, "margen", "Margen sobre la tarifa final (%)", { numero: true, requerido: true });
+    crearCampo(campos, datos, "margen", "Margen sobre la tarifa por hora (%)", { numero: true, requerido: true });
     crearCampo(campos, datos, "notas", "Notas sobre tu tarifa (opcional)", {
       multilinea: true, ejemplo: "Ejemplo: Voy a revisar cuántas horas puedo facturar por semana y reservar parte del margen para renovar mis herramientas."
     });

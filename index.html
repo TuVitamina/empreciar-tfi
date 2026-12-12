@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css?v=identidad-pdf">
 <script defer src="calculos.js?v=costos-directos"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=costos-directos"></script>
+<script defer src="auth.js?v=margen-por-hora"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -215,10 +215,10 @@
       <section class="panel"><h2>Cómo interpretar los cálculos</h2>
         <details><summary>¿Dónde registro un gasto anual?</summary><p>Cargá el importe total en el módulo que corresponda y elegí <strong>anual</strong>. La app lo divide por 12 para calcular cuánto representa por mes.</p></details>
         <details><summary>¿Qué son las horas facturables?</summary><p>Son las horas atribuibles al trabajo que cobrás como parte de un producto o servicio. El tiempo de gestión general y difusión también se sostiene con lo que ingresás por esas horas facturables.</p></details>
-        <details><summary>¿Qué cubre la tarifa mínima por hora?</summary><p>Cubre tu costo de vida y los costos operativos que registraste. La app suma esos costos mensuales y divide el total por tus horas facturables del mes. El margen se calcula aparte.</p></details>
+        <details><summary>¿Qué cubre la tarifa mínima por hora?</summary><p>Cubre tu costo de vida y los costos operativos que registraste. La app suma esos costos mensuales y divide el total por tus horas facturables del mes. En el Módulo 3 podés aplicar un margen sobre esa tarifa por hora.</p></details>
         <details><summary>¿Un margen del 30 % equivale a sumar 30 %?</summary><p>El Kit calcula el 30 % sobre la tarifa con margen. Para obtenerla, divide la tarifa mínima por 0,70. Con una tarifa mínima de $6.000, la tarifa con margen es $8.571,43.</p></details>
         <details><summary>¿Qué cargo como costo directo de una unidad o encargo?</summary><p>Sumá los gastos propios de esa unidad o encargo, como materiales, un traslado o una licencia contratada específicamente para ese trabajo. Una suscripción habitual o cualquier gasto ya cargado en Costos operativos se cubre con la tarifa por hora. Si gastás $30.000 en materiales para 10 unidades iguales, cargá $3.000 por unidad. Si no hay gastos adicionales, dejá el campo vacío.</p></details>
-        <details><summary>¿El precio base financiero es el precio de venta?</summary><p>Es la referencia que obtenés con tu tarifa y los costos directos de la unidad o el encargo. Para decidir el precio de venta también podés evaluar el público, el canal y las condiciones de comercialización.</p></details>
+        <details><summary>¿El precio base financiero es el precio de venta?</summary><p>Es la base que resulta de sumar el valor de las horas de trabajo y los costos directos de la unidad o el encargo. El margen incluido corresponde a la tarifa por hora. El margen de ganancia del producto o servicio y el precio de venta se trabajan en módulos posteriores.</p></details>
       </section>
     </div>
   </section>
@@ -263,9 +263,9 @@
           <h3>Horas facturables y no facturables</h3>
           <p><strong>Facturables.</strong> Son las horas que cobrás directamente o que están incluidas en el precio de un producto o servicio.</p>
           <p><strong>No facturables.</strong> Son horas de gestión, difusión o preparación general. Lo que cobrás por las horas facturables también tiene que sostener ese tiempo.</p>
-          <h3>Para qué sirve el margen</h3>
-          <p>La tarifa mínima te indica cuánto necesitás facturar por hora para cubrir tus costos. El margen te permite proyectar una parte de la tarifa para reinvertir, formar una reserva u obtener una ganancia.</p>
-          <p><em>Ejemplo: con una tarifa mínima de $6.000 y un margen del 30 %, la tarifa con margen es $8.571,43. Se divide $6.000 por 0,70 porque el 30 % se calcula sobre la tarifa con margen.</em></p>
+          <h3>Para qué sirve el margen sobre la tarifa por hora</h3>
+          <p>La tarifa mínima te indica cuánto necesitás facturar por hora para cubrir tus costos. El margen reserva una parte de la tarifa por hora, por ejemplo, para reinvertir o formar una reserva.</p>
+          <p><em>Ejemplo: con una tarifa mínima de $6.000 y un margen del 30 %, la tarifa con margen es $8.571,43. Se divide $6.000 por 0,70 porque el 30 % se calcula sobre la tarifa por hora con margen.</em></p>
         </div>
       </section>
       <h3>Actividad</h3><p id="activity"></p>
