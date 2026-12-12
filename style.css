@@ -181,7 +181,6 @@ body { min-height: 100vh; }
 
 .resource-card span { font-size: .83rem; }
 .resource-library { background: #0096a7; --resource-hover-bg: #8dcacd; }
-.profile-card .button-link { align-self: start; }
 .profile-symbol { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .12rem; }
 .profile-symbol::before, .profile-symbol::after { content: ""; display: block; border: 1.5px solid currentColor; }
 .profile-symbol::before { width: .47rem; height: .47rem; border-radius: 50%; }
