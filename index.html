@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=alinear-perfil">
+<link rel="stylesheet" href="style.css?v=tarjeta-crear-perfil">
 <script defer src="calculos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
 <script defer src="auth.js?v=avance-modulos"></script>
@@ -62,10 +62,12 @@
   <section id="home-page" class="page" aria-labelledby="home-title">
     <section id="welcome-video" class="video-card"></section>
     <div class="home-module-grid">
-      <a class="resource-card resource-profile home-profile-link" href="#perfil">
-        <strong>Crear mi perfil</strong>
-        <span>Contanos a qué te dedicás y ayudanos a mejorar empreciar®.</span>
-      </a>
+      <article class="module-card profile-card">
+        <div class="module-card-top"><span class="card-symbol profile-symbol" aria-hidden="true"></span></div>
+        <h3>Crear mi perfil</h3>
+        <p>Contanos a qué te dedicás y completá tu perfil.</p>
+        <a class="button-link" href="#perfil" aria-label="Crear mi perfil">Crear</a>
+      </article>
       <div class="progress-panel">
         <div class="progress-heading">
           <h2 id="progress-title">Tu progreso</h2>

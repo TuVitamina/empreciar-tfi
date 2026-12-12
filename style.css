@@ -160,10 +160,10 @@ body { min-height: 100vh; }
 .module-card-top { display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
 .module-card h3 { font-size: 1.13rem; }
 .module-card p, .library-card p { margin: 0; font-size: .87rem; }
-.module-card button, .library-card .button-link { margin-top: auto; }
+.module-card button, .module-card .button-link, .library-card .button-link { margin-top: auto; }
 .module-card p, .library-card p { padding-bottom: .4rem; }
 .card-symbol { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .7rem; background: var(--symbol-bg, #ffe6bf); color: var(--symbol-fg, var(--ink)); font-size: 1.29rem; font-weight: 700; }
-.tema-0 { --symbol-bg: #ea7fa8; --symbol-fg: var(--on-brand); }
+.tema-0, .profile-card { --symbol-bg: #ea7fa8; --symbol-fg: var(--on-brand); }
 .tema-1 { --symbol-bg: #0096a7; --symbol-fg: var(--on-brand); }
 .tema-2 { --symbol-bg: #fab700; --symbol-fg: var(--on-brand); }
 .tema-3 { --symbol-bg: #b9bd0c; --symbol-fg: var(--on-brand); }
@@ -181,8 +181,11 @@ body { min-height: 100vh; }
 
 .resource-card span { font-size: .83rem; }
 .resource-library { background: #0096a7; --resource-hover-bg: #8dcacd; }
-.resource-profile { background: #ea7fa8; --resource-hover-bg: #efc0ce; }
-.home-profile-link { align-content: start; font-size: 1.2rem; }
+.profile-card .button-link { align-self: start; }
+.profile-symbol { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .12rem; }
+.profile-symbol::before, .profile-symbol::after { content: ""; display: block; border: 1.5px solid currentColor; }
+.profile-symbol::before { width: .47rem; height: .47rem; border-radius: 50%; }
+.profile-symbol::after { width: .85rem; height: .45rem; border-radius: .5rem .5rem .15rem .15rem; }
 .resource-help { background: #fab700; --resource-hover-bg: #f6d787; }
 .resource-feedback { background: var(--feedback-green); --resource-hover-bg: #dbda8c; }
 button, .button-link { background: var(--accent); color: var(--on-brand); font-weight: 700; }
