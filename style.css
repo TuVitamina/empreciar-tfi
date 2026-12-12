@@ -182,7 +182,7 @@ body { min-height: 100vh; }
 .resource-card span { font-size: .83rem; }
 .resource-library { background: #0096a7; --resource-hover-bg: #8dcacd; }
 .resource-profile { background: #ea7fa8; --resource-hover-bg: #efc0ce; }
-.home-profile-link { place-items: center; padding: 1.2rem; font-size: 1.2rem; }
+.home-profile-link { place-items: center; align-content: center; padding: 1.2rem; font-size: 1.2rem; text-align: center; }
 .resource-help { background: #fab700; --resource-hover-bg: #f6d787; }
 .resource-feedback { background: var(--feedback-green); --resource-hover-bg: #dbda8c; }
 button, .button-link { background: var(--accent); color: var(--on-brand); font-weight: 700; }
