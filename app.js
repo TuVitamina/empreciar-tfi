@@ -1052,7 +1052,7 @@ function mostrar(indice, enfocar = true) {
     : "";
   porId("error").hidden = true;
   porId("back").hidden = indice === 0;
-  porId("next").textContent = indice === pasos.length - 1 ? "Ver mi recorrido" : "Continuar";
+  porId("next-label").textContent = indice === pasos.length - 1 ? "Ver mi recorrido" : "Continuar";
   const campos = porId("fields");
   campos.replaceChildren();
   campos.hidden = verCatalogo;

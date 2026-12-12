@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=fichas-producto-servicio">
+<link rel="stylesheet" href="style.css?v=botones-modulos">
 <script defer src="calculos.js?v=costos-directos"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" integrity="sha384-sswy/fskVqlKgAPomlHiO13oYoOHIdx4y/lsMDp/rQ3loCXIcRpV4U4rp2TVCqKj" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=fichas-producto-servicio"></script>
+<script defer src="auth.js?v=botones-modulos"></script>
 </head>
 <body>
 <main id="sign-in-page" class="sign-in-page" aria-labelledby="sign-in-title">
@@ -289,7 +289,10 @@
           </ul>
         </section>
         <p id="error" role="alert" hidden></p><div class="reflection"><h3>Para revisar</h3><p id="reflection"></p></div>
-        <div class="actions"><button type="button" id="back" class="secondary">Atrás</button><button type="submit" id="next">Continuar</button></div>
+        <div class="actions module-actions">
+          <button type="button" id="back" class="secondary"><span>Atrás</span></button>
+          <button type="submit" id="next"><span id="next-label">Continuar</span></button>
+        </div>
       </form>
     </section>
     <aside id="module-result" class="result" aria-labelledby="result-title">

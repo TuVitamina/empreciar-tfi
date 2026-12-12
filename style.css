@@ -414,6 +414,11 @@ cite, .privacy-note, #profile-privacy, .field small { font-style: italic; }
 }
 
 #crear-ofertas { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: .8rem 1rem; }
+.module-actions { flex-wrap: wrap; }
+.module-actions button { display: inline-grid; place-items: center; max-inline-size: 100%; }
+.module-actions button::after, .module-actions button > span { grid-area: 1 / 1; }
+/* El texto de referencia reserva el ancho de «Ver mi recorrido» en todos los módulos. */
+.module-actions button::after { content: "Ver mi recorrido"; visibility: hidden; }
 .filtros-ofertas, .acciones-oferta { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
 .filtros-ofertas button[aria-pressed="true"] { background: var(--accent); color: var(--on-brand); border-color: #d49b60; }
 #catalogo-vacio { font-size: .87rem; }
