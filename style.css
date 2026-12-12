@@ -186,14 +186,6 @@ body { min-height: 100vh; }
 .profile-symbol::before, .profile-symbol::after { content: ""; display: block; border: 1.5px solid currentColor; }
 .profile-symbol::before { width: .47rem; height: .47rem; border-radius: 50%; }
 .profile-symbol::after { width: .85rem; height: .45rem; border-radius: .5rem .5rem .15rem .15rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .profile-card:is(:hover, :focus-within) .profile-symbol {
-    animation: profile-icon-bounce 380ms ease-in-out;
-  }
-  @keyframes profile-icon-bounce {
-    50% { transform: translateY(-4px); }
-  }
-}
 .resource-help { background: #fab700; --resource-hover-bg: #f6d787; }
 .resource-feedback { background: var(--feedback-green); --resource-hover-bg: #dbda8c; }
 button, .button-link { background: var(--accent); color: var(--on-brand); font-weight: 700; }
